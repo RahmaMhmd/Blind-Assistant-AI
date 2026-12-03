@@ -1,0 +1,35 @@
+from src.contracts import SupportedLanguage
+
+API_PREFIX = "/api/v1"
+CLASSIFY_ROUTE = "/intent/classify"
+TRANSCRIBE_ROUTE = "/audio/transcribe"
+
+CORRELATION_HEADER = "X-Correlation-ID"
+AUDIO_FIELD = "audio"
+
+UNKNOWN_INTENT = "UNKNOWN"
+MISSING_KEY = "missing"
+MAX_TEXT_CHARS = 500
+
+BACKEND_ENGLISH = "en-US"
+ARABIC_CODE = "ar"
+ENGLISH_CODE = "en"
+LANGUAGE_CODES = {
+    SupportedLanguage.EGYPTIAN_ARABIC.value: ARABIC_CODE,
+    SupportedLanguage.ARABIC.value: ARABIC_CODE,
+    SupportedLanguage.ENGLISH.value: ENGLISH_CODE,
+    BACKEND_ENGLISH: ENGLISH_CODE,
+}
+
+MAX_AUDIO_SECONDS = 10
+MIN_AUDIO_SECONDS = 0.1
+AUDIO_SAMPLE_RATE = 16000
+AUDIO_CHANNELS = 1
+WAV_FORMAT = "WAV"
+OGG_FORMAT = "OGG"
+OPUS_SUBTYPE = "OPUS"
+WAV_SUBTYPES = frozenset({"PCM_16", "PCM_24", "PCM_32", "FLOAT"})
+
+INTENT_FEATURE = "intent_classify"
+TRANSCRIBE_FEATURE = "audio_transcribe"
+MS_PER_SECOND = 1000

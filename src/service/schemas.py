@@ -16,3 +16,4 @@ class HealthResponse(BaseModel):
     version: str
     contractVersion: str
     features: list[str]
+    speechFeatures: list[str] = []

@@ -3,3 +3,8 @@ starlette==1.10.0
 uvicorn==0.54.0
 pydantic==2.14.3
 pydantic-settings==2.16.2
+
+python-multipart==0.0.34
+soundfile==0.14.0
+numpy==2.5.4
+PyYAML==6.0.3

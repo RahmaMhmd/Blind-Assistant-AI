@@ -7,11 +7,16 @@ ENV PYTHONDONTWRITEBYTECODE=1 \
 WORKDIR /app
 
 # vision dependencies and paddleocr join in phase 4 P4 10 for ocr handler
-COPY requirements-service.txt .
-RUN pip install --no-cache-dir -r requirements-service.txt
+ARG INSTALL_SPEECH_MODELS=0
+
+COPY requirements-service.txt requirements-speech.txt ./
+RUN pip install --no-cache-dir -r requirements-service.txt \
+    && if [ "$INSTALL_SPEECH_MODELS" = "1" ]; then \
+        pip install --no-cache-dir -r requirements-speech.txt; fi
 
 COPY src ./src
 COPY contracts ./contracts
+COPY configs ./configs
 
 RUN useradd --system --no-create-home service
 USER service
