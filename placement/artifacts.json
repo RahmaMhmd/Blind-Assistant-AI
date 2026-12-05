@@ -46,5 +46,11 @@
   "whisper-large-v3-turbo": {
     "path": "models/ct2/whisper-large-v3-turbo/model.bin",
     "uri": "models/ct2/whisper-large-v3-turbo/model.bin"
+  },
+  "whisper-large-v3-turbo-fp16": {
+    "path": "models/ct2/whisper-large-v3-turbo-fp16/model.bin",
+    "uri": "models/ct2/whisper-large-v3-turbo-fp16/model.bin",
+    "sha256": "e76620f83d5f5b69efd3d87e3dc180c1bd21df9fbebacfd4335e5e1efcc018da",
+    "notes": "teammate GPU ct2 float16 build (1.62 GB); file not present on this laptop"
   }
 }
