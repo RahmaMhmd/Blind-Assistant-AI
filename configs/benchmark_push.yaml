@@ -1,0 +1,30 @@
+benchmark_config: android/benchmark/app/src/main/assets/benchmark_config.json
+device_files_dir: /sdcard/Android/data/com.blindassistant.benchmark/files
+dvc_bin: .venv/bin/dvc
+adb_bin: adb
+
+sources:
+  rtdetrv2_r18_int8.onnx:
+    local_path: models/onnx_int8/rtdetrv2_r18_int8.onnx
+    dvc_target: models/onnx_int8.dvc
+  dfine_small_int8.onnx:
+    local_path: models/onnx_int8/dfine_small_int8.onnx
+    dvc_target: models/onnx_int8.dvc
+  mobilenetv3_large_int8.onnx:
+    local_path: models/onnx_int8/mobilenetv3_large_int8.onnx
+    dvc_target: models/onnx_int8.dvc
+  mobilenetv3_large_egp_int8.onnx:
+    local_path: models/onnx_int8/mobilenetv3_large_egp_int8.onnx
+    dvc_target: models/onnx_int8.dvc
+  mobilenetv3_large_egp_fp16.onnx:
+    local_path: models/onnx_fp16/mobilenetv3_large_egp_fp16.onnx
+    dvc_target: models/onnx_fp16.dvc
+  mobilenetv3_large_egp_fp32.onnx:
+    local_path: models/onnx_fp32/mobilenetv3_large_egp_fp32.onnx
+    dvc_target: models/onnx_fp32.dvc
+  silero_vad.onnx:
+    local_path: models/vad/silero_vad.onnx
+    dvc_target: models/vad/silero_vad.onnx.dvc
+  efficientdet_lite0_int8.tflite:
+    local_path: models/litert/efficientdet_lite0_int8.tflite
+    dvc_target: models/litert.dvc

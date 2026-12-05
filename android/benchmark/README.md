@@ -19,3 +19,23 @@ Every latency metric written by `BenchmarkHarness` and the runners follows exact
 - **Charging & Thermal State:** Records `batteryPct`, `isCharging`, `tempC`, and Android `PowerManager.currentThermalStatus` before and after every run.
 - **Repetitions (`3`):** Executes each model/delegate `repetitions` (`3`) times and reports `repeatMedianMs` plus `repeatSpreadMs` (`max - min` across run medians).
 - **Sustained Mode:** Loops `dfine_small_int8` for `300s` (`5 min`), recording rolling `p50Ms`, `p95Ms`, `tempC`, `thermalStatus`, and `batteryPct` every `10s`.
+
+## For teammates
+
+1. Enable USB debugging on your Android phone and connect it to your laptop.
+2. Install the benchmark APK on your phone (`adb install <path-to-benchmark.apk>` or copy and install it on the phone).
+3. From the repository root, check what models are ready and push them to the phone:
+
+```bash
+python tools/push_benchmark_models.py --list
+python tools/push_benchmark_models.py --skip-missing
+```
+
+4. Make sure the phone battery is at least `50%`, open the **Blind Assistant Benchmark** app, and run the benchmark.
+5. When the run finishes, pull the report and name it with your phone model:
+
+```bash
+adb pull /sdcard/Android/data/com.blindassistant.benchmark/files/benchmark_report.json benchmark_<phone_model>.json
+```
+
+6. Send `benchmark_<phone_model>.json` to the team.
