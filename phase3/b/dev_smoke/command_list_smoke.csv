@@ -1,0 +1,13 @@
+intent,supported,required_slot
+READ_DOCUMENT,true,
+RECOGNIZE_CURRENCY,true,
+DESCRIBE_SCENE,true,
+DETECT_OBSTACLE,true,
+INDOOR_NAVIGATION,true,destination
+STOP_CANCEL,true,
+REPEAT,true,
+PAUSE,true,
+RESUME,true,
+READ_TRAFFIC_SIGN,false,
+DETECT_EXPRESSION,false,
+DETECT_COLOR,false,

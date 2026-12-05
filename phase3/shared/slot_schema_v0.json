@@ -1,0 +1,9 @@
+{
+  "version": "v0",
+  "slots": {
+    "destination": {"type": "string", "intents": ["INDOOR_NAVIGATION"], "required": true},
+    "target": {"type": "string", "intents": ["READ_DOCUMENT", "DESCRIBE_SCENE"], "required": false},
+    "missing": {"type": "list[string]", "intents": ["INDOOR_NAVIGATION"], "example": ["destination"]}
+  },
+  "backend_entity_keys_in_use": ["target", "destination", "missing", "denomination", "color"]
+}

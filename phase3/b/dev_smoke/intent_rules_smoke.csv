@@ -1,0 +1,12 @@
+intent,pattern
+READ_DOCUMENT,اقرا الورقة
+RECOGNIZE_CURRENCY,دي فئة كام
+DESCRIBE_SCENE,ايه اللي قدامي
+DETECT_OBSTACLE,شغل كشف العوائق
+INDOOR_NAVIGATION,وديني
+STOP_CANCEL,وقف
+REPEAT,اعد
+PAUSE,استنى
+RESUME,كمل
+UNKNOWN,اقرا اشارة المرور
+UNKNOWN,الجو عامل ايه

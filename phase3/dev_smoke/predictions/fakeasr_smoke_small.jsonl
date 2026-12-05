@@ -1,0 +1,5 @@
+{"id": "s0_0", "pred": "alpha zeta gamma delta", "confidence": null, "latency_ms": 100, "condition": "quiet_room"}
+{"id": "s0_1", "pred": "alpha beta gamma delta", "confidence": null, "latency_ms": 100, "condition": "street_traffic"}
+{"id": "s0_2", "pred": "alpha beta gamma delta", "confidence": null, "latency_ms": 100, "condition": "quiet_room"}
+{"id": "s0_3", "pred": "alpha beta gamma delta", "confidence": null, "latency_ms": 100, "condition": "street_traffic"}
+{"id": "s0_4", "pred": "alpha beta gamma delta", "confidence": null, "latency_ms": 100, "condition": "quiet_room"}

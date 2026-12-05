@@ -1,0 +1,6 @@
+{
+  "whisper-large-v3-turbo-fw": {"wer_percent": null, "source": "no claim recorded in review v7 entry 1"},
+  "whisper-large-v3-arabic-fw": {"wer_percent": 30, "source": "review v7 entry 3, model card claim, own test set"},
+  "whisper-small-eg-fw": {"wer_percent": 47, "source": "review v7 entry 4, model card claim, own test set"},
+  "whisper-small-eg-fw-cpu": {"wer_percent": 47, "source": "review v7 entry 4, model card claim, own test set"}
+}

@@ -1,0 +1,62 @@
+{
+  "version": "v0",
+  "status": "proposed, needs team approval",
+  "audio": {
+    "sample_rate": 16000,
+    "channels": 1,
+    "sample_width": 2,
+    "min_seconds": 0.3,
+    "max_seconds": 10,
+    "clip_level": 0.999,
+    "max_clipped_fraction": 0.001,
+    "silence_rms": 0.003,
+    "frame_ms": 20,
+    "max_silence_seconds": 2.0,
+    "near_duplicate_corr": 0.995
+  },
+  "recording": {
+    "_comment_old_defaults": {
+      "speakers": ["S01", "S02", "S03", "S04", "S05"],
+      "locked_test_speakers": ["S04", "S05"],
+      "phrasings_per_command": 3,
+      "takes": 3,
+      "negative_takes": 1,
+      "conditions": ["quiet_room", "street_traffic", "tv_kitchen", "phone_in_hand", "phone_in_pocket"],
+      "total_per_speaker": 420,
+      "total_rows": 2100
+    },
+    "speakers": ["S01", "S02", "S03", "S04", "S05", "S06", "S07", "S08", "S09", "S10"],
+    "locked_test_speakers": ["S07", "S08", "S09", "S10"],
+    "phrasings_per_command": 2,
+    "takes": 3,
+    "negative_takes": 1,
+    "wake_intent": "WAKE_WORD",
+    "wake_phrase": "يا بصير",
+    "wake_takes": 5,
+    "conditions": ["quiet_room", "street_traffic", "tv_kitchen", "phone_in_pocket"],
+    "negative_hint": "near_miss",
+    "columns": ["file", "speaker", "split", "intent", "phrase_id", "text", "kws_core", "condition", "take", "recorded", "reviewed_by"],
+    "output": "data/voice_recording_sheet.csv"
+  },
+  "noise": {
+    "seed": 20261127,
+    "snr_db": [20, 10, 5, 0],
+    "manifest": "data/noise/manifest.csv",
+    "output_dir": "data/noise_mixed",
+    "rows_file": "mix_manifest.csv"
+  },
+  "negative": {"summary": "data/negative_audio_summary.json"},
+  "report": {
+    "resamples": 1000,
+    "seed": 20261127,
+    "min_groups": 5,
+    "min_n": 30,
+    "insufficient_text": "insufficient data, interval too wide",
+    "worst_cases": 20,
+    "reject_intent": "UNKNOWN",
+    "claimed_file": "phase3/shared/claimed.json",
+    "locks_dir": "data/locks",
+    "reports_dir": "reports",
+    "combined_name": "phase3_voice_report.md"
+  }
+}

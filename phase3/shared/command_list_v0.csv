@@ -1,0 +1,16 @@
+# version: v0
+intent,kind,needs_slot,slot_names,notes
+READ_DOCUMENT,camera,optional,target,read this paper
+RECOGNIZE_CURRENCY,camera,no,,what note is this
+DESCRIBE_SCENE,camera,optional,target,what is in front of me
+DETECT_OBSTACLE,camera,no,,start or stop obstacle detection; one intent until the human decides on start and stop split
+INDOOR_NAVIGATION,camera,yes,destination,take me to a named place; missing destination goes to slot missing
+STOP_CANCEL,control,no,,needs contract v1.1; not in VoiceIntent enum
+REPEAT,control,no,,needs contract v1.1; not in VoiceIntent enum
+PAUSE,control,no,,needs contract v1.1; not in VoiceIntent enum
+RESUME,control,no,,needs contract v1.1; not in VoiceIntent enum
+SETTINGS_TBD,settings,no,,placeholder; the human supplies the Flutter settings commands
+READ_TRAFFIC_SIGN,out_of_scope,no,,in the enum but out of scope; must be classified UNKNOWN
+DETECT_EXPRESSION,out_of_scope,no,,in the enum but out of scope; must be classified UNKNOWN
+DETECT_COLOR,out_of_scope,no,,after Phase 8; must be classified UNKNOWN
+UNKNOWN,out_of_scope,no,,reject label for chit-chat and near-misses; not in VoiceIntent enum

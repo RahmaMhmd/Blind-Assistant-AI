@@ -1,0 +1,11 @@
+text,intent,destination,missing
+اقرا الورقة دي,READ_DOCUMENT,,
+دي فئة كام,RECOGNIZE_CURRENCY,,
+ايه اللي قدامي,DESCRIBE_SCENE,,
+شغل كشف العوائق,DETECT_OBSTACLE,,
+وديني مكتب العميد,INDOOR_NAVIGATION,مكتب العميد,
+وديني,INDOOR_NAVIGATION,,destination
+وقف,STOP_CANCEL,,
+اقرا اشارة المرور,UNKNOWN,,
+الجو عامل ايه,UNKNOWN,,
+كلام مالوش علاقة,UNKNOWN,,

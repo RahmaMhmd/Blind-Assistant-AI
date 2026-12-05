@@ -1,0 +1,11 @@
+{
+  "label": "SMOKE synthetic tone, not speech, not for accuracy",
+  "wav_sha256": "80da7c980865ec20b92dc9821ae7de8658bfeafed4b28a69ef9e761c8ddee8fc",
+  "logmel_f32_sha256": "bf4ee985ffd83be621857486dd8f45e31d2ba50def339ea88a5c991ad689334e",
+  "logmel_shape": [
+    148,
+    40
+  ],
+  "layout": "row-major [frames, mels], little endian float32",
+  "tolerance_note": "TBD, set after the first phone implementation is compared"
+}

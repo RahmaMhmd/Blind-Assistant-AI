@@ -1,0 +1,5 @@
+{"id": "s0_0", "speaker": "S00", "condition": "quiet_room", "noise_source": "real", "snr_db": null, "task": "asr", "ref": "alpha beta gamma delta"}
+{"id": "s0_1", "speaker": "S00", "condition": "street_traffic", "noise_source": "real", "snr_db": null, "task": "asr", "ref": "alpha beta gamma delta"}
+{"id": "s0_2", "speaker": "S00", "condition": "quiet_room", "noise_source": "real", "snr_db": null, "task": "asr", "ref": "alpha beta gamma delta"}
+{"id": "s0_3", "speaker": "S00", "condition": "street_traffic", "noise_source": "real", "snr_db": null, "task": "asr", "ref": "alpha beta gamma delta"}
+{"id": "s0_4", "speaker": "S00", "condition": "quiet_room", "noise_source": "real", "snr_db": null, "task": "asr", "ref": "alpha beta gamma delta"}

@@ -1,0 +1,30 @@
+{
+  "version": "v0",
+  "status": "proposed, needs team approval",
+  "paths": {
+    "commands": "phase3/shared/command_list_v0.csv",
+    "sheet": "phase3/shared/intent_writing_sheet.csv"
+  },
+  "reject_intent": "UNKNOWN",
+  "example_label": "example_not_data",
+  "export_source": "team_written",
+  "min_per_intent": 30,
+  "min_writers_per_intent": 3,
+  "min_unknown": 60,
+  "columns": {
+    "sheet": ["intent", "writer_id", "text"],
+    "training": ["text", "intent", "speaker_id", "source", "written_by"]
+  },
+  "sheet": {
+    "columns": ["intent", "slot_hint", "writer_id", "kws_core", "text"],
+    "kinds": ["camera", "control"],
+    "writers": ["W01", "W02", "W03"],
+    "rows_per_writer": 12,
+    "unknown_rows_per_writer": 20
+  },
+  "hints": {
+    "slot": ["with_slot", "without_slot", "short", "long_with_filler", "polite", "casual"],
+    "plain": ["short", "long_with_filler", "polite", "casual", "with_filler", "different_wording"],
+    "reject": ["traffic_sign", "expression", "color", "chit_chat", "near_miss"]
+  }
+}

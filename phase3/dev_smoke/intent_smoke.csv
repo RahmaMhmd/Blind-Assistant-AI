@@ -1,0 +1,7 @@
+intent,slot_hint,writer_id,text
+READ_DOCUMENT,short,W01,smoke one
+READ_DOCUMENT,short,W02,smoke two
+READ_DOCUMENT,short,W03,smoke three
+READ_DOCUMENT,short,W01,أقرأ الورقة
+READ_DOCUMENT,short,W02,اقرا الورقة
+REPEAT,short,W01,
