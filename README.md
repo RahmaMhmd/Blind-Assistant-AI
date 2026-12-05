@@ -66,10 +66,15 @@ python -m src.placement check
 ```bash
 cd android/benchmark && ./gradlew test
 mlflow ui --backend-store-uri sqlite:///mlflow.db --host 127.0.0.1 --port 5000
-dvc pull
 ```
 
-Public voice models (`omnilingual-asr-ctc-300m-int8` and `whisper-large-v3-turbo`) are not pushed to the GDrive DVC remote. Download them from their official pinned sources (`configs/model_downloads.yaml`), convert Turbo to CTranslate2 `int8`, and verify SHA-256 hashes against `placement/placement.json`:
+Pull DVC targets one at a time (`dvc pull data/eval/x.dvc`), because pulling many targets in a single call hits a Google Drive 400 error. To pull all MVP targets one by one, run:
+
+```bash
+./scripts/dvc_pull_mvp.sh
+```
+
+Public voice models (`omnilingual-asr-ctc-300m-int8`, `whisper-large-v3-turbo`) and the public `voice-commands` seed dataset (`MAdel121/arabic-egy-cleaned`, license not verified, internal testing only) are not pushed to the GDrive DVC remote. Download and verify them from their pinned sources (`configs/model_downloads.yaml`):
 
 ```bash
 python tools/fetch_voice_models.py

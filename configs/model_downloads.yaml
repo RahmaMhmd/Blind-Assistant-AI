@@ -27,3 +27,16 @@ models:
     output_dir: models/ct2/whisper-large-v3-turbo
     artifact_file: model.bin
     card_version: 41f01f3fe87f
+
+datasets:
+  voice-commands:
+    kind: hf_parquet_wav
+    repo_id: MAdel121/arabic-egy-cleaned
+    revision: e7d410a193e90eabfab6e839589cfa2b209df315
+    parquet_file: data/train-00000-of-00028.parquet
+    parquet_sha256: 93456bc0b24a7f8e8701f93335622a997c476ca749d39e2753067bc71c2c0fa7
+    manifest_file: data/manifests/voice-commands.csv
+    lock_file: data/locks/voice-commands.json
+    output_dir: data/raw/voice-commands
+    license: not verified
+    usage: internal testing only

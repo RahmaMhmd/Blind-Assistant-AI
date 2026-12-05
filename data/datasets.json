@@ -21,6 +21,8 @@
     },
     "voice-commands": {
       "kind": "audio",
+      "license": "not verified",
+      "usage": "internal testing only",
       "labels": {
         "intent": [
           "READ_DOCUMENT",
