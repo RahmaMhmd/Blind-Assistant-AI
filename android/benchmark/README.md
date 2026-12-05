@@ -22,8 +22,10 @@ Every latency metric written by `BenchmarkHarness` and the runners follows exact
 
 ## For teammates
 
+Benchmark numbers must come from the **release build only** (`app-release.apk`). The APK targets `arm64-v8a` only, so very old 32-bit phones are not supported.
+
 1. Enable USB debugging on your Android phone and connect it to your laptop.
-2. Install the benchmark APK on your phone (`adb install <path-to-benchmark.apk>` or copy and install it on the phone).
+2. Install the release APK on your phone (`adb install -r android/benchmark/app/build/outputs/apk/release/app-release.apk`, or copy the release APK and install it directly on the phone).
 3. From the repository root, check what models are ready and push them to the phone:
 
 ```bash
