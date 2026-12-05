@@ -1,0 +1,77 @@
+{
+  "version": "voice_v1",
+  "files": [
+    {
+      "id": "omnilingual_model",
+      "asset_path": "assets/asr/omnilingual-v1/model.int8.onnx",
+      "size_bytes": 365352120,
+      "size_mb": 348.4269,
+      "sha256": "e7c4e54ee4c4c47829cc6667d5d00ed8ea7bef1dcfeef0fce766f77752a2726c",
+      "notes": "Omnilingual ASR CTC 300M INT8 v1 weights (ship via APK or Play install-time asset pack, not git)"
+    },
+    {
+      "id": "omnilingual_tokens",
+      "asset_path": "assets/asr/omnilingual-v1/tokens.txt",
+      "size_bytes": 86423,
+      "size_mb": 0.0824,
+      "sha256": "a7a044c52cb29cbe8b0dc1953e92cefd4ca16b0ed968177b6beab21f9a7d0b31",
+      "notes": "Omnilingual v1 CTC vocabulary tokens"
+    },
+    {
+      "id": "silero_vad",
+      "asset_path": "assets/vad/silero_vad.onnx",
+      "size_bytes": 643854,
+      "size_mb": 0.614,
+      "sha256": "9e2449e1087496d8d4caba907f23e0bd3f78d91fa552479bb9c23ac09cbb1fd6",
+      "notes": "Silero VAD ONNX model for push-to-talk trim and TTS barge-in"
+    },
+    {
+      "id": "intent_model",
+      "asset_path": "assets/voice_intents/model.json",
+      "size_bytes": 816485,
+      "size_mb": 0.7787,
+      "sha256": "130051a1dfccfa306e7fe279da1bc45f2f3642ed890a101adc80b847a1e713d7",
+      "notes": "Run 3 TF-IDF + logistic regression intent classifier bundle"
+    },
+    {
+      "id": "normalizer_config",
+      "asset_path": "assets/voice_intents/normalizer.json",
+      "size_bytes": 629,
+      "size_mb": 0.0006,
+      "sha256": "08ddca58c373947777b75700f350de9d21ae793590f50af0bba73b9cb6dfd335",
+      "notes": "Arabic text normalizer rules"
+    },
+    {
+      "id": "commands_config",
+      "asset_path": "assets/voice_intents/commands.v1.json",
+      "size_bytes": 2869,
+      "size_mb": 0.0027,
+      "sha256": "4c5d120aa907ef9a0fbb045d62fb118ea222a1ebf3f8117c4d75f9af125a277d",
+      "notes": "19 intents, thresholds, confirmation flags, and availability"
+    },
+    {
+      "id": "slots_config",
+      "asset_path": "assets/voice_intents/slots.json",
+      "size_bytes": 548,
+      "size_mb": 0.0005,
+      "sha256": "082261cb2d421b0bc7346586ddb92523b62b92c4cbe23df4954d5587517f53c1",
+      "notes": "Slot aliases and Arabic clitics"
+    },
+    {
+      "id": "spoken_names_config",
+      "asset_path": "assets/voice_intents/spoken_names.json",
+      "size_bytes": 784,
+      "size_mb": 0.0007,
+      "sha256": "951784aef4c4daef0ee1e6ad53087090db65caefa5f81dacd4e4168b12c1e753",
+      "notes": "Spoken Egyptian Arabic names for ask_confirm prompts"
+    },
+    {
+      "id": "reply_words_config",
+      "asset_path": "assets/voice_intents/reply_words.json",
+      "size_bytes": 224,
+      "size_mb": 0.0002,
+      "sha256": "2e580c96416faa5150c284ba454e96584e04ab6157153f377385d76d536034af",
+      "notes": "Yes and no reply words for confirmation prompts"
+    }
+  ]
+}

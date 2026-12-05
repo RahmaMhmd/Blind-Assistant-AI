@@ -5,6 +5,7 @@ venv/
 # Python Cache
 __pycache__/
 *.pyc
+.pytest_cache/
 
 # MLflow
 mlruns/
@@ -17,3 +18,24 @@ mlflow.db-wal
 
 # System Files
 .DS_Store
+
+# Colab kit & service probe artifacts
+work/
+service.log
+tunnel.log
+cloudflared
+reports/probe_service.csv
+
+# Markdown, PDF, and archive files
+*.md
+!README.md
+!**/README.md
+!placement/DECISIONS.md
+*.pdf
+*.zip
+
+# Raw audio and personal data
+data/noise_mixed/
+voice-intents/data/recordings/
+*.wav
+*.m4a
