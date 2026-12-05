@@ -46,9 +46,14 @@ def build_asr_service(settings: SpeechSettings) -> AsrService:
     model_path = _need(settings.asr_model_path, "asr_model_path")
     card = load_card(model_path)
     engine = FasterWhisperEngine(
-        model_path, card, settings.asr_device, settings.asr_compute_type
+        model_path,
+        card,
+        settings.asr_device,
+        settings.asr_compute_type,
+        max_tokens_per_second=settings.asr_max_tokens_per_second,
+        min_max_tokens=settings.asr_min_max_tokens,
     )
     post = None
     if settings.postprocess_enabled:
         post = load_post_processor(settings.lexicon_path, get_normalizer())
-    return AsrService(engine, post)
+    return AsrService(engine, post, max_word_repeats=settings.asr_max_word_repeats)

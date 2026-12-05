@@ -23,6 +23,9 @@ class SpeechSettings(BaseSettings):
     asr_device: str = "cpu"
     asr_compute_type: str = "int8"
     asr_timeout_seconds: float = Field(default=8.0, gt=0)
+    asr_max_tokens_per_second: float = Field(default=20.0, gt=0)
+    asr_min_max_tokens: int = Field(default=32, gt=0)
+    asr_max_word_repeats: int = Field(default=3, ge=1)
     max_audio_bytes: int = Field(default=2_097_152, gt=0)
     lexicon_path: str | None = None
     postprocess_enabled: bool = False
