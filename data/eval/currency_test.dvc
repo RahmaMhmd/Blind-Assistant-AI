@@ -1,0 +1,6 @@
+outs:
+- md5: 99e921b472926c9b4424d3e5af80e3dd.dir
+  size: 56080
+  nfiles: 1
+  hash: md5
+  path: currency_test

@@ -1,0 +1,6 @@
+outs:
+- md5: c50ec00b82670815f6ec8bebe5a1f26d.dir
+  size: 4602795
+  nfiles: 1
+  hash: md5
+  path: litert

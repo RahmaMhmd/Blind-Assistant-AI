@@ -1,0 +1,5 @@
+outs:
+- md5: d486e9c504c9034316d53a9f4e0eee2e
+  size: 643854
+  hash: md5
+  path: silero_vad.onnx

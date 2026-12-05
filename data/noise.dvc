@@ -1,0 +1,6 @@
+outs:
+- md5: 721cf026418f9d345396f8240cfd57c6.dir
+  size: 153603623
+  nfiles: 17
+  hash: md5
+  path: noise

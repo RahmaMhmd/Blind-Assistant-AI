@@ -1,0 +1,5 @@
+outs:
+- md5: a118552f71863be829c40f9ccae82541
+  size: 17043763
+  hash: md5
+  path: mobilenetv3_large_egp.pth

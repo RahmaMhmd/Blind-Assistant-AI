@@ -61,12 +61,19 @@ python -m src.placement build
 python -m src.placement check
 ```
 
-## 5. Android Benchmark, MLflow UI, and DVC
+## 5. Android Benchmark, MLflow UI, DVC, and Voice Models
 
 ```bash
 cd android/benchmark && ./gradlew test
 mlflow ui --backend-store-uri sqlite:///mlflow.db --host 127.0.0.1 --port 5000
 dvc pull
+```
+
+Public voice models (`omnilingual-asr-ctc-300m-int8` and `whisper-large-v3-turbo`) are not pushed to the GDrive DVC remote. Download them from their official pinned sources (`configs/model_downloads.yaml`), convert Turbo to CTranslate2 `int8`, and verify SHA-256 hashes against `placement/placement.json`:
+
+```bash
+python tools/fetch_voice_models.py
+python tools/fetch_voice_models.py --verify-only
 ```
 
 ## 6. Backlog Scope and Caveats

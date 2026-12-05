@@ -1,0 +1,6 @@
+outs:
+- md5: acef9aa5b91c74e089bc65c6f4a05347.dir
+  size: 47105764
+  nfiles: 201
+  hash: md5
+  path: speech_mgb3_test

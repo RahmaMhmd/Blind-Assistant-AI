@@ -29,6 +29,7 @@ models:
       output: "افتح الكاميرا"
 
   whisper-small-eg:
+    mvp: false
     task: speech_recognition
     adapter: whisper
     params: &whisper_small_eg
@@ -39,6 +40,7 @@ models:
 
  
   whisper-small-eg-nochunk:
+    mvp: false
     task: speech_recognition
     adapter: whisper
     params:
@@ -47,6 +49,7 @@ models:
 
 
   whisper-small-eg-beam:
+    mvp: false
     task: speech_recognition
     adapter: whisper
     params:
@@ -75,12 +78,14 @@ models:
       model_id: timm/mobilenetv3_large_100.ra_in1k
 
   camelbert-da-intent:
+    mvp: false
     task: intent_classification
     adapter: camelbert
     params:
       model_id: CAMeL-Lab/bert-base-arabic-camelbert-da
 
   camelbert-da-intent-ft:
+    mvp: false
     task: intent_classification
     adapter: camelbert
     params:

@@ -1,0 +1,6 @@
+outs:
+- md5: 4b2adee796c3b0911e926c58adc4f8b8.dir
+  size: 817835653
+  nfiles: 6
+  hash: md5
+  path: whisper-large-v3-turbo

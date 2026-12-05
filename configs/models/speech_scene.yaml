@@ -9,6 +9,7 @@ models:
       chunk_length_s: 30
 
   whisper-large-v3-arabic:
+    mvp: false
     task: speech_recognition
     adapter: whisper
     params:
@@ -18,6 +19,7 @@ models:
       chunk_length_s: 30
 
   sherpa-kws-default:
+    mvp: false
     task: keyword_spotting
     adapter: keyword_spotter
     params:

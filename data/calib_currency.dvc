@@ -1,0 +1,6 @@
+outs:
+- md5: ea8d5f0e31252ded73e321d76cb8d8e4.dir
+  size: 61445336
+  nfiles: 300
+  hash: md5
+  path: calib_currency

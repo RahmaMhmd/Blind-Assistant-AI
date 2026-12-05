@@ -10,6 +10,7 @@ models:
       compute_type: float16
 
   whisper-large-v3-arabic-fw:
+    mvp: false
     task: speech_recognition
     adapter: faster_whisper
     params:
@@ -17,6 +18,7 @@ models:
       model_dir: models/ct2/whisper-large-v3-arabic
 
   whisper-small-eg-fw:
+    mvp: false
     task: speech_recognition
     adapter: faster_whisper
     params:
@@ -24,6 +26,7 @@ models:
       model_dir: models/ct2/whisper-small-eg
 
   whisper-small-eg-fw-cpu:
+    mvp: false
     task: speech_recognition
     adapter: faster_whisper
     params:
@@ -57,8 +60,8 @@ models:
     task: speech_recognition
     adapter: omnilingual_sherpa
     params:
-      model_path: /home/caesar/Downloads/sherpa_models/sherpa-onnx-omnilingual-asr-1600-languages-300M-ctc-int8-2025-11-12/model.int8.onnx
-      tokens_path: /home/caesar/Downloads/sherpa_models/sherpa-onnx-omnilingual-asr-1600-languages-300M-ctc-int8-2025-11-12/tokens.txt
+      model_path: models/asr/omnilingual-v1/model.int8.onnx
+      tokens_path: models/asr/omnilingual-v1/tokens.txt
       sampling_rate: 16000
       num_threads: 2
       decoding_method: greedy_search

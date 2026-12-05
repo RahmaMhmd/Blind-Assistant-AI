@@ -32,15 +32,15 @@
     "uri": "models/litert/efficientdet_lite0_int8.tflite"
   },
   "omnilingual-asr-ctc-300m-int8": {
-    "path": "/home/caesar/Downloads/sherpa_models/sherpa-onnx-omnilingual-asr-1600-languages-300M-ctc-int8-2025-11-12/model.int8.onnx",
+    "path": "models/asr/omnilingual-v1/model.int8.onnx",
     "uri": "assets/asr/omnilingual-v1/model.int8.onnx"
   },
   "silero-vad": {
-    "path": "/home/caesar/Downloads/sherpa_models/silero_vad.onnx",
+    "path": "models/vad/silero_vad.onnx",
     "uri": "assets/vad/silero_vad.onnx"
   },
   "voice-intents-classifier": {
-    "path": "/home/caesar/voice-intents/build/model.json",
+    "path": "../voice-intents/build/model.json",
     "uri": "assets/voice_intents/model.json"
   },
   "whisper-large-v3-turbo": {

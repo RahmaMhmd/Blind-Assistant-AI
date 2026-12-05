@@ -1,0 +1,29 @@
+placement_file: placement/placement.json
+
+models:
+  omnilingual-asr-ctc-300m-int8:
+    placement_feature: speech_recognition
+    placement_role: primary
+    kind: tar_bz2
+    url: https://github.com/k2-fsa/sherpa-onnx/releases/download/asr-models/sherpa-onnx-omnilingual-asr-1600-languages-300M-ctc-int8-2025-11-12.tar.bz2
+    archive_prefix: sherpa-onnx-omnilingual-asr-1600-languages-300M-ctc-int8-2025-11-12
+    output_dir: models/asr/omnilingual-v1
+    artifact_file: model.int8.onnx
+    extract_files:
+      - model.int8.onnx
+      - tokens.txt
+      - LICENSE
+
+  whisper-large-v3-turbo:
+    placement_feature: speech_recognition
+    placement_role: fallback
+    kind: hf_ct2
+    repo_id: openai/whisper-large-v3-turbo
+    revision: 41f01f3fe87f28c78e2fbf8b568835947dd65ed9
+    quantization: int8
+    copy_files:
+      - tokenizer.json
+      - preprocessor_config.json
+    output_dir: models/ct2/whisper-large-v3-turbo
+    artifact_file: model.bin
+    card_version: 41f01f3fe87f

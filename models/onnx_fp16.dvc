@@ -1,0 +1,6 @@
+outs:
+- md5: 6a4ae8ebc981eb6f7ce0ad82b8dd3134.dir
+  size: 8443443
+  nfiles: 1
+  hash: md5
+  path: onnx_fp16

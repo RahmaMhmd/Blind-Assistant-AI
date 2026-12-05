@@ -1,0 +1,6 @@
+outs:
+- md5: 14359752093ed96a7ad7ff1048ad1482.dir
+  size: 365439124
+  nfiles: 3
+  hash: md5
+  path: omnilingual-v1
