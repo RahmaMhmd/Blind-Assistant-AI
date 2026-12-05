@@ -1,0 +1,9 @@
+{
+  "intent": "",
+  "status": "repeat",
+  "reason": "empty",
+  "score": 0.0,
+  "margin": 0.0,
+  "slots": {},
+  "asr_text": ""
+}

@@ -1,5 +1,5 @@
 {
-  "contractVersion": "1.0.0",
+  "contractVersion": "1.1.0",
   "codes": [
     {
       "code": "ERR_INTERNAL_SERVER_ERROR",
@@ -209,6 +209,17 @@
       "retry": "same_request",
       "messageKey": "route_failed",
       "fallbackMessage": "The route could not be calculated. Please try again."
+    },
+    {
+      "code": "ERR_UNSUPPORTED_AUDIO_FORMAT",
+      "http": 422,
+      "owner": [
+        "backend",
+        "ai"
+      ],
+      "retry": "new_capture",
+      "messageKey": "audio_unsupported",
+      "fallbackMessage": "This audio format is not supported. Please record again."
     }
   ]
 }

@@ -1,0 +1,8 @@
+{
+  "transcript": "الشارع زحمة النهاردة",
+  "language": "ar-EG",
+  "confidence": null,
+  "model": "whisper-large-v3-turbo",
+  "modelVersion": "int8-ct2",
+  "latencyMs": 1420
+}

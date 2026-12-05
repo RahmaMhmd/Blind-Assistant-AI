@@ -1,0 +1,9 @@
+{
+  "intent": "help",
+  "status": "ask_confirm",
+  "reason": "low_score",
+  "score": 0.3421,
+  "margin": 0.211,
+  "slots": {},
+  "asr_text": "عيز اعرف اوامر"
+}

@@ -1,0 +1,9 @@
+{
+  "intent": "pause",
+  "status": "run",
+  "reason": "",
+  "score": 0.93173,
+  "margin": 0.8921,
+  "slots": {},
+  "asr_text": "وقف"
+}

@@ -1,0 +1,9 @@
+{
+  "intent": "out_of_scope",
+  "status": "not_a_command",
+  "reason": "",
+  "score": 0.781,
+  "margin": 0.614,
+  "slots": {},
+  "asr_text": "الشارع زحمة النهاردة"
+}

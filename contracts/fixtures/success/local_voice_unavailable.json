@@ -1,0 +1,9 @@
+{
+  "intent": "read_text",
+  "status": "unavailable",
+  "reason": "",
+  "score": 0.9125,
+  "margin": 0.8402,
+  "slots": {},
+  "asr_text": "اقرأ لي الورقة دي"
+}

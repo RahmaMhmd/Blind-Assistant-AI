@@ -16,11 +16,13 @@ class SupportedLanguage(str, Enum):
     EGYPTIAN_ARABIC = "ar-EG"
     ARABIC = "ar"
     ENGLISH = "en"
+    ENGLISH_US = "en-US"
 
 
 class InputKind(str, Enum):
     IMAGE = "image"
     TEXT = "text"
+    AUDIO = "audio"
 
 
 TEXT_FEATURES = frozenset({InferenceFeature.VOICE_COMMAND})

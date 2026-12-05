@@ -33,9 +33,21 @@ from .validators import (
     validate_feature_payload,
     validate_image_base64,
 )
+from .voice import (
+    CLOUD_TRANSCRIBE_ERROR_CODES,
+    VOICE_INTENT_MAPPING,
+    CloudTranscribeRequest,
+    CloudTranscribeResponse,
+    LocalVoiceIntent,
+    LocalVoiceResult,
+    VoiceDecisionStatus,
+)
 
 __all__ = [
     "RESULT_MODELS",
+    "CLOUD_TRANSCRIBE_ERROR_CODES",
+    "CloudTranscribeRequest",
+    "CloudTranscribeResponse",
     "ColorResult",
     "ContractValidationError",
     "CurrencyResult",
@@ -47,6 +59,8 @@ __all__ = [
     "HapticPattern",
     "ImageInput",
     "InferenceFeature",
+    "LocalVoiceIntent",
+    "LocalVoiceResult",
     "MobileAction",
     "ObstacleResult",
     "OcrResult",
@@ -54,8 +68,10 @@ __all__ = [
     "SuccessResponse",
     "SupportedLanguage",
     "TrafficSignResult",
+    "VOICE_INTENT_MAPPING",
     "VoiceCommandInput",
     "VoiceCommandResult",
+    "VoiceDecisionStatus",
     "VoiceIntent",
     "ai_emittable_codes",
     "contract_version",

@@ -9,6 +9,46 @@
     "DETECT_OBSTACLE",
     "DETECT_EXPRESSION"
   ],
+  "VoiceIntentDeprecated": true,
+  "LocalVoiceIntent": [
+    "pause",
+    "resume",
+    "cancel",
+    "repeat",
+    "help",
+    "open_settings",
+    "go_home",
+    "speech_rate_up",
+    "speech_rate_down",
+    "read_text",
+    "what_in_front",
+    "describe_scene",
+    "currency",
+    "obstacle_check",
+    "obstacle_start",
+    "obstacle_stop",
+    "navigate_to_place",
+    "read_expiry",
+    "out_of_scope"
+  ],
+  "VoiceDecisionStatus": [
+    "run",
+    "confirm",
+    "ask_confirm",
+    "unavailable",
+    "repeat",
+    "not_a_command"
+  ],
+  "VoiceIntentMapping": {
+    "READ_DOCUMENT": "read_text",
+    "RECOGNIZE_CURRENCY": "currency",
+    "INDOOR_NAVIGATION": "navigate_to_place",
+    "DESCRIBE_SCENE": "describe_scene",
+    "DETECT_COLOR": "out_of_scope",
+    "READ_TRAFFIC_SIGN": "out_of_scope",
+    "DETECT_OBSTACLE": "obstacle_check",
+    "DETECT_EXPRESSION": "out_of_scope"
+  },
   "MobileAction": [
     "OPEN_CAMERA_OCR",
     "OPEN_CAMERA_CURRENCY",

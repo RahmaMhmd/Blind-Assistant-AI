@@ -1,0 +1,9 @@
+{
+  "intent": "speech_rate_up",
+  "status": "confirm",
+  "reason": "",
+  "score": 0.8842,
+  "margin": 0.7915,
+  "slots": {"amount": "شوية"},
+  "asr_text": "سرع الكلام شوية"
+}
