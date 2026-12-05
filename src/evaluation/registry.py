@@ -3,17 +3,23 @@ from .adapters.camelbert import CamelBertAdapter
 from .adapters.fake import FakeAdapter
 from .adapters.keyword_spotter import KeywordSpotterAdapter
 from .adapters.mobilenet import MobileNetAdapter
+from .adapters.omnilingual_sherpa import OmnilingualSherpaAdapter
 from .adapters.onnx_classifier import OnnxClassifierAdapter
 from .adapters.onnx_detector import OnnxDetectorAdapter
 from .adapters.paddle_recognizer import PaddleRecognizerAdapter
 from .adapters.scene_vlm import SceneVlmAdapter
+from .adapters.tesseract_ocr import TesseractOcrAdapter
 from .adapters.whisper import WhisperAdapter
+from .adapters.whisper_fast import FasterWhisperAdapter
 from .config import load_config
 
 ADAPTERS = {
     "fake": FakeAdapter,
     "whisper": WhisperAdapter,
+    "faster_whisper": FasterWhisperAdapter,
+    "omnilingual_sherpa": OmnilingualSherpaAdapter,
     "paddle_recognizer": PaddleRecognizerAdapter,
+    "tesseract_ocr": TesseractOcrAdapter,
     "mobilenet": MobileNetAdapter,
     "camelbert": CamelBertAdapter,
     "onnx_detector": OnnxDetectorAdapter,

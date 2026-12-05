@@ -1,0 +1,40 @@
+{
+  "summary": {
+    "model": "whisper-large-v3-turbo-fw-cpu",
+    "testset": "speech_mgb3_test",
+    "task": "speech_recognition",
+    "samples": 200,
+    "wer": 0.31698564593301437,
+    "cer": 0.14087853500231803,
+    "mean_seconds": 13.972365950749737,
+    "max_seconds": 40.481004070999916,
+    "ci": {
+      "wer": [
+        0.2876,
+        0.3481
+      ],
+      "cer": [
+        0.1223,
+        0.1608
+      ]
+    },
+    "ci_method": "item_bootstrap_1000",
+    "acceptance": "PASS"
+  },
+  "slices": {},
+  "result_card": {
+    "device_or_machine": "caesar-GL502VT",
+    "os": "Linux 7.0.0-44-generic (x86_64)",
+    "model": "whisper-large-v3-turbo-fw-cpu",
+    "model_version": "whisper-large-v3-turbo-fw-cpu",
+    "runtime_version": "faster_whisper",
+    "testset": "speech_mgb3_test",
+    "dataset_revision_lock_sha256": "dcd99bb45d7b03c651f842d5a1e96c6ff1665843efc74592ddb4f6330b3d7fe7",
+    "manifest_sha256": "dcd99bb45d7b03c651f842d5a1e96c6ff1665843efc74592ddb4f6330b3d7fe7",
+    "condition": "local CPU i7-6700HQ faster-whisper int8",
+    "sample_size": 200,
+    "metric_definition": "WER and CER via jiwer after configs/evaluation.yaml default Arabic normalization",
+    "date": "2026-12-04",
+    "git_commit": "c5deeed"
+  }
+}

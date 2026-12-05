@@ -1,0 +1,40 @@
+{
+  "summary": {
+    "model": "whisper-large-v3-turbo-fw-cpu-guarded",
+    "testset": "speech_mgb3_test",
+    "task": "speech_recognition",
+    "samples": 200,
+    "wer": 0.3211722488038278,
+    "cer": 0.14528280018544273,
+    "mean_seconds": 11.218601946614218,
+    "max_seconds": 28.99139518701122,
+    "ci": {
+      "wer": [
+        0.2915,
+        0.3522
+      ],
+      "cer": [
+        0.1258,
+        0.1663
+      ]
+    },
+    "ci_method": "item_bootstrap_1000",
+    "acceptance": "PASS"
+  },
+  "slices": {},
+  "result_card": {
+    "device_or_machine": "caesar-GL502VT",
+    "os": "Linux 7.0.0-44-generic (x86_64)",
+    "model": "whisper-large-v3-turbo-fw-cpu-guarded",
+    "model_version": "whisper-large-v3-turbo-fw-cpu-guarded",
+    "runtime_version": "faster_whisper",
+    "testset": "speech_mgb3_test",
+    "dataset_revision_lock_sha256": "dcd99bb45d7b03c651f842d5a1e96c6ff1665843efc74592ddb4f6330b3d7fe7",
+    "manifest_sha256": "dcd99bb45d7b03c651f842d5a1e96c6ff1665843efc74592ddb4f6330b3d7fe7",
+    "condition": "local CPU i7-6700HQ faster-whisper int8 repetition guard (20 tok/s, min 32, max 3 repeats)",
+    "sample_size": 200,
+    "metric_definition": "WER and CER via jiwer after configs/evaluation.yaml default Arabic normalization",
+    "date": "2026-12-05",
+    "git_commit": "c5deeed"
+  }
+}

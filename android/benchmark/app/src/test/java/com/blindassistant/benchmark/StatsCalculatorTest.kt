@@ -1,7 +1,9 @@
 package com.blindassistant.benchmark
 
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertThrows
+import org.junit.Assert.assertTrue
 import org.junit.Test
 
 class StatsCalculatorTest {
@@ -21,9 +23,28 @@ class StatsCalculatorTest {
     }
 
     @Test
+    fun summarizeRepeatsComputesMedianAndSpread() {
+        val rep = StatsCalculator.summarizeRepeats(listOf(48.7, 28.5, 31.2))
+        assertEquals(31.2, rep.medianOfMediansMs, 0.01)
+        assertEquals(20.2, rep.spreadMs, 0.01)
+        assertEquals(28.5, rep.minRunMedianMs, 0.01)
+        assertEquals(48.7, rep.maxRunMedianMs, 0.01)
+    }
+
+    @Test
+    fun batteryGateEnforcesMinimum50Percent() {
+        assertFalse(BatteryGate.canStart(49, 50))
+        assertTrue(BatteryGate.canStart(50, 50))
+        assertTrue(BatteryGate.canStart(99, 50))
+    }
+
+    @Test
     fun summarizeRejectsEmptyInput() {
         assertThrows(IllegalArgumentException::class.java) {
             StatsCalculator.summarize(emptyList())
+        }
+        assertThrows(IllegalArgumentException::class.java) {
+            StatsCalculator.summarizeRepeats(emptyList())
         }
     }
 }

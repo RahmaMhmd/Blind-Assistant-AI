@@ -8,6 +8,15 @@ models:
       sampling_rate: 16000
       chunk_length_s: 30
 
+  whisper-large-v3-arabic:
+    task: speech_recognition
+    adapter: whisper
+    params:
+      model_id: MightyStudent/whisper-large-v3-arabic
+      language: arabic
+      sampling_rate: 16000
+      chunk_length_s: 30
+
   sherpa-kws-default:
     task: keyword_spotting
     adapter: keyword_spotter

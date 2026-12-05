@@ -1,6 +1,19 @@
 {
   "warmupRuns": 3,
   "timedRuns": 20,
+  "repetitions": 3,
+  "minBatteryPct": 50,
+  "delegates": [
+    "cpu",
+    "nnapi",
+    "gpu"
+  ],
+  "sustainedMode": {
+    "enabled": false,
+    "modelName": "dfine_small_int8",
+    "durationSeconds": 300,
+    "sampleIntervalSeconds": 10
+  },
   "reportFile": "benchmark_report.json",
   "onnxModels": [
     {
@@ -26,6 +39,52 @@
       "file": "mobilenetv3_large_egp_int8.onnx",
       "inputName": "pixel_values",
       "inputSize": 224
+    },
+    {
+      "name": "mobilenetv3_large_egp_fp16",
+      "file": "mobilenetv3_large_egp_fp16.onnx",
+      "inputName": "pixel_values",
+      "inputSize": 224
+    },
+    {
+      "name": "mobilenetv3_large_egp_fp32",
+      "file": "mobilenetv3_large_egp_fp32.onnx",
+      "inputName": "pixel_values",
+      "inputSize": 224
+    },
+    {
+      "name": "paddleocr_arabic_rec",
+      "file": "arabic_PP-OCRv5_mobile_rec.onnx",
+      "inputName": "x",
+      "inputSize": 320,
+      "inputShape": [
+        1,
+        3,
+        48,
+        320
+      ]
+    },
+    {
+      "name": "silero_vad",
+      "file": "silero_vad.onnx",
+      "inputName": "input",
+      "inputSize": 512,
+      "inputShape": [
+        1,
+        512
+      ]
+    },
+    {
+      "name": "depth_anything_v2_small",
+      "file": "depth_anything_v2_small.onnx",
+      "inputName": "pixel_values",
+      "inputSize": 518,
+      "inputShape": [
+        1,
+        3,
+        518,
+        518
+      ]
     }
   ],
   "tfliteModels": [
@@ -34,6 +93,50 @@
       "file": "efficientdet_lite0_int8.tflite"
     }
   ],
+  "sherpaKwsModels": [
+    {
+      "name": "sherpa_onnx_kws",
+      "encoderFile": "kws_encoder.onnx",
+      "decoderFile": "kws_decoder.onnx",
+      "joinerFile": "kws_joiner.onnx",
+      "tokensFile": "kws_tokens.txt",
+      "keywordsFile": "kws_keywords.txt"
+    }
+  ],
   "barcodeWidth": 640,
-  "barcodeHeight": 480
+  "barcodeHeight": 480,
+  "kwsModels": [
+    {
+      "name": "kws_dscnn_fp32",
+      "file": "kws_dscnn_fp32.onnx",
+      "inputName": "features",
+      "frames": 148,
+      "mels": 40,
+      "repeats": 3
+    }
+  ],
+  "vad": {
+    "name": "silero_vad",
+    "file": "silero_vad.onnx",
+    "inputName": "input",
+    "stateName": "state",
+    "srName": "sr",
+    "outputName": "output",
+    "stateOutputName": "stateN",
+    "windowSamples": 512,
+    "contextSamples": 64,
+    "stateDims": [
+      2,
+      1,
+      128
+    ],
+    "sampleRate": 16000,
+    "repeats": 3,
+    "_note": "Silero v5 layout. NOT VERIFIED against the downloaded file. The runner reports the real input names in detail."
+  },
+  "alwaysListening": {
+    "minutes": 30,
+    "sampleEveryS": 10,
+    "reportFile": "always_listening_report.json"
+  }
 }

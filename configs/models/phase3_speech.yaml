@@ -1,0 +1,65 @@
+models:
+  whisper-large-v3-turbo-fw:
+    task: speech_recognition
+    adapter: faster_whisper
+    params: &fw_common
+      model_dir: models/ct2/whisper-large-v3-turbo
+      language: ar
+      sampling_rate: 16000
+      device: cuda
+      compute_type: float16
+
+  whisper-large-v3-arabic-fw:
+    task: speech_recognition
+    adapter: faster_whisper
+    params:
+      <<: *fw_common
+      model_dir: models/ct2/whisper-large-v3-arabic
+
+  whisper-small-eg-fw:
+    task: speech_recognition
+    adapter: faster_whisper
+    params:
+      <<: *fw_common
+      model_dir: models/ct2/whisper-small-eg
+
+  whisper-small-eg-fw-cpu:
+    task: speech_recognition
+    adapter: faster_whisper
+    params:
+      <<: *fw_common
+      model_dir: models/ct2/whisper-small-eg
+      device: cpu
+      compute_type: int8
+
+  whisper-large-v3-turbo-fw-cpu:
+    task: speech_recognition
+    adapter: faster_whisper
+    params:
+      <<: *fw_common
+      model_dir: models/ct2/whisper-large-v3-turbo
+      device: cpu
+      compute_type: int8
+
+  whisper-large-v3-turbo-fw-cpu-guarded:
+    task: speech_recognition
+    adapter: faster_whisper
+    params:
+      <<: *fw_common
+      model_dir: models/ct2/whisper-large-v3-turbo
+      device: cpu
+      compute_type: int8
+      max_tokens_per_second: 20.0
+      min_max_tokens: 32
+      max_word_repeats: 3
+
+  omnilingual-v1-cpu:
+    task: speech_recognition
+    adapter: omnilingual_sherpa
+    params:
+      model_path: /home/caesar/Downloads/sherpa_models/sherpa-onnx-omnilingual-asr-1600-languages-300M-ctc-int8-2025-11-12/model.int8.onnx
+      tokens_path: /home/caesar/Downloads/sherpa_models/sherpa-onnx-omnilingual-asr-1600-languages-300M-ctc-int8-2025-11-12/tokens.txt
+      sampling_rate: 16000
+      num_threads: 2
+      decoding_method: greedy_search
+      provider: cpu

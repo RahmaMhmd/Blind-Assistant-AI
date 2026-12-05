@@ -1,0 +1,85 @@
+{
+  "summary": {
+    "model": "paddleocr-arabic-rec",
+    "testset": "ocr_eval",
+    "task": "ocr",
+    "samples": 120,
+    "wer": 0.11382113821138211,
+    "cer": 0.03129074315514994,
+    "mean_seconds": 0.08327588496668643,
+    "max_seconds": 0.2770393709997734,
+    "ci": {
+      "wer": [
+        0.0569,
+        0.184
+      ],
+      "cer": [
+        0.0138,
+        0.0539
+      ]
+    },
+    "ci_method": "group_bootstrap_1000",
+    "acceptance": "PASS"
+  },
+  "slices": {
+    "ar": {
+      "model": "paddleocr-arabic-rec",
+      "testset": "ocr_eval[language=ar]",
+      "task": "ocr",
+      "samples": 60,
+      "wer": 0.16129032258064516,
+      "cer": 0.056,
+      "mean_seconds": 0.09011356556666214,
+      "max_seconds": 0.2770393709997734,
+      "ci": {
+        "wer": [
+          0.0645,
+          0.2698
+        ],
+        "cer": [
+          0.0179,
+          0.1003
+        ]
+      },
+      "ci_method": "group_bootstrap_1000",
+      "acceptance": "PASS"
+    },
+    "en": {
+      "model": "paddleocr-arabic-rec",
+      "testset": "ocr_eval[language=en]",
+      "task": "ocr",
+      "samples": 60,
+      "wer": 0.06557377049180328,
+      "cer": 0.007653061224489796,
+      "mean_seconds": 0.07643820436671073,
+      "max_seconds": 0.2320809510001709,
+      "ci": {
+        "wer": [
+          0.0,
+          0.1503
+        ],
+        "cer": [
+          0.0,
+          0.0176
+        ]
+      },
+      "ci_method": "group_bootstrap_1000",
+      "acceptance": "PASS"
+    }
+  },
+  "result_card": {
+    "device_or_machine": "caesar-GL502VT",
+    "os": "Linux 7.0.0-44-generic (x86_64)",
+    "model": "paddleocr-arabic-rec",
+    "model_version": "arabic_PP-OCRv5_mobile_rec",
+    "runtime_version": "paddleocr==3.7.0",
+    "testset": "ocr_eval",
+    "dataset_revision_lock_sha256": "186b8a09908d2d5a38b4843b7968ce5980ad3a794a67733ff9f48f5e4f51dabe",
+    "manifest_sha256": "4f313b0f7a202d3042c6893f9b41027dd468658cfef9beb1c0ea06bc255e9207",
+    "condition": "local CPU (i7-6700HQ), 120 cropped word images",
+    "sample_size": 120,
+    "metric_definition": "WER and CER via jiwer after configs/evaluation.yaml ocr normalization (keeps punctuation)",
+    "date": "2026-11-26",
+    "git_commit": "e83a2f9"
+  }
+}

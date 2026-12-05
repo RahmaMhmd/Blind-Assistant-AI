@@ -23,10 +23,30 @@ object LiteRtRunner {
         return specs.count { findModel(context, it.file) != null }
     }
 
-    fun run(context: Context, spec: TfLiteModelSpec, warmup: Int, timed: Int): ModelBenchmarkResult {
+    fun run(
+        context: Context,
+        spec: TfLiteModelSpec,
+        warmup: Int,
+        timed: Int,
+        delegate: String = "cpu",
+        repetitions: Int = 1
+    ): ModelBenchmarkResult {
         val modelFile = findModel(context, spec.file)
-            ?: return ModelBenchmarkResult(spec.name, "missing_model", detail = "copy ${spec.file} to app files dir")
-        val opts = Interpreter.Options().apply { setNumThreads(4) }
+            ?: return ModelBenchmarkResult(spec.name, "missing_model", delegate = delegate, detail = "copy ${spec.file} to app files dir")
+        val opts = Interpreter.Options().apply {
+            setNumThreads(4)
+            if (delegate.equals("nnapi", ignoreCase = true)) {
+                setUseNNAPI(true)
+            }
+        }
+        if (delegate.equals("gpu", ignoreCase = true)) {
+            return ModelBenchmarkResult(
+                spec.name,
+                "unsupported_delegate",
+                delegate = delegate,
+                detail = "litert GPU delegate AAR not bundled; CPU and NNAPI supported"
+            )
+        }
         return try {
             Interpreter(modelFile, opts).use { interp ->
                 val inBytes = interp.getInputTensor(0).numBytes()
@@ -37,14 +57,16 @@ object LiteRtRunner {
                     outputs[i] = ByteBuffer.allocateDirect(outBytes).order(ByteOrder.nativeOrder())
                 }
                 val inputs = arrayOf<Any>(inputBuf)
-                BenchmarkHarness.measure(context, spec.name, warmup, timed) {
-                    inputBuf.rewind()
-                    outputs.values.forEach { (it as ByteBuffer).rewind() }
-                    interp.runForMultipleInputsOutputs(inputs, outputs)
+                BenchmarkHarness.measureRepeated(repetitions) {
+                    BenchmarkHarness.measure(context, spec.name, warmup, timed, delegate = delegate) {
+                        inputBuf.rewind()
+                        outputs.values.forEach { (it as ByteBuffer).rewind() }
+                        interp.runForMultipleInputsOutputs(inputs, outputs)
+                    }
                 }
             }
         } catch (err: Exception) {
-            ModelBenchmarkResult(spec.name, "error", detail = err.message ?: "failed")
+            ModelBenchmarkResult(spec.name, "error", delegate = delegate, detail = err.message ?: "failed")
         }
     }
 }

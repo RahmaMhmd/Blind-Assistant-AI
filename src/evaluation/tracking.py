@@ -1,3 +1,4 @@
+from .card import git_commit_sha
 from .config import REPO_ROOT, load_config
 
 TRACKING_SECTION = "tracking"
@@ -12,13 +13,14 @@ def _tracking_uri(settings: dict) -> str:
 
 def _params(summary: dict) -> dict:
     """What was run: model, test set, task, and the model's own settings from the config."""
-    spec = load_config()["models"][summary["model"]]
+    models = load_config().get("models", {})
+    spec = models.get(summary["model"], {})
     params = {
         "model": summary["model"],
         "testset": summary["testset"],
         "task": summary["task"],
         "samples": summary["samples"],
-        "adapter": spec["adapter"],
+        "adapter": spec.get("adapter", "external"),
     }
     params.update({f"{PARAM_PREFIX}{key}": str(value) for key, value in spec.get("params", {}).items()})
 
@@ -26,11 +28,18 @@ def _params(summary: dict) -> dict:
 
 
 def _metrics(summary: dict) -> dict:
-    return {
+    metrics = {
         key: float(value)
         for key, value in summary.items()
         if isinstance(value, (int, float)) and not isinstance(value, bool) and key != "samples"
     }
+    ci = summary.get("ci")
+    if isinstance(ci, dict):
+        for metric_name, bounds in ci.items():
+            if isinstance(bounds, (list, tuple)) and len(bounds) == 2:
+                metrics[f"{metric_name}_ci_low"] = float(bounds[0])
+                metrics[f"{metric_name}_ci_high"] = float(bounds[1])
+    return metrics
 
 
 def log_evaluation(summary: dict, records: list[dict] | None = None, mlflow=None) -> str:
@@ -46,6 +55,11 @@ def log_evaluation(summary: dict, records: list[dict] | None = None, mlflow=None
         mlflow.log_params(_params(summary))
         mlflow.log_metrics(_metrics(summary))
         mlflow.set_tag(RUN_TYPE_TAG, settings["run_type"])
+        if hasattr(mlflow, "set_tags"):
+            tags = {"git_commit": git_commit_sha()}
+            if "acceptance" in summary:
+                tags["acceptance"] = str(summary["acceptance"])
+            mlflow.set_tags(tags)
 
         if records is not None:
             mlflow.log_dict(records, SAMPLES_FILE)

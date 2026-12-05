@@ -1,0 +1,58 @@
+{
+  "card": {
+    "machine": "Linux-7.0.0-44-generic-x86_64-with-glibc2.43",
+    "python": "3.14.4",
+    "model": "fakeintent",
+    "model_and_runtime_version": "NOT RECORDED in prediction files",
+    "commit": "e83a2f9ee0d654e4dcaa60319489bdc0bf4ff0aa",
+    "dataset_lock_sha256": "NOT FOUND",
+    "conditions": [
+      "quiet_room",
+      "street_traffic"
+    ],
+    "n": 48,
+    "date": "2026-11-27",
+    "mlflow": "NOT RUN"
+  },
+  "metrics": {
+    "accuracy": {
+      "value": 0.875,
+      "n": 48,
+      "groups": 6,
+      "low": 0.7916666666666666,
+      "high": 0.9583333333333334
+    },
+    "oos_false_accept": {
+      "value": 0.25,
+      "n": 12,
+      "groups": 6,
+      "low": null,
+      "high": null,
+      "note": "insufficient data, interval too wide"
+    },
+    "recall:READ_DOCUMENT": {
+      "value": 0.8333333333333334,
+      "n": 18,
+      "groups": 6,
+      "low": null,
+      "high": null,
+      "note": "insufficient data, interval too wide"
+    },
+    "recall:REPEAT": {
+      "value": 1.0,
+      "n": 18,
+      "groups": 6,
+      "low": null,
+      "high": null,
+      "note": "insufficient data, interval too wide"
+    },
+    "recall:UNKNOWN": {
+      "value": 0.75,
+      "n": 12,
+      "groups": 6,
+      "low": null,
+      "high": null,
+      "note": "insufficient data, interval too wide"
+    }
+  }
+}

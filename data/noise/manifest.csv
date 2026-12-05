@@ -1,0 +1,5 @@
+# version: v0
+corpus,url,license,license_url,verified_on,allowed_train,allowed_test,local_dir,notes
+DEMAND,https://zenodo.org/records/1227121,CC BY-SA 3.0,http://creativecommons.org/licenses/by-sa/3.0/,2026-11-27,verify,yes,data/noise/demand,share-alike; Hugging Face mirrors list CC BY 4.0 but the original record says BY-SA so the original wins; not downloaded
+MUSAN,https://openslr.org/17/,CC BY 4.0 overall with per-file licenses,https://openslr.org/17/,2026-11-27,verify,yes,data/noise/musan/noise,each subfolder has a LICENSE file that must be read per file before any training use; not downloaded
+ESC-50,https://github.com/karolpiczak/ESC-50,CC BY-NC 3.0 (only the ESC-10 subset is CC BY 3.0),https://github.com/karoldvl/ESC-50/blob/master/LICENSE,2026-11-27,no,yes,data/noise/esc50,non-commercial; test-only mixing; never train a model that ships; not downloaded

@@ -1,0 +1,4 @@
+-r requirements-service.txt
+faster-whisper
+torch==2.15.0
+transformers==5.23.0

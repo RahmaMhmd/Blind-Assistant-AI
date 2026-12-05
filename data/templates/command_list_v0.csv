@@ -1,0 +1,18 @@
+# Command List v0 (PROPOSAL — Requires Team & User Approval)
+# Notes:
+# - Covers the 5 in-scope camera intents + 4 core control commands + placeholder rows for Flutter settings commands.
+# - Out-of-scope intents (READ_TRAFFIC_SIGN, DETECT_EXPRESSION) are intentionally excluded.
+# - Team members MUST author 3-5 natural Egyptian Arabic phrasings per row (do not fill with synthetic LLM text).
+command_id,intent,category,flutter_setting_command,phrasing_1_team,phrasing_2_team,phrasing_3_team,phrasing_4_team,phrasing_5_team,authored_by,approved_by,status
+CMD_01,READ_DOCUMENT,camera_intent,N/A,,,,,,team_tbd,,PROPOSAL - needs team approval
+CMD_02,RECOGNIZE_CURRENCY,camera_intent,N/A,,,,,,team_tbd,,PROPOSAL - needs team approval
+CMD_03,DESCRIBE_SCENE,camera_intent,N/A,,,,,,team_tbd,,PROPOSAL - needs team approval
+CMD_04,DETECT_OBSTACLE,camera_intent,N/A,,,,,,team_tbd,,PROPOSAL - needs team approval
+CMD_05,INDOOR_NAVIGATION,camera_intent,N/A,,,,,,team_tbd,,PROPOSAL - needs team approval
+CTL_01,CONTROL_STOP_CANCEL,control,N/A,,,,,,team_tbd,,PROPOSAL - needs team approval
+CTL_02,CONTROL_REPEAT,control,N/A,,,,,,team_tbd,,PROPOSAL - needs team approval
+CTL_03,CONTROL_PAUSE,control,N/A,,,,,,team_tbd,,PROPOSAL - needs team approval
+CTL_04,CONTROL_RESUME,control,N/A,,,,,,team_tbd,,PROPOSAL - needs team approval
+SET_01,APP_SETTING,flutter_setting,TODO_USER_SUPPLY_SPEECH_RATE,,,,,,team_tbd,,PROPOSAL - needs mobile settings list
+SET_02,APP_SETTING,flutter_setting,TODO_USER_SUPPLY_VERBOSITY,,,,,,team_tbd,,PROPOSAL - needs mobile settings list
+SET_03,APP_SETTING,flutter_setting,TODO_USER_SUPPLY_CONSENT_OR_HELP,,,,,,team_tbd,,PROPOSAL - needs mobile settings list

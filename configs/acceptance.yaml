@@ -1,0 +1,62 @@
+# Proposed Phase 2/3 acceptance gates (each threshold is proposed, needs team approval).
+# Rule: CLI never emits PASS without a 95% bootstrap confidence interval.
+
+features:
+  speech_recognition:
+    status: "proposed, needs team approval"
+    metric: wer
+    direction: lte
+    threshold: 0.35
+    rationale: "Proposed Egyptian ASR target for conversational commands before P3-09 GPU tuning"
+
+  ocr:
+    status: "proposed, needs team approval"
+    metric: cer
+    direction: lte
+    threshold: 0.10
+    rationale: "Proposed crop/short-sign CER target for Arabic+English reading in P4-09"
+
+  currency_recognition:
+    status: "proposed, needs team approval"
+    metric: accuracy
+    direction: gte
+    threshold: 0.95
+    rationale: "Proposed denomination accuracy gate on held-out banknotes before P5-12"
+
+  image_classification:
+    status: "proposed, needs team approval"
+    metric: accuracy
+    direction: gte
+    threshold: 0.95
+    rationale: "Default image classification gate mapped to currency_recognition when feature omitted"
+
+  object_detection:
+    status: "proposed, needs team approval"
+    metric: map50
+    direction: gte
+    threshold: 0.50
+    rationale: "Proposed mAP@0.50 baseline gate for obstacle/object localization on COCO val subset"
+
+  intent_classification:
+    status: "proposed, needs team approval"
+    metric: accuracy
+    direction: gte
+    threshold: 0.90
+    rationale: "Proposed 8-intent classification accuracy on team-written Egyptian commands (P3-11)"
+
+  keyword_spotting:
+    status: "proposed, needs team approval"
+    metric: recall
+    direction: gte
+    threshold: 0.90
+    secondary_metric: false_alarm_rate
+    secondary_direction: lte
+    secondary_threshold: 0.05
+    rationale: "Proposed wake/core command recall and false-alarm ceiling for P3-10"
+
+  scene_description:
+    status: "proposed, needs team approval"
+    metric: token_f1
+    direction: gte
+    threshold: 0.50
+    rationale: "Proposed baseline Arabic token overlap before human blind-user rubric in P5-10"

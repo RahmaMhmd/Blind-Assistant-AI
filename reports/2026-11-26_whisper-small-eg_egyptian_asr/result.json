@@ -1,0 +1,40 @@
+{
+  "summary": {
+    "model": "whisper-small-eg",
+    "testset": "egyptian_asr",
+    "task": "speech_recognition",
+    "samples": 60,
+    "wer": 0.7106299212598425,
+    "cer": 0.31959152798789714,
+    "mean_seconds": 8.176212418298626,
+    "max_seconds": 15.169770585984224,
+    "ci": {
+      "wer": [
+        0.6379,
+        0.783
+      ],
+      "cer": [
+        0.2634,
+        0.3842
+      ]
+    },
+    "ci_method": "item_bootstrap_1000",
+    "acceptance": "FAIL"
+  },
+  "slices": {},
+  "result_card": {
+    "device_or_machine": "caesar-GL502VT",
+    "os": "Linux 7.0.0-44-generic (x86_64)",
+    "model": "whisper-small-eg",
+    "model_version": "tawreck-hasaballah/whisper-small-eg",
+    "runtime_version": "transformers==5.1.0",
+    "testset": "egyptian_asr",
+    "dataset_revision_lock_sha256": "4d496781237d50846872af3ba0c1a1a6478e8ba43a099c6ea6ce0a683b8e3bf1",
+    "manifest_sha256": "7d535909e15268d4154f5621b45f1368aa85e9a0bf2de502875c4e51abb59010",
+    "condition": "local CPU (i7-6700HQ), clean broadcast audio (imported from MLflow run 458f24d869ef4e03bb8709d8d1f6ab2b)",
+    "sample_size": 60,
+    "metric_definition": "WER and CER via jiwer after configs/evaluation.yaml default Arabic normalization",
+    "date": "2026-11-26",
+    "git_commit": "e83a2f9"
+  }
+}

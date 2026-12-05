@@ -1,0 +1,2260 @@
+{
+  "task": "image_classification",
+  "samples": [
+    {
+      "id": "curr_0001",
+      "file": "../../raw/currency/currency_b01_g002_001.jpg",
+      "reference": "5"
+    },
+    {
+      "id": "curr_0002",
+      "file": "../../raw/currency/currency_b01_g002_002.jpg",
+      "reference": "5"
+    },
+    {
+      "id": "curr_0003",
+      "file": "../../raw/currency/currency_b01_g002_003.jpg",
+      "reference": "5"
+    },
+    {
+      "id": "curr_0004",
+      "file": "../../raw/currency/currency_b01_g002_004.jpg",
+      "reference": "5"
+    },
+    {
+      "id": "curr_0005",
+      "file": "../../raw/currency/currency_b01_g002_005.jpg",
+      "reference": "5"
+    },
+    {
+      "id": "curr_0006",
+      "file": "../../raw/currency/currency_b01_g002_007.jpg",
+      "reference": "5"
+    },
+    {
+      "id": "curr_0007",
+      "file": "../../raw/currency/currency_b01_g002_008.jpg",
+      "reference": "5"
+    },
+    {
+      "id": "curr_0008",
+      "file": "../../raw/currency/currency_b01_g002_009.jpg",
+      "reference": "5"
+    },
+    {
+      "id": "curr_0009",
+      "file": "../../raw/currency/currency_b01_g002_010.jpg",
+      "reference": "5"
+    },
+    {
+      "id": "curr_0010",
+      "file": "../../raw/currency/currency_b01_g002_011.jpg",
+      "reference": "5"
+    },
+    {
+      "id": "curr_0011",
+      "file": "../../raw/currency/currency_b01_g002_012.jpg",
+      "reference": "5"
+    },
+    {
+      "id": "curr_0012",
+      "file": "../../raw/currency/currency_b01_g009_001.jpg",
+      "reference": "5"
+    },
+    {
+      "id": "curr_0013",
+      "file": "../../raw/currency/currency_b01_g009_002.jpg",
+      "reference": "5"
+    },
+    {
+      "id": "curr_0014",
+      "file": "../../raw/currency/currency_b01_g009_003.jpg",
+      "reference": "5"
+    },
+    {
+      "id": "curr_0015",
+      "file": "../../raw/currency/currency_b01_g009_004.jpg",
+      "reference": "5"
+    },
+    {
+      "id": "curr_0016",
+      "file": "../../raw/currency/currency_b01_g009_005.jpg",
+      "reference": "5"
+    },
+    {
+      "id": "curr_0017",
+      "file": "../../raw/currency/currency_b01_g009_006.jpg",
+      "reference": "5"
+    },
+    {
+      "id": "curr_0018",
+      "file": "../../raw/currency/currency_b01_g009_007.jpg",
+      "reference": "5"
+    },
+    {
+      "id": "curr_0019",
+      "file": "../../raw/currency/currency_b01_g009_008.jpg",
+      "reference": "5"
+    },
+    {
+      "id": "curr_0020",
+      "file": "../../raw/currency/currency_b01_g009_009.jpg",
+      "reference": "5"
+    },
+    {
+      "id": "curr_0021",
+      "file": "../../raw/currency/currency_b01_g009_010.jpg",
+      "reference": "5"
+    },
+    {
+      "id": "curr_0022",
+      "file": "../../raw/currency/currency_b01_g009_011.jpg",
+      "reference": "5"
+    },
+    {
+      "id": "curr_0023",
+      "file": "../../raw/currency/currency_b01_g009_012.jpg",
+      "reference": "5"
+    },
+    {
+      "id": "curr_0024",
+      "file": "../../raw/currency/currency_b01_g017_001.jpg",
+      "reference": "5"
+    },
+    {
+      "id": "curr_0025",
+      "file": "../../raw/currency/currency_b01_g017_002.jpg",
+      "reference": "5"
+    },
+    {
+      "id": "curr_0026",
+      "file": "../../raw/currency/currency_b01_g017_003.jpg",
+      "reference": "5"
+    },
+    {
+      "id": "curr_0027",
+      "file": "../../raw/currency/currency_b01_g017_004.jpg",
+      "reference": "5"
+    },
+    {
+      "id": "curr_0028",
+      "file": "../../raw/currency/currency_b01_g017_005.jpg",
+      "reference": "5"
+    },
+    {
+      "id": "curr_0029",
+      "file": "../../raw/currency/currency_b01_g017_006.jpg",
+      "reference": "5"
+    },
+    {
+      "id": "curr_0030",
+      "file": "../../raw/currency/currency_b01_g017_007.jpg",
+      "reference": "5"
+    },
+    {
+      "id": "curr_0031",
+      "file": "../../raw/currency/currency_b01_g017_008.jpg",
+      "reference": "5"
+    },
+    {
+      "id": "curr_0032",
+      "file": "../../raw/currency/currency_b01_g017_009.jpg",
+      "reference": "5"
+    },
+    {
+      "id": "curr_0033",
+      "file": "../../raw/currency/currency_b01_g017_010.jpg",
+      "reference": "5"
+    },
+    {
+      "id": "curr_0034",
+      "file": "../../raw/currency/currency_b01_g017_011.jpg",
+      "reference": "5"
+    },
+    {
+      "id": "curr_0035",
+      "file": "../../raw/currency/currency_b01_g017_012.jpg",
+      "reference": "5"
+    },
+    {
+      "id": "curr_0036",
+      "file": "../../raw/currency/currency_b01_g025_001.jpg",
+      "reference": "5"
+    },
+    {
+      "id": "curr_0037",
+      "file": "../../raw/currency/currency_b01_g025_002.jpg",
+      "reference": "5"
+    },
+    {
+      "id": "curr_0038",
+      "file": "../../raw/currency/currency_b01_g025_003.jpg",
+      "reference": "5"
+    },
+    {
+      "id": "curr_0039",
+      "file": "../../raw/currency/currency_b01_g025_006.jpg",
+      "reference": "5"
+    },
+    {
+      "id": "curr_0040",
+      "file": "../../raw/currency/currency_b01_g025_007.jpg",
+      "reference": "5"
+    },
+    {
+      "id": "curr_0041",
+      "file": "../../raw/currency/currency_b01_g025_008.jpg",
+      "reference": "5"
+    },
+    {
+      "id": "curr_0042",
+      "file": "../../raw/currency/currency_b01_g025_009.jpg",
+      "reference": "5"
+    },
+    {
+      "id": "curr_0043",
+      "file": "../../raw/currency/currency_b01_g025_011.jpg",
+      "reference": "5"
+    },
+    {
+      "id": "curr_0044",
+      "file": "../../raw/currency/currency_b01_g029_001.jpg",
+      "reference": "10"
+    },
+    {
+      "id": "curr_0045",
+      "file": "../../raw/currency/currency_b01_g029_002.jpg",
+      "reference": "10"
+    },
+    {
+      "id": "curr_0046",
+      "file": "../../raw/currency/currency_b01_g029_003.jpg",
+      "reference": "10"
+    },
+    {
+      "id": "curr_0047",
+      "file": "../../raw/currency/currency_b01_g029_004.jpg",
+      "reference": "10"
+    },
+    {
+      "id": "curr_0048",
+      "file": "../../raw/currency/currency_b01_g029_005.jpg",
+      "reference": "10"
+    },
+    {
+      "id": "curr_0049",
+      "file": "../../raw/currency/currency_b01_g029_006.jpg",
+      "reference": "10"
+    },
+    {
+      "id": "curr_0050",
+      "file": "../../raw/currency/currency_b01_g029_007.jpg",
+      "reference": "10"
+    },
+    {
+      "id": "curr_0051",
+      "file": "../../raw/currency/currency_b01_g029_008.jpg",
+      "reference": "10"
+    },
+    {
+      "id": "curr_0052",
+      "file": "../../raw/currency/currency_b01_g029_009.jpg",
+      "reference": "10"
+    },
+    {
+      "id": "curr_0053",
+      "file": "../../raw/currency/currency_b01_g029_010.jpg",
+      "reference": "10"
+    },
+    {
+      "id": "curr_0054",
+      "file": "../../raw/currency/currency_b01_g040_001.jpg",
+      "reference": "10"
+    },
+    {
+      "id": "curr_0055",
+      "file": "../../raw/currency/currency_b01_g040_002.jpg",
+      "reference": "10"
+    },
+    {
+      "id": "curr_0056",
+      "file": "../../raw/currency/currency_b01_g040_003.jpg",
+      "reference": "10"
+    },
+    {
+      "id": "curr_0057",
+      "file": "../../raw/currency/currency_b01_g040_004.jpg",
+      "reference": "10"
+    },
+    {
+      "id": "curr_0058",
+      "file": "../../raw/currency/currency_b01_g040_005.jpg",
+      "reference": "10"
+    },
+    {
+      "id": "curr_0059",
+      "file": "../../raw/currency/currency_b01_g040_006.jpg",
+      "reference": "10"
+    },
+    {
+      "id": "curr_0060",
+      "file": "../../raw/currency/currency_b01_g040_007.jpg",
+      "reference": "10"
+    },
+    {
+      "id": "curr_0061",
+      "file": "../../raw/currency/currency_b01_g040_008.jpg",
+      "reference": "10"
+    },
+    {
+      "id": "curr_0062",
+      "file": "../../raw/currency/currency_b01_g040_009.jpg",
+      "reference": "10"
+    },
+    {
+      "id": "curr_0063",
+      "file": "../../raw/currency/currency_b01_g040_010.jpg",
+      "reference": "10"
+    },
+    {
+      "id": "curr_0064",
+      "file": "../../raw/currency/currency_b01_g040_011.jpg",
+      "reference": "10"
+    },
+    {
+      "id": "curr_0065",
+      "file": "../../raw/currency/currency_b01_g040_012.jpg",
+      "reference": "10"
+    },
+    {
+      "id": "curr_0066",
+      "file": "../../raw/currency/currency_b01_g043_001.jpg",
+      "reference": "10"
+    },
+    {
+      "id": "curr_0067",
+      "file": "../../raw/currency/currency_b01_g043_002.jpg",
+      "reference": "10"
+    },
+    {
+      "id": "curr_0068",
+      "file": "../../raw/currency/currency_b01_g043_003.jpg",
+      "reference": "10"
+    },
+    {
+      "id": "curr_0069",
+      "file": "../../raw/currency/currency_b01_g043_004.jpg",
+      "reference": "10"
+    },
+    {
+      "id": "curr_0070",
+      "file": "../../raw/currency/currency_b01_g043_005.jpg",
+      "reference": "10"
+    },
+    {
+      "id": "curr_0071",
+      "file": "../../raw/currency/currency_b01_g043_006.jpg",
+      "reference": "10"
+    },
+    {
+      "id": "curr_0072",
+      "file": "../../raw/currency/currency_b01_g043_007.jpg",
+      "reference": "10"
+    },
+    {
+      "id": "curr_0073",
+      "file": "../../raw/currency/currency_b01_g043_008.jpg",
+      "reference": "10"
+    },
+    {
+      "id": "curr_0074",
+      "file": "../../raw/currency/currency_b02_g043_009.jpg",
+      "reference": "10"
+    },
+    {
+      "id": "curr_0075",
+      "file": "../../raw/currency/currency_b02_g043_010.jpg",
+      "reference": "10"
+    },
+    {
+      "id": "curr_0076",
+      "file": "../../raw/currency/currency_b02_g043_011.jpg",
+      "reference": "10"
+    },
+    {
+      "id": "curr_0077",
+      "file": "../../raw/currency/currency_b02_g043_012.jpg",
+      "reference": "10"
+    },
+    {
+      "id": "curr_0078",
+      "file": "../../raw/currency/currency_b02_g044_001.jpg",
+      "reference": "10"
+    },
+    {
+      "id": "curr_0079",
+      "file": "../../raw/currency/currency_b02_g044_002.jpg",
+      "reference": "10"
+    },
+    {
+      "id": "curr_0080",
+      "file": "../../raw/currency/currency_b02_g044_003.jpg",
+      "reference": "10"
+    },
+    {
+      "id": "curr_0081",
+      "file": "../../raw/currency/currency_b02_g044_004.jpg",
+      "reference": "10"
+    },
+    {
+      "id": "curr_0082",
+      "file": "../../raw/currency/currency_b02_g044_005.jpg",
+      "reference": "10"
+    },
+    {
+      "id": "curr_0083",
+      "file": "../../raw/currency/currency_b02_g044_006.jpg",
+      "reference": "10"
+    },
+    {
+      "id": "curr_0084",
+      "file": "../../raw/currency/currency_b02_g044_007.jpg",
+      "reference": "10"
+    },
+    {
+      "id": "curr_0085",
+      "file": "../../raw/currency/currency_b02_g044_008.jpg",
+      "reference": "10"
+    },
+    {
+      "id": "curr_0086",
+      "file": "../../raw/currency/currency_b02_g044_009.jpg",
+      "reference": "10"
+    },
+    {
+      "id": "curr_0087",
+      "file": "../../raw/currency/currency_b02_g044_010.jpg",
+      "reference": "10"
+    },
+    {
+      "id": "curr_0088",
+      "file": "../../raw/currency/currency_b02_g044_011.jpg",
+      "reference": "10"
+    },
+    {
+      "id": "curr_0089",
+      "file": "../../raw/currency/currency_b02_g044_012.jpg",
+      "reference": "10"
+    },
+    {
+      "id": "curr_0090",
+      "file": "../../raw/currency/currency_b02_g047_001.jpg",
+      "reference": "10"
+    },
+    {
+      "id": "curr_0091",
+      "file": "../../raw/currency/currency_b02_g047_002.jpg",
+      "reference": "10"
+    },
+    {
+      "id": "curr_0092",
+      "file": "../../raw/currency/currency_b02_g047_003.jpg",
+      "reference": "10"
+    },
+    {
+      "id": "curr_0093",
+      "file": "../../raw/currency/currency_b02_g047_004.jpg",
+      "reference": "10"
+    },
+    {
+      "id": "curr_0094",
+      "file": "../../raw/currency/currency_b02_g047_005.jpg",
+      "reference": "10"
+    },
+    {
+      "id": "curr_0095",
+      "file": "../../raw/currency/currency_b02_g047_006.jpg",
+      "reference": "10"
+    },
+    {
+      "id": "curr_0096",
+      "file": "../../raw/currency/currency_b02_g047_007.jpg",
+      "reference": "10"
+    },
+    {
+      "id": "curr_0097",
+      "file": "../../raw/currency/currency_b02_g047_008.jpg",
+      "reference": "10"
+    },
+    {
+      "id": "curr_0098",
+      "file": "../../raw/currency/currency_b02_g047_009.jpg",
+      "reference": "10"
+    },
+    {
+      "id": "curr_0099",
+      "file": "../../raw/currency/currency_b02_g047_010.jpg",
+      "reference": "10"
+    },
+    {
+      "id": "curr_0100",
+      "file": "../../raw/currency/currency_b02_g047_011.jpg",
+      "reference": "10"
+    },
+    {
+      "id": "curr_0101",
+      "file": "../../raw/currency/currency_b02_g047_012.jpg",
+      "reference": "10"
+    },
+    {
+      "id": "curr_0102",
+      "file": "../../raw/currency/currency_b02_g049_002.jpg",
+      "reference": "10"
+    },
+    {
+      "id": "curr_0103",
+      "file": "../../raw/currency/currency_b02_g049_003.jpg",
+      "reference": "10"
+    },
+    {
+      "id": "curr_0104",
+      "file": "../../raw/currency/currency_b02_g049_004.jpg",
+      "reference": "10"
+    },
+    {
+      "id": "curr_0105",
+      "file": "../../raw/currency/currency_b02_g049_005.jpg",
+      "reference": "10"
+    },
+    {
+      "id": "curr_0106",
+      "file": "../../raw/currency/currency_b02_g049_011.jpg",
+      "reference": "10"
+    },
+    {
+      "id": "curr_0107",
+      "file": "../../raw/currency/currency_b02_g049_012.jpg",
+      "reference": "10"
+    },
+    {
+      "id": "curr_0108",
+      "file": "../../raw/currency/currency_b02_g050_003.jpg",
+      "reference": "10"
+    },
+    {
+      "id": "curr_0109",
+      "file": "../../raw/currency/currency_b02_g050_004.jpg",
+      "reference": "10"
+    },
+    {
+      "id": "curr_0110",
+      "file": "../../raw/currency/currency_b02_g050_005.jpg",
+      "reference": "10"
+    },
+    {
+      "id": "curr_0111",
+      "file": "../../raw/currency/currency_b02_g050_011.jpg",
+      "reference": "10"
+    },
+    {
+      "id": "curr_0112",
+      "file": "../../raw/currency/currency_b02_g050_012.jpg",
+      "reference": "10"
+    },
+    {
+      "id": "curr_0113",
+      "file": "../../raw/currency/currency_b02_g054_001.jpg",
+      "reference": "10"
+    },
+    {
+      "id": "curr_0114",
+      "file": "../../raw/currency/currency_b02_g054_002.jpg",
+      "reference": "10"
+    },
+    {
+      "id": "curr_0115",
+      "file": "../../raw/currency/currency_b02_g054_003.jpg",
+      "reference": "10"
+    },
+    {
+      "id": "curr_0116",
+      "file": "../../raw/currency/currency_b02_g054_004.jpg",
+      "reference": "10"
+    },
+    {
+      "id": "curr_0117",
+      "file": "../../raw/currency/currency_b02_g054_005.jpg",
+      "reference": "10"
+    },
+    {
+      "id": "curr_0118",
+      "file": "../../raw/currency/currency_b02_g054_006.jpg",
+      "reference": "10"
+    },
+    {
+      "id": "curr_0119",
+      "file": "../../raw/currency/currency_b02_g054_007.jpg",
+      "reference": "10"
+    },
+    {
+      "id": "curr_0120",
+      "file": "../../raw/currency/currency_b02_g054_008.jpg",
+      "reference": "10"
+    },
+    {
+      "id": "curr_0121",
+      "file": "../../raw/currency/currency_b02_g054_009.jpg",
+      "reference": "10"
+    },
+    {
+      "id": "curr_0122",
+      "file": "../../raw/currency/currency_b02_g054_010.jpg",
+      "reference": "10"
+    },
+    {
+      "id": "curr_0123",
+      "file": "../../raw/currency/currency_b02_g054_011.jpg",
+      "reference": "10"
+    },
+    {
+      "id": "curr_0124",
+      "file": "../../raw/currency/currency_b02_g054_012.jpg",
+      "reference": "10"
+    },
+    {
+      "id": "curr_0125",
+      "file": "../../raw/currency/currency_b02_g063_001.jpg",
+      "reference": "10"
+    },
+    {
+      "id": "curr_0126",
+      "file": "../../raw/currency/currency_b02_g063_002.jpg",
+      "reference": "10"
+    },
+    {
+      "id": "curr_0127",
+      "file": "../../raw/currency/currency_b02_g063_003.jpg",
+      "reference": "10"
+    },
+    {
+      "id": "curr_0128",
+      "file": "../../raw/currency/currency_b02_g063_004.jpg",
+      "reference": "10"
+    },
+    {
+      "id": "curr_0129",
+      "file": "../../raw/currency/currency_b02_g063_005.jpg",
+      "reference": "10"
+    },
+    {
+      "id": "curr_0130",
+      "file": "../../raw/currency/currency_b02_g063_006.jpg",
+      "reference": "10"
+    },
+    {
+      "id": "curr_0131",
+      "file": "../../raw/currency/currency_b02_g063_007.jpg",
+      "reference": "10"
+    },
+    {
+      "id": "curr_0132",
+      "file": "../../raw/currency/currency_b02_g063_008.jpg",
+      "reference": "10"
+    },
+    {
+      "id": "curr_0133",
+      "file": "../../raw/currency/currency_b02_g063_009.jpg",
+      "reference": "10"
+    },
+    {
+      "id": "curr_0134",
+      "file": "../../raw/currency/currency_b02_g063_010.jpg",
+      "reference": "10"
+    },
+    {
+      "id": "curr_0135",
+      "file": "../../raw/currency/currency_b02_g063_011.jpg",
+      "reference": "10"
+    },
+    {
+      "id": "curr_0136",
+      "file": "../../raw/currency/currency_b02_g063_012.jpg",
+      "reference": "10"
+    },
+    {
+      "id": "curr_0137",
+      "file": "../../raw/currency/currency_b02_g066_001.jpg",
+      "reference": "10"
+    },
+    {
+      "id": "curr_0138",
+      "file": "../../raw/currency/currency_b02_g066_002.jpg",
+      "reference": "10"
+    },
+    {
+      "id": "curr_0139",
+      "file": "../../raw/currency/currency_b02_g066_003.jpg",
+      "reference": "10"
+    },
+    {
+      "id": "curr_0140",
+      "file": "../../raw/currency/currency_b02_g066_004.jpg",
+      "reference": "10"
+    },
+    {
+      "id": "curr_0141",
+      "file": "../../raw/currency/currency_b02_g066_005.jpg",
+      "reference": "10"
+    },
+    {
+      "id": "curr_0142",
+      "file": "../../raw/currency/currency_b02_g066_006.jpg",
+      "reference": "10"
+    },
+    {
+      "id": "curr_0143",
+      "file": "../../raw/currency/currency_b02_g066_007.jpg",
+      "reference": "10"
+    },
+    {
+      "id": "curr_0144",
+      "file": "../../raw/currency/currency_b02_g066_009.jpg",
+      "reference": "10"
+    },
+    {
+      "id": "curr_0145",
+      "file": "../../raw/currency/currency_b02_g066_010.jpg",
+      "reference": "10"
+    },
+    {
+      "id": "curr_0146",
+      "file": "../../raw/currency/currency_b02_g069_001.jpg",
+      "reference": "10"
+    },
+    {
+      "id": "curr_0147",
+      "file": "../../raw/currency/currency_b02_g069_002.jpg",
+      "reference": "10"
+    },
+    {
+      "id": "curr_0148",
+      "file": "../../raw/currency/currency_b02_g069_003.jpg",
+      "reference": "10"
+    },
+    {
+      "id": "curr_0149",
+      "file": "../../raw/currency/currency_b02_g069_004.jpg",
+      "reference": "10"
+    },
+    {
+      "id": "curr_0150",
+      "file": "../../raw/currency/currency_b02_g069_005.jpg",
+      "reference": "10"
+    },
+    {
+      "id": "curr_0151",
+      "file": "../../raw/currency/currency_b02_g069_006.jpg",
+      "reference": "10"
+    },
+    {
+      "id": "curr_0152",
+      "file": "../../raw/currency/currency_b02_g069_007.jpg",
+      "reference": "10"
+    },
+    {
+      "id": "curr_0153",
+      "file": "../../raw/currency/currency_b02_g069_008.jpg",
+      "reference": "10"
+    },
+    {
+      "id": "curr_0154",
+      "file": "../../raw/currency/currency_b02_g069_009.jpg",
+      "reference": "10"
+    },
+    {
+      "id": "curr_0155",
+      "file": "../../raw/currency/currency_b02_g069_010.jpg",
+      "reference": "10"
+    },
+    {
+      "id": "curr_0156",
+      "file": "../../raw/currency/currency_b02_g069_011.jpg",
+      "reference": "10"
+    },
+    {
+      "id": "curr_0157",
+      "file": "../../raw/currency/currency_b02_g069_012.jpg",
+      "reference": "10"
+    },
+    {
+      "id": "curr_0158",
+      "file": "../../raw/currency/currency_b02_g072_002.jpg",
+      "reference": "10"
+    },
+    {
+      "id": "curr_0159",
+      "file": "../../raw/currency/currency_b02_g072_003.jpg",
+      "reference": "10"
+    },
+    {
+      "id": "curr_0160",
+      "file": "../../raw/currency/currency_b02_g072_004.jpg",
+      "reference": "10"
+    },
+    {
+      "id": "curr_0161",
+      "file": "../../raw/currency/currency_b02_g072_005.jpg",
+      "reference": "10"
+    },
+    {
+      "id": "curr_0162",
+      "file": "../../raw/currency/currency_b02_g072_006.jpg",
+      "reference": "10"
+    },
+    {
+      "id": "curr_0163",
+      "file": "../../raw/currency/currency_b02_g072_007.jpg",
+      "reference": "10"
+    },
+    {
+      "id": "curr_0164",
+      "file": "../../raw/currency/currency_b02_g073_001.jpg",
+      "reference": "20"
+    },
+    {
+      "id": "curr_0165",
+      "file": "../../raw/currency/currency_b02_g073_002.jpg",
+      "reference": "20"
+    },
+    {
+      "id": "curr_0166",
+      "file": "../../raw/currency/currency_b02_g073_003.jpg",
+      "reference": "20"
+    },
+    {
+      "id": "curr_0167",
+      "file": "../../raw/currency/currency_b02_g073_004.jpg",
+      "reference": "20"
+    },
+    {
+      "id": "curr_0168",
+      "file": "../../raw/currency/currency_b02_g073_005.jpg",
+      "reference": "20"
+    },
+    {
+      "id": "curr_0169",
+      "file": "../../raw/currency/currency_b03_g088_001.jpg",
+      "reference": "20"
+    },
+    {
+      "id": "curr_0170",
+      "file": "../../raw/currency/currency_b03_g088_002.jpg",
+      "reference": "20"
+    },
+    {
+      "id": "curr_0171",
+      "file": "../../raw/currency/currency_b03_g088_003.jpg",
+      "reference": "20"
+    },
+    {
+      "id": "curr_0172",
+      "file": "../../raw/currency/currency_b03_g088_004.jpg",
+      "reference": "20"
+    },
+    {
+      "id": "curr_0173",
+      "file": "../../raw/currency/currency_b03_g088_006.jpg",
+      "reference": "20"
+    },
+    {
+      "id": "curr_0174",
+      "file": "../../raw/currency/currency_b03_g088_007.jpg",
+      "reference": "20"
+    },
+    {
+      "id": "curr_0175",
+      "file": "../../raw/currency/currency_b03_g088_008.jpg",
+      "reference": "20"
+    },
+    {
+      "id": "curr_0176",
+      "file": "../../raw/currency/currency_b03_g088_009.jpg",
+      "reference": "20"
+    },
+    {
+      "id": "curr_0177",
+      "file": "../../raw/currency/currency_b03_g088_010.jpg",
+      "reference": "20"
+    },
+    {
+      "id": "curr_0178",
+      "file": "../../raw/currency/currency_b03_g088_011.jpg",
+      "reference": "20"
+    },
+    {
+      "id": "curr_0179",
+      "file": "../../raw/currency/currency_b03_g088_012.jpg",
+      "reference": "20"
+    },
+    {
+      "id": "curr_0180",
+      "file": "../../raw/currency/currency_b03_g094_001.jpg",
+      "reference": "20"
+    },
+    {
+      "id": "curr_0181",
+      "file": "../../raw/currency/currency_b03_g094_004.jpg",
+      "reference": "20"
+    },
+    {
+      "id": "curr_0182",
+      "file": "../../raw/currency/currency_b03_g094_005.jpg",
+      "reference": "20"
+    },
+    {
+      "id": "curr_0183",
+      "file": "../../raw/currency/currency_b03_g094_006.jpg",
+      "reference": "20"
+    },
+    {
+      "id": "curr_0184",
+      "file": "../../raw/currency/currency_b03_g094_007.jpg",
+      "reference": "20"
+    },
+    {
+      "id": "curr_0185",
+      "file": "../../raw/currency/currency_b03_g094_011.jpg",
+      "reference": "20"
+    },
+    {
+      "id": "curr_0186",
+      "file": "../../raw/currency/currency_b03_g094_012.jpg",
+      "reference": "20"
+    },
+    {
+      "id": "curr_0187",
+      "file": "../../raw/currency/currency_b03_g099_001.jpg",
+      "reference": "20"
+    },
+    {
+      "id": "curr_0188",
+      "file": "../../raw/currency/currency_b03_g099_002.jpg",
+      "reference": "20"
+    },
+    {
+      "id": "curr_0189",
+      "file": "../../raw/currency/currency_b03_g099_003.jpg",
+      "reference": "20"
+    },
+    {
+      "id": "curr_0190",
+      "file": "../../raw/currency/currency_b03_g099_004.jpg",
+      "reference": "20"
+    },
+    {
+      "id": "curr_0191",
+      "file": "../../raw/currency/currency_b03_g099_005.jpg",
+      "reference": "20"
+    },
+    {
+      "id": "curr_0192",
+      "file": "../../raw/currency/currency_b03_g099_006.jpg",
+      "reference": "20"
+    },
+    {
+      "id": "curr_0193",
+      "file": "../../raw/currency/currency_b03_g118_002.jpg",
+      "reference": "20"
+    },
+    {
+      "id": "curr_0194",
+      "file": "../../raw/currency/currency_b03_g118_003.jpg",
+      "reference": "20"
+    },
+    {
+      "id": "curr_0195",
+      "file": "../../raw/currency/currency_b03_g118_004.jpg",
+      "reference": "20"
+    },
+    {
+      "id": "curr_0196",
+      "file": "../../raw/currency/currency_b03_g118_009.jpg",
+      "reference": "20"
+    },
+    {
+      "id": "curr_0197",
+      "file": "../../raw/currency/currency_b03_g118_010.jpg",
+      "reference": "20"
+    },
+    {
+      "id": "curr_0198",
+      "file": "../../raw/currency/currency_b03_g122_009.jpg",
+      "reference": "20"
+    },
+    {
+      "id": "curr_0199",
+      "file": "../../raw/currency/currency_b03_g126_001.jpg",
+      "reference": "50"
+    },
+    {
+      "id": "curr_0200",
+      "file": "../../raw/currency/currency_b03_g126_002.jpg",
+      "reference": "50"
+    },
+    {
+      "id": "curr_0201",
+      "file": "../../raw/currency/currency_b03_g126_003.jpg",
+      "reference": "50"
+    },
+    {
+      "id": "curr_0202",
+      "file": "../../raw/currency/currency_b03_g126_004.jpg",
+      "reference": "50"
+    },
+    {
+      "id": "curr_0203",
+      "file": "../../raw/currency/currency_b03_g126_005.jpg",
+      "reference": "50"
+    },
+    {
+      "id": "curr_0204",
+      "file": "../../raw/currency/currency_b03_g126_006.jpg",
+      "reference": "50"
+    },
+    {
+      "id": "curr_0205",
+      "file": "../../raw/currency/currency_b03_g126_007.jpg",
+      "reference": "50"
+    },
+    {
+      "id": "curr_0206",
+      "file": "../../raw/currency/currency_b03_g126_008.jpg",
+      "reference": "50"
+    },
+    {
+      "id": "curr_0207",
+      "file": "../../raw/currency/currency_b03_g126_009.jpg",
+      "reference": "50"
+    },
+    {
+      "id": "curr_0208",
+      "file": "../../raw/currency/currency_b03_g126_010.jpg",
+      "reference": "50"
+    },
+    {
+      "id": "curr_0209",
+      "file": "../../raw/currency/currency_b03_g126_011.jpg",
+      "reference": "50"
+    },
+    {
+      "id": "curr_0210",
+      "file": "../../raw/currency/currency_b03_g126_012.jpg",
+      "reference": "50"
+    },
+    {
+      "id": "curr_0211",
+      "file": "../../raw/currency/currency_b04_g130_001.jpg",
+      "reference": "50"
+    },
+    {
+      "id": "curr_0212",
+      "file": "../../raw/currency/currency_b04_g130_002.jpg",
+      "reference": "50"
+    },
+    {
+      "id": "curr_0213",
+      "file": "../../raw/currency/currency_b04_g130_003.jpg",
+      "reference": "50"
+    },
+    {
+      "id": "curr_0214",
+      "file": "../../raw/currency/currency_b04_g130_004.jpg",
+      "reference": "50"
+    },
+    {
+      "id": "curr_0215",
+      "file": "../../raw/currency/currency_b04_g130_005.jpg",
+      "reference": "50"
+    },
+    {
+      "id": "curr_0216",
+      "file": "../../raw/currency/currency_b04_g130_006.jpg",
+      "reference": "50"
+    },
+    {
+      "id": "curr_0217",
+      "file": "../../raw/currency/currency_b04_g130_007.jpg",
+      "reference": "50"
+    },
+    {
+      "id": "curr_0218",
+      "file": "../../raw/currency/currency_b04_g130_008.jpg",
+      "reference": "50"
+    },
+    {
+      "id": "curr_0219",
+      "file": "../../raw/currency/currency_b04_g130_009.jpg",
+      "reference": "50"
+    },
+    {
+      "id": "curr_0220",
+      "file": "../../raw/currency/currency_b04_g130_010.jpg",
+      "reference": "50"
+    },
+    {
+      "id": "curr_0221",
+      "file": "../../raw/currency/currency_b04_g130_011.jpg",
+      "reference": "50"
+    },
+    {
+      "id": "curr_0222",
+      "file": "../../raw/currency/currency_b04_g130_012.jpg",
+      "reference": "50"
+    },
+    {
+      "id": "curr_0223",
+      "file": "../../raw/currency/currency_b04_g131_001.jpg",
+      "reference": "50"
+    },
+    {
+      "id": "curr_0224",
+      "file": "../../raw/currency/currency_b04_g131_002.jpg",
+      "reference": "50"
+    },
+    {
+      "id": "curr_0225",
+      "file": "../../raw/currency/currency_b04_g131_003.jpg",
+      "reference": "50"
+    },
+    {
+      "id": "curr_0226",
+      "file": "../../raw/currency/currency_b04_g131_004.jpg",
+      "reference": "50"
+    },
+    {
+      "id": "curr_0227",
+      "file": "../../raw/currency/currency_b04_g131_005.jpg",
+      "reference": "50"
+    },
+    {
+      "id": "curr_0228",
+      "file": "../../raw/currency/currency_b04_g131_006.jpg",
+      "reference": "50"
+    },
+    {
+      "id": "curr_0229",
+      "file": "../../raw/currency/currency_b04_g131_007.jpg",
+      "reference": "50"
+    },
+    {
+      "id": "curr_0230",
+      "file": "../../raw/currency/currency_b04_g131_008.jpg",
+      "reference": "50"
+    },
+    {
+      "id": "curr_0231",
+      "file": "../../raw/currency/currency_b04_g131_009.jpg",
+      "reference": "50"
+    },
+    {
+      "id": "curr_0232",
+      "file": "../../raw/currency/currency_b04_g131_010.jpg",
+      "reference": "50"
+    },
+    {
+      "id": "curr_0233",
+      "file": "../../raw/currency/currency_b04_g131_011.jpg",
+      "reference": "50"
+    },
+    {
+      "id": "curr_0234",
+      "file": "../../raw/currency/currency_b04_g131_012.jpg",
+      "reference": "50"
+    },
+    {
+      "id": "curr_0235",
+      "file": "../../raw/currency/currency_b04_g132_001.jpg",
+      "reference": "50"
+    },
+    {
+      "id": "curr_0236",
+      "file": "../../raw/currency/currency_b04_g132_003.jpg",
+      "reference": "50"
+    },
+    {
+      "id": "curr_0237",
+      "file": "../../raw/currency/currency_b04_g132_004.jpg",
+      "reference": "50"
+    },
+    {
+      "id": "curr_0238",
+      "file": "../../raw/currency/currency_b04_g132_005.jpg",
+      "reference": "50"
+    },
+    {
+      "id": "curr_0239",
+      "file": "../../raw/currency/currency_b04_g132_006.jpg",
+      "reference": "50"
+    },
+    {
+      "id": "curr_0240",
+      "file": "../../raw/currency/currency_b04_g132_007.jpg",
+      "reference": "50"
+    },
+    {
+      "id": "curr_0241",
+      "file": "../../raw/currency/currency_b04_g132_008.jpg",
+      "reference": "50"
+    },
+    {
+      "id": "curr_0242",
+      "file": "../../raw/currency/currency_b04_g132_009.jpg",
+      "reference": "50"
+    },
+    {
+      "id": "curr_0243",
+      "file": "../../raw/currency/currency_b04_g132_010.jpg",
+      "reference": "50"
+    },
+    {
+      "id": "curr_0244",
+      "file": "../../raw/currency/currency_b04_g132_011.jpg",
+      "reference": "50"
+    },
+    {
+      "id": "curr_0245",
+      "file": "../../raw/currency/currency_b04_g132_012.jpg",
+      "reference": "50"
+    },
+    {
+      "id": "curr_0246",
+      "file": "../../raw/currency/currency_b04_g134_001.jpg",
+      "reference": "50"
+    },
+    {
+      "id": "curr_0247",
+      "file": "../../raw/currency/currency_b04_g134_002.jpg",
+      "reference": "50"
+    },
+    {
+      "id": "curr_0248",
+      "file": "../../raw/currency/currency_b04_g134_003.jpg",
+      "reference": "50"
+    },
+    {
+      "id": "curr_0249",
+      "file": "../../raw/currency/currency_b04_g134_004.jpg",
+      "reference": "50"
+    },
+    {
+      "id": "curr_0250",
+      "file": "../../raw/currency/currency_b04_g134_005.jpg",
+      "reference": "50"
+    },
+    {
+      "id": "curr_0251",
+      "file": "../../raw/currency/currency_b04_g134_006.jpg",
+      "reference": "50"
+    },
+    {
+      "id": "curr_0252",
+      "file": "../../raw/currency/currency_b04_g134_007.jpg",
+      "reference": "50"
+    },
+    {
+      "id": "curr_0253",
+      "file": "../../raw/currency/currency_b04_g134_008.jpg",
+      "reference": "50"
+    },
+    {
+      "id": "curr_0254",
+      "file": "../../raw/currency/currency_b04_g134_009.jpg",
+      "reference": "50"
+    },
+    {
+      "id": "curr_0255",
+      "file": "../../raw/currency/currency_b04_g134_010.jpg",
+      "reference": "50"
+    },
+    {
+      "id": "curr_0256",
+      "file": "../../raw/currency/currency_b04_g134_011.jpg",
+      "reference": "50"
+    },
+    {
+      "id": "curr_0257",
+      "file": "../../raw/currency/currency_b04_g134_012.jpg",
+      "reference": "50"
+    },
+    {
+      "id": "curr_0258",
+      "file": "../../raw/currency/currency_b04_g141_001.jpg",
+      "reference": "50"
+    },
+    {
+      "id": "curr_0259",
+      "file": "../../raw/currency/currency_b04_g141_002.jpg",
+      "reference": "50"
+    },
+    {
+      "id": "curr_0260",
+      "file": "../../raw/currency/currency_b04_g141_003.jpg",
+      "reference": "50"
+    },
+    {
+      "id": "curr_0261",
+      "file": "../../raw/currency/currency_b04_g141_004.jpg",
+      "reference": "50"
+    },
+    {
+      "id": "curr_0262",
+      "file": "../../raw/currency/currency_b04_g141_005.jpg",
+      "reference": "50"
+    },
+    {
+      "id": "curr_0263",
+      "file": "../../raw/currency/currency_b04_g141_006.jpg",
+      "reference": "50"
+    },
+    {
+      "id": "curr_0264",
+      "file": "../../raw/currency/currency_b04_g141_007.jpg",
+      "reference": "50"
+    },
+    {
+      "id": "curr_0265",
+      "file": "../../raw/currency/currency_b04_g141_008.jpg",
+      "reference": "50"
+    },
+    {
+      "id": "curr_0266",
+      "file": "../../raw/currency/currency_b04_g141_009.jpg",
+      "reference": "50"
+    },
+    {
+      "id": "curr_0267",
+      "file": "../../raw/currency/currency_b04_g141_010.jpg",
+      "reference": "50"
+    },
+    {
+      "id": "curr_0268",
+      "file": "../../raw/currency/currency_b04_g141_011.jpg",
+      "reference": "50"
+    },
+    {
+      "id": "curr_0269",
+      "file": "../../raw/currency/currency_b04_g141_012.jpg",
+      "reference": "50"
+    },
+    {
+      "id": "curr_0270",
+      "file": "../../raw/currency/currency_b04_g142_001.jpg",
+      "reference": "50"
+    },
+    {
+      "id": "curr_0271",
+      "file": "../../raw/currency/currency_b04_g142_002.jpg",
+      "reference": "50"
+    },
+    {
+      "id": "curr_0272",
+      "file": "../../raw/currency/currency_b04_g142_003.jpg",
+      "reference": "50"
+    },
+    {
+      "id": "curr_0273",
+      "file": "../../raw/currency/currency_b04_g142_004.jpg",
+      "reference": "50"
+    },
+    {
+      "id": "curr_0274",
+      "file": "../../raw/currency/currency_b04_g142_005.jpg",
+      "reference": "50"
+    },
+    {
+      "id": "curr_0275",
+      "file": "../../raw/currency/currency_b04_g142_006.jpg",
+      "reference": "50"
+    },
+    {
+      "id": "curr_0276",
+      "file": "../../raw/currency/currency_b04_g142_007.jpg",
+      "reference": "50"
+    },
+    {
+      "id": "curr_0277",
+      "file": "../../raw/currency/currency_b04_g142_008.jpg",
+      "reference": "50"
+    },
+    {
+      "id": "curr_0278",
+      "file": "../../raw/currency/currency_b04_g142_009.jpg",
+      "reference": "50"
+    },
+    {
+      "id": "curr_0279",
+      "file": "../../raw/currency/currency_b04_g142_010.jpg",
+      "reference": "50"
+    },
+    {
+      "id": "curr_0280",
+      "file": "../../raw/currency/currency_b04_g142_011.jpg",
+      "reference": "50"
+    },
+    {
+      "id": "curr_0281",
+      "file": "../../raw/currency/currency_b04_g142_012.jpg",
+      "reference": "50"
+    },
+    {
+      "id": "curr_0282",
+      "file": "../../raw/currency/currency_b04_g143_001.jpg",
+      "reference": "50"
+    },
+    {
+      "id": "curr_0283",
+      "file": "../../raw/currency/currency_b04_g143_002.jpg",
+      "reference": "50"
+    },
+    {
+      "id": "curr_0284",
+      "file": "../../raw/currency/currency_b04_g143_003.jpg",
+      "reference": "50"
+    },
+    {
+      "id": "curr_0285",
+      "file": "../../raw/currency/currency_b04_g143_004.jpg",
+      "reference": "50"
+    },
+    {
+      "id": "curr_0286",
+      "file": "../../raw/currency/currency_b04_g143_005.jpg",
+      "reference": "50"
+    },
+    {
+      "id": "curr_0287",
+      "file": "../../raw/currency/currency_b04_g143_006.jpg",
+      "reference": "50"
+    },
+    {
+      "id": "curr_0288",
+      "file": "../../raw/currency/currency_b04_g143_007.jpg",
+      "reference": "50"
+    },
+    {
+      "id": "curr_0289",
+      "file": "../../raw/currency/currency_b04_g143_008.jpg",
+      "reference": "50"
+    },
+    {
+      "id": "curr_0290",
+      "file": "../../raw/currency/currency_b04_g143_009.jpg",
+      "reference": "50"
+    },
+    {
+      "id": "curr_0291",
+      "file": "../../raw/currency/currency_b04_g143_010.jpg",
+      "reference": "50"
+    },
+    {
+      "id": "curr_0292",
+      "file": "../../raw/currency/currency_b04_g143_011.jpg",
+      "reference": "50"
+    },
+    {
+      "id": "curr_0293",
+      "file": "../../raw/currency/currency_b04_g143_012.jpg",
+      "reference": "50"
+    },
+    {
+      "id": "curr_0294",
+      "file": "../../raw/currency/currency_b04_g148_006.jpg",
+      "reference": "50"
+    },
+    {
+      "id": "curr_0295",
+      "file": "../../raw/currency/currency_b04_g148_007.jpg",
+      "reference": "50"
+    },
+    {
+      "id": "curr_0296",
+      "file": "../../raw/currency/currency_b04_g148_008.jpg",
+      "reference": "50"
+    },
+    {
+      "id": "curr_0297",
+      "file": "../../raw/currency/currency_b04_g148_009.jpg",
+      "reference": "50"
+    },
+    {
+      "id": "curr_0298",
+      "file": "../../raw/currency/currency_b04_g148_011.jpg",
+      "reference": "50"
+    },
+    {
+      "id": "curr_0299",
+      "file": "../../raw/currency/currency_b04_g148_012.jpg",
+      "reference": "50"
+    },
+    {
+      "id": "curr_0300",
+      "file": "../../raw/currency/currency_b04_g150_001.jpg",
+      "reference": "50"
+    },
+    {
+      "id": "curr_0301",
+      "file": "../../raw/currency/currency_b04_g150_002.jpg",
+      "reference": "50"
+    },
+    {
+      "id": "curr_0302",
+      "file": "../../raw/currency/currency_b04_g150_005.jpg",
+      "reference": "50"
+    },
+    {
+      "id": "curr_0303",
+      "file": "../../raw/currency/currency_b04_g150_007.jpg",
+      "reference": "50"
+    },
+    {
+      "id": "curr_0304",
+      "file": "../../raw/currency/currency_b04_g150_009.jpg",
+      "reference": "50"
+    },
+    {
+      "id": "curr_0305",
+      "file": "../../raw/currency/currency_b04_g150_010.jpg",
+      "reference": "50"
+    },
+    {
+      "id": "curr_0306",
+      "file": "../../raw/currency/currency_b04_g150_011.jpg",
+      "reference": "50"
+    },
+    {
+      "id": "curr_0307",
+      "file": "../../raw/currency/currency_b04_g150_012.jpg",
+      "reference": "50"
+    },
+    {
+      "id": "curr_0308",
+      "file": "../../raw/currency/currency_b04_g153_001.jpg",
+      "reference": "100"
+    },
+    {
+      "id": "curr_0309",
+      "file": "../../raw/currency/currency_b04_g153_002.jpg",
+      "reference": "100"
+    },
+    {
+      "id": "curr_0310",
+      "file": "../../raw/currency/currency_b04_g153_003.jpg",
+      "reference": "100"
+    },
+    {
+      "id": "curr_0311",
+      "file": "../../raw/currency/currency_b04_g153_004.jpg",
+      "reference": "100"
+    },
+    {
+      "id": "curr_0312",
+      "file": "../../raw/currency/currency_b04_g153_005.jpg",
+      "reference": "100"
+    },
+    {
+      "id": "curr_0313",
+      "file": "../../raw/currency/currency_b04_g153_006.jpg",
+      "reference": "100"
+    },
+    {
+      "id": "curr_0314",
+      "file": "../../raw/currency/currency_b04_g153_007.jpg",
+      "reference": "100"
+    },
+    {
+      "id": "curr_0315",
+      "file": "../../raw/currency/currency_b04_g153_008.jpg",
+      "reference": "100"
+    },
+    {
+      "id": "curr_0316",
+      "file": "../../raw/currency/currency_b04_g153_009.jpg",
+      "reference": "100"
+    },
+    {
+      "id": "curr_0317",
+      "file": "../../raw/currency/currency_b04_g153_010.jpg",
+      "reference": "100"
+    },
+    {
+      "id": "curr_0318",
+      "file": "../../raw/currency/currency_b04_g153_011.jpg",
+      "reference": "100"
+    },
+    {
+      "id": "curr_0319",
+      "file": "../../raw/currency/currency_b04_g153_012.jpg",
+      "reference": "100"
+    },
+    {
+      "id": "curr_0320",
+      "file": "../../raw/currency/currency_b04_g159_001.jpg",
+      "reference": "100"
+    },
+    {
+      "id": "curr_0321",
+      "file": "../../raw/currency/currency_b04_g159_002.jpg",
+      "reference": "100"
+    },
+    {
+      "id": "curr_0322",
+      "file": "../../raw/currency/currency_b04_g159_003.jpg",
+      "reference": "100"
+    },
+    {
+      "id": "curr_0323",
+      "file": "../../raw/currency/currency_b04_g159_004.jpg",
+      "reference": "100"
+    },
+    {
+      "id": "curr_0324",
+      "file": "../../raw/currency/currency_b04_g159_005.jpg",
+      "reference": "100"
+    },
+    {
+      "id": "curr_0325",
+      "file": "../../raw/currency/currency_b04_g159_006.jpg",
+      "reference": "100"
+    },
+    {
+      "id": "curr_0326",
+      "file": "../../raw/currency/currency_b04_g159_007.jpg",
+      "reference": "100"
+    },
+    {
+      "id": "curr_0327",
+      "file": "../../raw/currency/currency_b04_g159_008.jpg",
+      "reference": "100"
+    },
+    {
+      "id": "curr_0328",
+      "file": "../../raw/currency/currency_b04_g159_009.jpg",
+      "reference": "100"
+    },
+    {
+      "id": "curr_0329",
+      "file": "../../raw/currency/currency_b04_g159_010.jpg",
+      "reference": "100"
+    },
+    {
+      "id": "curr_0330",
+      "file": "../../raw/currency/currency_b04_g159_011.jpg",
+      "reference": "100"
+    },
+    {
+      "id": "curr_0331",
+      "file": "../../raw/currency/currency_b04_g159_012.jpg",
+      "reference": "100"
+    },
+    {
+      "id": "curr_0332",
+      "file": "../../raw/currency/currency_b04_g160_001.jpg",
+      "reference": "100"
+    },
+    {
+      "id": "curr_0333",
+      "file": "../../raw/currency/currency_b04_g160_002.jpg",
+      "reference": "100"
+    },
+    {
+      "id": "curr_0334",
+      "file": "../../raw/currency/currency_b04_g160_003.jpg",
+      "reference": "100"
+    },
+    {
+      "id": "curr_0335",
+      "file": "../../raw/currency/currency_b04_g160_004.jpg",
+      "reference": "100"
+    },
+    {
+      "id": "curr_0336",
+      "file": "../../raw/currency/currency_b04_g160_005.jpg",
+      "reference": "100"
+    },
+    {
+      "id": "curr_0337",
+      "file": "../../raw/currency/currency_b04_g160_006.jpg",
+      "reference": "100"
+    },
+    {
+      "id": "curr_0338",
+      "file": "../../raw/currency/currency_b04_g160_007.jpg",
+      "reference": "100"
+    },
+    {
+      "id": "curr_0339",
+      "file": "../../raw/currency/currency_b04_g160_008.jpg",
+      "reference": "100"
+    },
+    {
+      "id": "curr_0340",
+      "file": "../../raw/currency/currency_b04_g160_009.jpg",
+      "reference": "100"
+    },
+    {
+      "id": "curr_0341",
+      "file": "../../raw/currency/currency_b04_g160_010.jpg",
+      "reference": "100"
+    },
+    {
+      "id": "curr_0342",
+      "file": "../../raw/currency/currency_b04_g160_011.jpg",
+      "reference": "100"
+    },
+    {
+      "id": "curr_0343",
+      "file": "../../raw/currency/currency_b04_g160_012.jpg",
+      "reference": "100"
+    },
+    {
+      "id": "curr_0344",
+      "file": "../../raw/currency/currency_b04_g162_001.jpg",
+      "reference": "100"
+    },
+    {
+      "id": "curr_0345",
+      "file": "../../raw/currency/currency_b04_g162_002.jpg",
+      "reference": "100"
+    },
+    {
+      "id": "curr_0346",
+      "file": "../../raw/currency/currency_b04_g162_003.jpg",
+      "reference": "100"
+    },
+    {
+      "id": "curr_0347",
+      "file": "../../raw/currency/currency_b04_g162_004.jpg",
+      "reference": "100"
+    },
+    {
+      "id": "curr_0348",
+      "file": "../../raw/currency/currency_b04_g162_005.jpg",
+      "reference": "100"
+    },
+    {
+      "id": "curr_0349",
+      "file": "../../raw/currency/currency_b04_g162_006.jpg",
+      "reference": "100"
+    },
+    {
+      "id": "curr_0350",
+      "file": "../../raw/currency/currency_b04_g162_007.jpg",
+      "reference": "100"
+    },
+    {
+      "id": "curr_0351",
+      "file": "../../raw/currency/currency_b04_g162_008.jpg",
+      "reference": "100"
+    },
+    {
+      "id": "curr_0352",
+      "file": "../../raw/currency/currency_b04_g162_009.jpg",
+      "reference": "100"
+    },
+    {
+      "id": "curr_0353",
+      "file": "../../raw/currency/currency_b04_g162_010.jpg",
+      "reference": "100"
+    },
+    {
+      "id": "curr_0354",
+      "file": "../../raw/currency/currency_b04_g162_011.jpg",
+      "reference": "100"
+    },
+    {
+      "id": "curr_0355",
+      "file": "../../raw/currency/currency_b04_g162_012.jpg",
+      "reference": "100"
+    },
+    {
+      "id": "curr_0356",
+      "file": "../../raw/currency/currency_b04_g165_001.jpg",
+      "reference": "100"
+    },
+    {
+      "id": "curr_0357",
+      "file": "../../raw/currency/currency_b04_g165_002.jpg",
+      "reference": "100"
+    },
+    {
+      "id": "curr_0358",
+      "file": "../../raw/currency/currency_b04_g165_003.jpg",
+      "reference": "100"
+    },
+    {
+      "id": "curr_0359",
+      "file": "../../raw/currency/currency_b04_g165_004.jpg",
+      "reference": "100"
+    },
+    {
+      "id": "curr_0360",
+      "file": "../../raw/currency/currency_b04_g165_005.jpg",
+      "reference": "100"
+    },
+    {
+      "id": "curr_0361",
+      "file": "../../raw/currency/currency_b04_g165_006.jpg",
+      "reference": "100"
+    },
+    {
+      "id": "curr_0362",
+      "file": "../../raw/currency/currency_b04_g165_007.jpg",
+      "reference": "100"
+    },
+    {
+      "id": "curr_0363",
+      "file": "../../raw/currency/currency_b04_g165_008.jpg",
+      "reference": "100"
+    },
+    {
+      "id": "curr_0364",
+      "file": "../../raw/currency/currency_b04_g165_009.jpg",
+      "reference": "100"
+    },
+    {
+      "id": "curr_0365",
+      "file": "../../raw/currency/currency_b04_g165_010.jpg",
+      "reference": "100"
+    },
+    {
+      "id": "curr_0366",
+      "file": "../../raw/currency/currency_b04_g165_011.jpg",
+      "reference": "100"
+    },
+    {
+      "id": "curr_0367",
+      "file": "../../raw/currency/currency_b04_g165_012.jpg",
+      "reference": "100"
+    },
+    {
+      "id": "curr_0368",
+      "file": "../../raw/currency/currency_b04_g170_001.jpg",
+      "reference": "100"
+    },
+    {
+      "id": "curr_0369",
+      "file": "../../raw/currency/currency_b04_g170_002.jpg",
+      "reference": "100"
+    },
+    {
+      "id": "curr_0370",
+      "file": "../../raw/currency/currency_b04_g170_003.jpg",
+      "reference": "100"
+    },
+    {
+      "id": "curr_0371",
+      "file": "../../raw/currency/currency_b04_g170_004.jpg",
+      "reference": "100"
+    },
+    {
+      "id": "curr_0372",
+      "file": "../../raw/currency/currency_b04_g170_005.jpg",
+      "reference": "100"
+    },
+    {
+      "id": "curr_0373",
+      "file": "../../raw/currency/currency_b04_g170_006.jpg",
+      "reference": "100"
+    },
+    {
+      "id": "curr_0374",
+      "file": "../../raw/currency/currency_b04_g170_007.jpg",
+      "reference": "100"
+    },
+    {
+      "id": "curr_0375",
+      "file": "../../raw/currency/currency_b04_g170_008.jpg",
+      "reference": "100"
+    },
+    {
+      "id": "curr_0376",
+      "file": "../../raw/currency/currency_b04_g170_009.jpg",
+      "reference": "100"
+    },
+    {
+      "id": "curr_0377",
+      "file": "../../raw/currency/currency_b04_g170_010.jpg",
+      "reference": "100"
+    },
+    {
+      "id": "curr_0378",
+      "file": "../../raw/currency/currency_b04_g170_011.jpg",
+      "reference": "100"
+    },
+    {
+      "id": "curr_0379",
+      "file": "../../raw/currency/currency_b04_g170_012.jpg",
+      "reference": "100"
+    },
+    {
+      "id": "curr_0380",
+      "file": "../../raw/currency/currency_b04_g171_001.jpg",
+      "reference": "100"
+    },
+    {
+      "id": "curr_0381",
+      "file": "../../raw/currency/currency_b04_g171_002.jpg",
+      "reference": "100"
+    },
+    {
+      "id": "curr_0382",
+      "file": "../../raw/currency/currency_b04_g171_003.jpg",
+      "reference": "100"
+    },
+    {
+      "id": "curr_0383",
+      "file": "../../raw/currency/currency_b04_g171_004.jpg",
+      "reference": "100"
+    },
+    {
+      "id": "curr_0384",
+      "file": "../../raw/currency/currency_b04_g171_005.jpg",
+      "reference": "100"
+    },
+    {
+      "id": "curr_0385",
+      "file": "../../raw/currency/currency_b04_g171_006.jpg",
+      "reference": "100"
+    },
+    {
+      "id": "curr_0386",
+      "file": "../../raw/currency/currency_b04_g171_007.jpg",
+      "reference": "100"
+    },
+    {
+      "id": "curr_0387",
+      "file": "../../raw/currency/currency_b04_g171_008.jpg",
+      "reference": "100"
+    },
+    {
+      "id": "curr_0388",
+      "file": "../../raw/currency/currency_b04_g171_009.jpg",
+      "reference": "100"
+    },
+    {
+      "id": "curr_0389",
+      "file": "../../raw/currency/currency_b04_g171_010.jpg",
+      "reference": "100"
+    },
+    {
+      "id": "curr_0390",
+      "file": "../../raw/currency/currency_b04_g171_011.jpg",
+      "reference": "100"
+    },
+    {
+      "id": "curr_0391",
+      "file": "../../raw/currency/currency_b04_g171_012.jpg",
+      "reference": "100"
+    },
+    {
+      "id": "curr_0392",
+      "file": "../../raw/currency/currency_b05_g174_002.jpg",
+      "reference": "100"
+    },
+    {
+      "id": "curr_0393",
+      "file": "../../raw/currency/currency_b05_g174_003.jpg",
+      "reference": "100"
+    },
+    {
+      "id": "curr_0394",
+      "file": "../../raw/currency/currency_b05_g174_005.jpg",
+      "reference": "100"
+    },
+    {
+      "id": "curr_0395",
+      "file": "../../raw/currency/currency_b05_g174_006.jpg",
+      "reference": "100"
+    },
+    {
+      "id": "curr_0396",
+      "file": "../../raw/currency/currency_b05_g174_007.jpg",
+      "reference": "100"
+    },
+    {
+      "id": "curr_0397",
+      "file": "../../raw/currency/currency_b05_g174_009.jpg",
+      "reference": "100"
+    },
+    {
+      "id": "curr_0398",
+      "file": "../../raw/currency/currency_b05_g175_003.jpg",
+      "reference": "100"
+    },
+    {
+      "id": "curr_0399",
+      "file": "../../raw/currency/currency_b05_g175_005.jpg",
+      "reference": "100"
+    },
+    {
+      "id": "curr_0400",
+      "file": "../../raw/currency/currency_b05_g175_006.jpg",
+      "reference": "100"
+    },
+    {
+      "id": "curr_0401",
+      "file": "../../raw/currency/currency_b05_g180_001.jpg",
+      "reference": "200"
+    },
+    {
+      "id": "curr_0402",
+      "file": "../../raw/currency/currency_b05_g180_002.jpg",
+      "reference": "200"
+    },
+    {
+      "id": "curr_0403",
+      "file": "../../raw/currency/currency_b05_g180_003.jpg",
+      "reference": "200"
+    },
+    {
+      "id": "curr_0404",
+      "file": "../../raw/currency/currency_b05_g180_004.jpg",
+      "reference": "200"
+    },
+    {
+      "id": "curr_0405",
+      "file": "../../raw/currency/currency_b05_g180_005.jpg",
+      "reference": "200"
+    },
+    {
+      "id": "curr_0406",
+      "file": "../../raw/currency/currency_b05_g180_006.jpg",
+      "reference": "200"
+    },
+    {
+      "id": "curr_0407",
+      "file": "../../raw/currency/currency_b05_g180_007.jpg",
+      "reference": "200"
+    },
+    {
+      "id": "curr_0408",
+      "file": "../../raw/currency/currency_b05_g180_008.jpg",
+      "reference": "200"
+    },
+    {
+      "id": "curr_0409",
+      "file": "../../raw/currency/currency_b05_g180_009.jpg",
+      "reference": "200"
+    },
+    {
+      "id": "curr_0410",
+      "file": "../../raw/currency/currency_b05_g180_010.jpg",
+      "reference": "200"
+    },
+    {
+      "id": "curr_0411",
+      "file": "../../raw/currency/currency_b05_g180_011.jpg",
+      "reference": "200"
+    },
+    {
+      "id": "curr_0412",
+      "file": "../../raw/currency/currency_b05_g180_012.jpg",
+      "reference": "200"
+    },
+    {
+      "id": "curr_0413",
+      "file": "../../raw/currency/currency_b05_g183_001.jpg",
+      "reference": "200"
+    },
+    {
+      "id": "curr_0414",
+      "file": "../../raw/currency/currency_b05_g183_002.jpg",
+      "reference": "200"
+    },
+    {
+      "id": "curr_0415",
+      "file": "../../raw/currency/currency_b05_g183_004.jpg",
+      "reference": "200"
+    },
+    {
+      "id": "curr_0416",
+      "file": "../../raw/currency/currency_b05_g183_005.jpg",
+      "reference": "200"
+    },
+    {
+      "id": "curr_0417",
+      "file": "../../raw/currency/currency_b05_g183_006.jpg",
+      "reference": "200"
+    },
+    {
+      "id": "curr_0418",
+      "file": "../../raw/currency/currency_b05_g183_007.jpg",
+      "reference": "200"
+    },
+    {
+      "id": "curr_0419",
+      "file": "../../raw/currency/currency_b05_g183_008.jpg",
+      "reference": "200"
+    },
+    {
+      "id": "curr_0420",
+      "file": "../../raw/currency/currency_b05_g183_009.jpg",
+      "reference": "200"
+    },
+    {
+      "id": "curr_0421",
+      "file": "../../raw/currency/currency_b05_g183_010.jpg",
+      "reference": "200"
+    },
+    {
+      "id": "curr_0422",
+      "file": "../../raw/currency/currency_b05_g183_011.jpg",
+      "reference": "200"
+    },
+    {
+      "id": "curr_0423",
+      "file": "../../raw/currency/currency_b05_g183_012.jpg",
+      "reference": "200"
+    },
+    {
+      "id": "curr_0424",
+      "file": "../../raw/currency/currency_b05_g184_001.jpg",
+      "reference": "200"
+    },
+    {
+      "id": "curr_0425",
+      "file": "../../raw/currency/currency_b05_g184_002.jpg",
+      "reference": "200"
+    },
+    {
+      "id": "curr_0426",
+      "file": "../../raw/currency/currency_b05_g184_003.jpg",
+      "reference": "200"
+    },
+    {
+      "id": "curr_0427",
+      "file": "../../raw/currency/currency_b05_g184_004.jpg",
+      "reference": "200"
+    },
+    {
+      "id": "curr_0428",
+      "file": "../../raw/currency/currency_b05_g184_005.jpg",
+      "reference": "200"
+    },
+    {
+      "id": "curr_0429",
+      "file": "../../raw/currency/currency_b05_g184_006.jpg",
+      "reference": "200"
+    },
+    {
+      "id": "curr_0430",
+      "file": "../../raw/currency/currency_b05_g184_007.jpg",
+      "reference": "200"
+    },
+    {
+      "id": "curr_0431",
+      "file": "../../raw/currency/currency_b05_g184_008.jpg",
+      "reference": "200"
+    },
+    {
+      "id": "curr_0432",
+      "file": "../../raw/currency/currency_b05_g184_009.jpg",
+      "reference": "200"
+    },
+    {
+      "id": "curr_0433",
+      "file": "../../raw/currency/currency_b05_g184_010.jpg",
+      "reference": "200"
+    },
+    {
+      "id": "curr_0434",
+      "file": "../../raw/currency/currency_b05_g184_011.jpg",
+      "reference": "200"
+    },
+    {
+      "id": "curr_0435",
+      "file": "../../raw/currency/currency_b05_g184_012.jpg",
+      "reference": "200"
+    },
+    {
+      "id": "curr_0436",
+      "file": "../../raw/currency/currency_b05_g196_001.jpg",
+      "reference": "200"
+    },
+    {
+      "id": "curr_0437",
+      "file": "../../raw/currency/currency_b05_g196_002.jpg",
+      "reference": "200"
+    },
+    {
+      "id": "curr_0438",
+      "file": "../../raw/currency/currency_b05_g196_003.jpg",
+      "reference": "200"
+    },
+    {
+      "id": "curr_0439",
+      "file": "../../raw/currency/currency_b05_g196_005.jpg",
+      "reference": "200"
+    },
+    {
+      "id": "curr_0440",
+      "file": "../../raw/currency/currency_b05_g196_006.jpg",
+      "reference": "200"
+    },
+    {
+      "id": "curr_0441",
+      "file": "../../raw/currency/currency_b05_g196_010.jpg",
+      "reference": "200"
+    },
+    {
+      "id": "curr_0442",
+      "file": "../../raw/currency/currency_b05_g201_001.jpg",
+      "reference": "200"
+    },
+    {
+      "id": "curr_0443",
+      "file": "../../raw/currency/currency_b05_g201_002.jpg",
+      "reference": "200"
+    },
+    {
+      "id": "curr_0444",
+      "file": "../../raw/currency/currency_b05_g201_005.jpg",
+      "reference": "200"
+    },
+    {
+      "id": "curr_0445",
+      "file": "../../raw/currency/currency_b05_g201_006.jpg",
+      "reference": "200"
+    },
+    {
+      "id": "curr_0446",
+      "file": "../../raw/currency/currency_b05_g201_010.jpg",
+      "reference": "200"
+    },
+    {
+      "id": "curr_0447",
+      "file": "../../raw/currency/currency_b05_g201_011.jpg",
+      "reference": "200"
+    },
+    {
+      "id": "curr_0448",
+      "file": "../../raw/currency/currency_b05_g202_009.jpg",
+      "reference": "200"
+    },
+    {
+      "id": "curr_0449",
+      "file": "../../raw/currency/currency_b05_g202_010.jpg",
+      "reference": "200"
+    },
+    {
+      "id": "curr_0450",
+      "file": "../../raw/currency/currency_b05_g202_011.jpg",
+      "reference": "200"
+    },
+    {
+      "id": "curr_0451",
+      "file": "../../raw/currency/currency_b05_g202_012.jpg",
+      "reference": "200"
+    }
+  ]
+}

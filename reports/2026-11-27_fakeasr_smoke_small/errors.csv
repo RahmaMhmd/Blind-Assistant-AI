@@ -1,0 +1,6 @@
+id,speaker,condition,error,ref,pred
+s0_0,S00,quiet_room,0.25,"""alpha beta gamma delta""","""alpha zeta gamma delta"""
+s0_1,S00,street_traffic,0.0,"""alpha beta gamma delta""","""alpha beta gamma delta"""
+s0_2,S00,quiet_room,0.0,"""alpha beta gamma delta""","""alpha beta gamma delta"""
+s0_3,S00,street_traffic,0.0,"""alpha beta gamma delta""","""alpha beta gamma delta"""
+s0_4,S00,quiet_room,0.0,"""alpha beta gamma delta""","""alpha beta gamma delta"""

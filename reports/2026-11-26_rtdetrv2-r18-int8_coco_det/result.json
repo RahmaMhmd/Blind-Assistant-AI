@@ -1,0 +1,40 @@
+{
+  "summary": {
+    "model": "rtdetrv2-r18-int8",
+    "testset": "coco_det",
+    "task": "object_detection",
+    "samples": 60,
+    "map50": 0.6119,
+    "map50_95": 0.5012,
+    "mean_seconds": 0.2857199196333871,
+    "max_seconds": 0.3522478949998913,
+    "ci": {
+      "map50": [
+        0.5494,
+        0.6979
+      ],
+      "map50_95": [
+        0.4459,
+        0.5791
+      ]
+    },
+    "ci_method": "item_bootstrap_1000",
+    "acceptance": "PASS"
+  },
+  "slices": {},
+  "result_card": {
+    "device_or_machine": "caesar-GL502VT",
+    "os": "Linux 7.0.0-44-generic (x86_64)",
+    "model": "rtdetrv2-r18-int8",
+    "model_version": "models/onnx_int8/rtdetrv2_r18_int8.onnx",
+    "runtime_version": "onnxruntime==1.24.1",
+    "testset": "coco_det",
+    "dataset_revision_lock_sha256": "e9040b74a4df94324b9b0ede037aa6faaaf50166e11cb1e1234f61abb0d12cbb",
+    "manifest_sha256": "e9040b74a4df94324b9b0ede037aa6faaaf50166e11cb1e1234f61abb0d12cbb",
+    "condition": "local CPU (i7-6700HQ, 4 threads), COCO subset",
+    "sample_size": 60,
+    "metric_definition": "COCO-style mAP@0.50 and mAP@0.50:0.95",
+    "date": "2026-11-26",
+    "git_commit": "e83a2f9"
+  }
+}

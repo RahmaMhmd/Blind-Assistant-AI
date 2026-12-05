@@ -1,0 +1,40 @@
+{
+  "summary": {
+    "model": "omnilingual-v1-cpu",
+    "testset": "speech_mgb3_test",
+    "task": "speech_recognition",
+    "samples": 200,
+    "wer": 0.49940191387559807,
+    "cer": 0.20746407046824292,
+    "mean_seconds": 1.8293540611399657,
+    "max_seconds": 2.7530625950021204,
+    "ci": {
+      "wer": [
+        0.4626,
+        0.5328
+      ],
+      "cer": [
+        0.1831,
+        0.231
+      ]
+    },
+    "ci_method": "item_bootstrap_1000",
+    "acceptance": "FAIL"
+  },
+  "slices": {},
+  "result_card": {
+    "device_or_machine": "caesar-GL502VT",
+    "os": "Linux 7.0.0-44-generic (x86_64)",
+    "model": "omnilingual-v1-cpu",
+    "model_version": "/home/caesar/Downloads/sherpa_models/sherpa-onnx-omnilingual-asr-1600-languages-300M-ctc-int8-2025-11-12/model.int8.onnx",
+    "runtime_version": "omnilingual_sherpa",
+    "testset": "speech_mgb3_test",
+    "dataset_revision_lock_sha256": "dcd99bb45d7b03c651f842d5a1e96c6ff1665843efc74592ddb4f6330b3d7fe7",
+    "manifest_sha256": "dcd99bb45d7b03c651f842d5a1e96c6ff1665843efc74592ddb4f6330b3d7fe7",
+    "condition": "local CPU i7-6700HQ int8 2 threads greedy",
+    "sample_size": 200,
+    "metric_definition": "WER and CER via jiwer after configs/evaluation.yaml default Arabic normalization",
+    "date": "2026-12-04",
+    "git_commit": "c5deeed"
+  }
+}

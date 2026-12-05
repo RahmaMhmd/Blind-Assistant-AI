@@ -44,6 +44,17 @@ models:
       mean: [0.485, 0.456, 0.406]
       std: [0.229, 0.224, 0.225]
 
+  mobilenetv3-egp-fp16:
+    task: image_classification
+    adapter: onnx_classifier
+    params:
+      model_path: models/onnx_fp16/mobilenetv3_large_egp_fp16.onnx
+      input_size: 224
+      input_name: pixel_values
+      labels: ["5", "10", "20", "50", "100", "200"]
+      mean: [0.485, 0.456, 0.406]
+      std: [0.229, 0.224, 0.225]
+
   mobilenetv3-egp-int8:
     task: image_classification
     adapter: onnx_classifier

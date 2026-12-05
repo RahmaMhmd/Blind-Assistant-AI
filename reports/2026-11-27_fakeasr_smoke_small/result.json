@@ -1,0 +1,35 @@
+{
+  "card": {
+    "machine": "Linux-7.0.0-44-generic-x86_64-with-glibc2.43",
+    "python": "3.14.4",
+    "model": "fakeasr",
+    "model_and_runtime_version": "NOT RECORDED in prediction files",
+    "commit": "e83a2f9ee0d654e4dcaa60319489bdc0bf4ff0aa",
+    "dataset_lock_sha256": "NOT FOUND",
+    "conditions": [
+      "quiet_room",
+      "street_traffic"
+    ],
+    "n": 5,
+    "date": "2026-11-27",
+    "mlflow": "NOT RUN"
+  },
+  "metrics": {
+    "cer": {
+      "value": 0.00909090909090909,
+      "n": 5,
+      "groups": 1,
+      "low": null,
+      "high": null,
+      "note": "insufficient data, interval too wide"
+    },
+    "wer": {
+      "value": 0.05,
+      "n": 5,
+      "groups": 1,
+      "low": null,
+      "high": null,
+      "note": "insufficient data, interval too wide"
+    }
+  }
+}

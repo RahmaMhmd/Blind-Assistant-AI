@@ -5,12 +5,33 @@ def _node_attrs(node) -> tuple[int, list[int]]:
     return group, kernel
 
 
+def _is_sensitive_mobilenet(name: str) -> bool:
+    low = name.lower()
+    return (
+        "conv_stem" in low
+        or "conv_head" in low
+        or "classifier" in low
+        or "/se/" in low
+        or ".se." in low
+    )
+
+
 def select_conv_nodes(graph, strategy: str, tail_count: int = 13) -> list[str]:
     """pick safe conv layers to quantize"""
     convs = [n for n in graph.node if n.op_type == "Conv"]
 
     if strategy == "conv_all":
         return [n.name for n in convs]
+
+    if strategy == "mobilenet_safe":
+        return [n.name for n in convs if not _is_sensitive_mobilenet(n.name)]
+
+    if strategy == "mobilenet_pw":
+        return [
+            n.name
+            for n in convs
+            if not _is_sensitive_mobilenet(n.name) and _node_attrs(n)[0] == 1
+        ]
 
     if strategy == "backbone_tail":
         backbone = [n.name for n in convs if "/backbone/" in n.name.lower()]

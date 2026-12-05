@@ -35,6 +35,43 @@
         ],
         "transcript": null
       }
+    },
+    "voice-commands-team": {
+      "kind": "audio",
+      "labels": {
+        "intent": [
+          "READ_DOCUMENT",
+          "RECOGNIZE_CURRENCY",
+          "INDOOR_NAVIGATION",
+          "DESCRIBE_SCENE",
+          "DETECT_OBSTACLE",
+          "CONTROL_STOP_CANCEL",
+          "CONTROL_REPEAT",
+          "CONTROL_PAUSE",
+          "CONTROL_RESUME",
+          "APP_SETTING"
+        ],
+        "transcript": null,
+        "condition": [
+          "quiet_room",
+          "street_traffic",
+          "tv_kitchen_noise",
+          "phone_in_hand",
+          "phone_in_pocket"
+        ],
+        "speaker_gender": ["female", "male", "other"]
+      }
+    },
+    "currency-team": {
+      "kind": "image",
+      "labels": {
+        "denomination": ["5", "10", "20", "50", "100", "200"],
+        "material": ["paper", "polymer"],
+        "side": ["front", "back"],
+        "condition": ["flat", "folded", "worn"],
+        "lighting": ["daylight", "indoor", "dim"],
+        "background": ["in_hand", "on_table"]
+      }
     }
   }
 }

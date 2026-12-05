@@ -1,0 +1,537 @@
+{
+  "status": "ok",
+  "measurementDefinition": "Warmup runs excluded; per-step start=pre-allocated input tensor ready before session.run()\/interp.run(), end=inference call return before result discard (excludes disk I\/O and session init). ML Kit includes InputImage.fromBitmap + Tasks.await(process).",
+  "deviceBefore": {
+    "model": "Xiaomi 2410FPCC5G",
+    "sdkInt": 36,
+    "abis": [
+      "arm64-v8a",
+      "armeabi-v7a",
+      "armeabi"
+    ],
+    "availMemMb": 2330,
+    "nativeHeapMb": 314.22,
+    "batteryPct": 2,
+    "isCharging": true,
+    "tempC": 35,
+    "thermalStatus": 0
+  },
+  "deviceAfter": {
+    "model": "Xiaomi 2410FPCC5G",
+    "sdkInt": 36,
+    "abis": [
+      "arm64-v8a",
+      "armeabi-v7a",
+      "armeabi"
+    ],
+    "availMemMb": 2571,
+    "nativeHeapMb": 45.94,
+    "batteryPct": 1,
+    "isCharging": true,
+    "tempC": 34,
+    "thermalStatus": 0
+  },
+  "results": [
+    {
+      "name": "rtdetrv2_r18_int8",
+      "status": "ok",
+      "delegate": "cpu",
+      "memDeltaMb": -60.43,
+      "tempBeforeC": 35,
+      "tempAfterC": 35,
+      "detail": "runs=3",
+      "meanMs": 5039.268800249998,
+      "medianMs": 4995.4491155,
+      "p95Ms": 6144.134231,
+      "minMs": 2824.994385,
+      "maxMs": 7075.203923,
+      "repeatMedianMs": 4995.4491155,
+      "repeatSpreadMs": 1437.7096930000007,
+      "runMediansMs": [
+        4995.4491155,
+        4901.904923,
+        6339.614616000001
+      ]
+    },
+    {
+      "name": "dfine_small_int8",
+      "status": "ok",
+      "delegate": "cpu",
+      "memDeltaMb": 0,
+      "tempBeforeC": 35,
+      "tempAfterC": 35,
+      "detail": "runs=3",
+      "meanMs": 3714.3406617999995,
+      "medianMs": 3750.015077,
+      "p95Ms": 4027.607154,
+      "minMs": 3174.616385,
+      "maxMs": 4285.671923,
+      "repeatMedianMs": 3750.015077,
+      "repeatSpreadMs": 556.1165769999998,
+      "runMediansMs": [
+        4240.673808,
+        3684.557231,
+        3750.015077
+      ]
+    },
+    {
+      "name": "mobilenetv3_large_int8",
+      "status": "ok",
+      "delegate": "cpu",
+      "memDeltaMb": 0.06,
+      "tempBeforeC": 35,
+      "tempAfterC": 35,
+      "detail": "runs=3",
+      "meanMs": 103.54649995,
+      "medianMs": 95.84457649999999,
+      "p95Ms": 172.051308,
+      "minMs": 66.794077,
+      "maxMs": 182.325923,
+      "repeatMedianMs": 95.84457649999999,
+      "repeatSpreadMs": 56.681077500000015,
+      "runMediansMs": [
+        125.579193,
+        68.89811549999999,
+        95.84457649999999
+      ]
+    },
+    {
+      "name": "mobilenetv3_large_egp_int8",
+      "status": "ok",
+      "delegate": "cpu",
+      "memDeltaMb": 0.03,
+      "tempBeforeC": 35,
+      "tempAfterC": 35,
+      "detail": "runs=3",
+      "meanMs": 93.12724219999998,
+      "medianMs": 85.4381155,
+      "p95Ms": 125.726692,
+      "minMs": 55.283,
+      "maxMs": 157.983,
+      "repeatMedianMs": 85.4381155,
+      "repeatSpreadMs": 15.236614999999986,
+      "runMediansMs": [
+        94.28123099999999,
+        85.4381155,
+        79.044616
+      ]
+    },
+    {
+      "name": "mobilenetv3_large_egp_fp16",
+      "status": "ok",
+      "delegate": "cpu",
+      "memDeltaMb": 0.09,
+      "tempBeforeC": 35,
+      "tempAfterC": 35,
+      "detail": "runs=3",
+      "meanMs": 113.67891539999998,
+      "medianMs": 120.0135385,
+      "p95Ms": 141.935693,
+      "minMs": 65.677615,
+      "maxMs": 191.692693,
+      "repeatMedianMs": 120.0135385,
+      "repeatSpreadMs": 57.5698835,
+      "runMediansMs": [
+        152.651884,
+        95.08200049999999,
+        120.0135385
+      ]
+    },
+    {
+      "name": "mobilenetv3_large_egp_fp32",
+      "status": "ok",
+      "delegate": "cpu",
+      "memDeltaMb": -0.3,
+      "tempBeforeC": 35,
+      "tempAfterC": 35,
+      "detail": "runs=3",
+      "meanMs": 241.10537704999996,
+      "medianMs": 221.384731,
+      "p95Ms": 356.233769,
+      "minMs": 147.306693,
+      "maxMs": 371.407077,
+      "repeatMedianMs": 221.384731,
+      "repeatSpreadMs": 93.38938499999998,
+      "runMediansMs": [
+        221.384731,
+        250.5659615,
+        157.1765765
+      ]
+    },
+    {
+      "name": "paddleocr_arabic_rec",
+      "status": "missing_model",
+      "delegate": "cpu",
+      "memDeltaMb": 0,
+      "tempBeforeC": 0,
+      "tempAfterC": 0,
+      "detail": "copy arabic_PP-OCRv5_mobile_rec.onnx to app files dir"
+    },
+    {
+      "name": "silero_vad",
+      "status": "missing_model",
+      "delegate": "cpu",
+      "memDeltaMb": 0,
+      "tempBeforeC": 0,
+      "tempAfterC": 0,
+      "detail": "copy silero_vad.onnx to app files dir"
+    },
+    {
+      "name": "depth_anything_v2_small",
+      "status": "missing_model",
+      "delegate": "cpu",
+      "memDeltaMb": 0,
+      "tempBeforeC": 0,
+      "tempAfterC": 0,
+      "detail": "copy depth_anything_v2_small.onnx to app files dir"
+    },
+    {
+      "name": "efficientdet_lite0_int8",
+      "status": "ok",
+      "delegate": "cpu",
+      "memDeltaMb": -0.31,
+      "tempBeforeC": 35,
+      "tempAfterC": 35,
+      "detail": "runs=3",
+      "meanMs": 140.40130785000002,
+      "medianMs": 144.581039,
+      "p95Ms": 183.507385,
+      "minMs": 97.700923,
+      "maxMs": 190.692616,
+      "repeatMedianMs": 144.581039,
+      "repeatSpreadMs": 36.27157700000001,
+      "runMediansMs": [
+        144.581039,
+        134.189538,
+        170.461115
+      ]
+    },
+    {
+      "name": "rtdetrv2_r18_int8",
+      "status": "ok",
+      "delegate": "nnapi",
+      "memDeltaMb": -141.69,
+      "tempBeforeC": 35,
+      "tempAfterC": 35,
+      "detail": "runs=3",
+      "meanMs": 5504.00178095,
+      "medianMs": 5599.876462,
+      "p95Ms": 6769.268,
+      "minMs": 2923.815385,
+      "maxMs": 9353.245616,
+      "repeatMedianMs": 5599.876462,
+      "repeatSpreadMs": 611.1769230000009,
+      "runMediansMs": [
+        5315.282730999999,
+        5926.459654,
+        5599.876462
+      ]
+    },
+    {
+      "name": "dfine_small_int8",
+      "status": "ok",
+      "delegate": "nnapi",
+      "memDeltaMb": 0.28,
+      "tempBeforeC": 35,
+      "tempAfterC": 35,
+      "detail": "runs=3",
+      "meanMs": 1677.06463855,
+      "medianMs": 1592.9181155,
+      "p95Ms": 2080.307692,
+      "minMs": 1487.041769,
+      "maxMs": 2605.023077,
+      "repeatMedianMs": 1592.9181155,
+      "repeatSpreadMs": 341.4121919999998,
+      "runMediansMs": [
+        1931.264115,
+        1592.9181155,
+        1589.8519230000002
+      ]
+    },
+    {
+      "name": "mobilenetv3_large_int8",
+      "status": "ok",
+      "delegate": "nnapi",
+      "memDeltaMb": 0,
+      "tempBeforeC": 35,
+      "tempAfterC": 35,
+      "detail": "runs=3",
+      "meanMs": 36.60885765,
+      "medianMs": 36.28584600000001,
+      "p95Ms": 43.377923,
+      "minMs": 28.124,
+      "maxMs": 44.26277,
+      "repeatMedianMs": 36.28584600000001,
+      "repeatSpreadMs": 9.776616,
+      "runMediansMs": [
+        26.881269,
+        36.28584600000001,
+        36.657885
+      ]
+    },
+    {
+      "name": "mobilenetv3_large_egp_int8",
+      "status": "ok",
+      "delegate": "nnapi",
+      "memDeltaMb": 0,
+      "tempBeforeC": 35,
+      "tempAfterC": 35,
+      "detail": "runs=3",
+      "meanMs": 36.5469963,
+      "medianMs": 35.313269500000004,
+      "p95Ms": 42.896385,
+      "minMs": 33.310769,
+      "maxMs": 45.41377,
+      "repeatMedianMs": 35.313269500000004,
+      "repeatSpreadMs": 10.270153999999998,
+      "runMediansMs": [
+        25.898000000000003,
+        36.168154,
+        35.313269500000004
+      ]
+    },
+    {
+      "name": "mobilenetv3_large_egp_fp16",
+      "status": "ok",
+      "delegate": "nnapi",
+      "memDeltaMb": 0,
+      "tempBeforeC": 35,
+      "tempAfterC": 35,
+      "detail": "runs=3",
+      "meanMs": 41.4267923,
+      "medianMs": 33.5351155,
+      "p95Ms": 60.555461,
+      "minMs": 30.934154,
+      "maxMs": 82.053538,
+      "repeatMedianMs": 33.5351155,
+      "repeatSpreadMs": 17.546231,
+      "runMediansMs": [
+        32.5252695,
+        50.0715005,
+        33.5351155
+      ]
+    },
+    {
+      "name": "mobilenetv3_large_egp_fp32",
+      "status": "ok",
+      "delegate": "nnapi",
+      "memDeltaMb": 0,
+      "tempBeforeC": 35,
+      "tempAfterC": 34,
+      "detail": "runs=3",
+      "meanMs": 79.01641529999999,
+      "medianMs": 66.1925775,
+      "p95Ms": 117.280307,
+      "minMs": 63.367076,
+      "maxMs": 124.446154,
+      "repeatMedianMs": 66.1925775,
+      "repeatSpreadMs": 40.10896200000002,
+      "runMediansMs": [
+        65.78815349999999,
+        105.89711550000001,
+        66.1925775
+      ]
+    },
+    {
+      "name": "paddleocr_arabic_rec",
+      "status": "missing_model",
+      "delegate": "nnapi",
+      "memDeltaMb": 0,
+      "tempBeforeC": 0,
+      "tempAfterC": 0,
+      "detail": "copy arabic_PP-OCRv5_mobile_rec.onnx to app files dir"
+    },
+    {
+      "name": "silero_vad",
+      "status": "missing_model",
+      "delegate": "nnapi",
+      "memDeltaMb": 0,
+      "tempBeforeC": 0,
+      "tempAfterC": 0,
+      "detail": "copy silero_vad.onnx to app files dir"
+    },
+    {
+      "name": "depth_anything_v2_small",
+      "status": "missing_model",
+      "delegate": "nnapi",
+      "memDeltaMb": 0,
+      "tempBeforeC": 0,
+      "tempAfterC": 0,
+      "detail": "copy depth_anything_v2_small.onnx to app files dir"
+    },
+    {
+      "name": "efficientdet_lite0_int8",
+      "status": "ok",
+      "delegate": "nnapi",
+      "memDeltaMb": -0.29,
+      "tempBeforeC": 34,
+      "tempAfterC": 34,
+      "detail": "runs=3",
+      "meanMs": 100.39701529999999,
+      "medianMs": 99.973077,
+      "p95Ms": 102.343076,
+      "minMs": 98.569846,
+      "maxMs": 104.575769,
+      "repeatMedianMs": 99.973077,
+      "repeatSpreadMs": 1.4490380000000016,
+      "runMediansMs": [
+        99.973077,
+        100.70169200000001,
+        99.252654
+      ]
+    },
+    {
+      "name": "rtdetrv2_r18_int8",
+      "status": "unsupported_delegate",
+      "delegate": "gpu",
+      "memDeltaMb": 0,
+      "tempBeforeC": 0,
+      "tempAfterC": 0,
+      "detail": "ORT Android AAR ships CPU\/XNNPACK + NNAPI; GPU delegate requires QNN\/OpenGL EP or LiteRT GPU"
+    },
+    {
+      "name": "dfine_small_int8",
+      "status": "unsupported_delegate",
+      "delegate": "gpu",
+      "memDeltaMb": 0,
+      "tempBeforeC": 0,
+      "tempAfterC": 0,
+      "detail": "ORT Android AAR ships CPU\/XNNPACK + NNAPI; GPU delegate requires QNN\/OpenGL EP or LiteRT GPU"
+    },
+    {
+      "name": "mobilenetv3_large_int8",
+      "status": "unsupported_delegate",
+      "delegate": "gpu",
+      "memDeltaMb": 0,
+      "tempBeforeC": 0,
+      "tempAfterC": 0,
+      "detail": "ORT Android AAR ships CPU\/XNNPACK + NNAPI; GPU delegate requires QNN\/OpenGL EP or LiteRT GPU"
+    },
+    {
+      "name": "mobilenetv3_large_egp_int8",
+      "status": "unsupported_delegate",
+      "delegate": "gpu",
+      "memDeltaMb": 0,
+      "tempBeforeC": 0,
+      "tempAfterC": 0,
+      "detail": "ORT Android AAR ships CPU\/XNNPACK + NNAPI; GPU delegate requires QNN\/OpenGL EP or LiteRT GPU"
+    },
+    {
+      "name": "mobilenetv3_large_egp_fp16",
+      "status": "unsupported_delegate",
+      "delegate": "gpu",
+      "memDeltaMb": 0,
+      "tempBeforeC": 0,
+      "tempAfterC": 0,
+      "detail": "ORT Android AAR ships CPU\/XNNPACK + NNAPI; GPU delegate requires QNN\/OpenGL EP or LiteRT GPU"
+    },
+    {
+      "name": "mobilenetv3_large_egp_fp32",
+      "status": "unsupported_delegate",
+      "delegate": "gpu",
+      "memDeltaMb": 0,
+      "tempBeforeC": 0,
+      "tempAfterC": 0,
+      "detail": "ORT Android AAR ships CPU\/XNNPACK + NNAPI; GPU delegate requires QNN\/OpenGL EP or LiteRT GPU"
+    },
+    {
+      "name": "paddleocr_arabic_rec",
+      "status": "missing_model",
+      "delegate": "gpu",
+      "memDeltaMb": 0,
+      "tempBeforeC": 0,
+      "tempAfterC": 0,
+      "detail": "copy arabic_PP-OCRv5_mobile_rec.onnx to app files dir"
+    },
+    {
+      "name": "silero_vad",
+      "status": "missing_model",
+      "delegate": "gpu",
+      "memDeltaMb": 0,
+      "tempBeforeC": 0,
+      "tempAfterC": 0,
+      "detail": "copy silero_vad.onnx to app files dir"
+    },
+    {
+      "name": "depth_anything_v2_small",
+      "status": "missing_model",
+      "delegate": "gpu",
+      "memDeltaMb": 0,
+      "tempBeforeC": 0,
+      "tempAfterC": 0,
+      "detail": "copy depth_anything_v2_small.onnx to app files dir"
+    },
+    {
+      "name": "efficientdet_lite0_int8",
+      "status": "unsupported_delegate",
+      "delegate": "gpu",
+      "memDeltaMb": 0,
+      "tempBeforeC": 0,
+      "tempAfterC": 0,
+      "detail": "litert GPU delegate AAR not bundled; CPU and NNAPI supported"
+    },
+    {
+      "name": "sherpa_onnx_kws",
+      "status": "missing_model",
+      "delegate": "cpu",
+      "memDeltaMb": 0,
+      "tempBeforeC": 0,
+      "tempAfterC": 0,
+      "detail": "push kws_encoder.onnx (and decoder\/joiner\/tokens\/keywords) or attach sherpa-onnx AAR"
+    },
+    {
+      "name": "mlkit_barcode",
+      "status": "ok",
+      "delegate": "cpu",
+      "memDeltaMb": 5.53,
+      "tempBeforeC": 34,
+      "tempAfterC": 34,
+      "detail": "real_qr_eval",
+      "correctRate": 0.5411764705882353,
+      "wrongRate": 0.2549019607843137,
+      "total": 255,
+      "correct": 138,
+      "meanMs": 33.48948536862746,
+      "medianMs": 32.661846,
+      "p95Ms": 46.986769,
+      "minMs": 6.605154,
+      "maxMs": 130.217923
+    },
+    {
+      "name": "mlkit_text_en",
+      "status": "ok",
+      "delegate": "cpu",
+      "memDeltaMb": 24.48,
+      "tempBeforeC": 34,
+      "tempAfterC": 34,
+      "detail": "real_ocr_en",
+      "correctRate": 0.8333333333333334,
+      "wrongRate": 0.15,
+      "total": 60,
+      "correct": 50,
+      "meanMs": 97.34477051666667,
+      "medianMs": 95.1785,
+      "p95Ms": 138.982692,
+      "minMs": 48.574385,
+      "maxMs": 152.315077
+    },
+    {
+      "name": "mlkit_text_ar",
+      "status": "ok",
+      "delegate": "cpu",
+      "memDeltaMb": -2.95,
+      "tempBeforeC": 34,
+      "tempAfterC": 34,
+      "detail": "real_ocr_ar",
+      "correctRate": 0,
+      "wrongRate": 0.13333333333333333,
+      "total": 60,
+      "correct": 0,
+      "meanMs": 99.74699749999998,
+      "medianMs": 95.4221925,
+      "p95Ms": 143.425923,
+      "minMs": 62.199385,
+      "maxMs": 160.358462
+    }
+  ]
+}

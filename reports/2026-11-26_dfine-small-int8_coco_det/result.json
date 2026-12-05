@@ -1,0 +1,40 @@
+{
+  "summary": {
+    "model": "dfine-small-int8",
+    "testset": "coco_det",
+    "task": "object_detection",
+    "samples": 60,
+    "map50": 0.5788,
+    "map50_95": 0.4684,
+    "mean_seconds": 0.3117903260666632,
+    "max_seconds": 0.33562185500068153,
+    "ci": {
+      "map50": [
+        0.5221,
+        0.6759
+      ],
+      "map50_95": [
+        0.4207,
+        0.5608
+      ]
+    },
+    "ci_method": "item_bootstrap_1000",
+    "acceptance": "PASS"
+  },
+  "slices": {},
+  "result_card": {
+    "device_or_machine": "caesar-GL502VT",
+    "os": "Linux 7.0.0-44-generic (x86_64)",
+    "model": "dfine-small-int8",
+    "model_version": "models/onnx_int8/dfine_small_int8.onnx",
+    "runtime_version": "onnxruntime==1.24.1",
+    "testset": "coco_det",
+    "dataset_revision_lock_sha256": "e9040b74a4df94324b9b0ede037aa6faaaf50166e11cb1e1234f61abb0d12cbb",
+    "manifest_sha256": "e9040b74a4df94324b9b0ede037aa6faaaf50166e11cb1e1234f61abb0d12cbb",
+    "condition": "local CPU (i7-6700HQ, 4 threads), COCO subset",
+    "sample_size": 60,
+    "metric_definition": "COCO-style mAP@0.50 and mAP@0.50:0.95",
+    "date": "2026-11-26",
+    "git_commit": "e83a2f9"
+  }
+}

@@ -61,6 +61,13 @@ models:
     params:
       model_name: arabic_PP-OCRv5_mobile_rec
 
+  tesseract-arabic-ocr:
+    task: ocr
+    adapter: tesseract_ocr
+    params:
+      lang: ara+eng
+      psm: 7
+
   mobilenetv3-large-100:
     task: image_classification
     adapter: mobilenet

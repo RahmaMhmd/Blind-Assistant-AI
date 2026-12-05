@@ -1,0 +1,69 @@
+{
+  "summary": {
+    "model": "mobilenetv3-egp-fp32",
+    "testset": "currency_test",
+    "task": "image_classification",
+    "samples": 451,
+    "accuracy": 0.969,
+    "mean_seconds": 0.016972933600889018,
+    "max_seconds": 0.16062450899971736,
+    "ci": {
+      "accuracy": [
+        0.9483,
+        0.9859
+      ]
+    },
+    "ci_method": "group_bootstrap_1000",
+    "per_class_recall": {
+      "10": 0.975,
+      "100": 0.9462,
+      "20": 1.0,
+      "200": 1.0,
+      "5": 0.9302,
+      "50": 0.9725
+    },
+    "per_class_recall_ci": {
+      "10": [
+        0.951,
+        1.0
+      ],
+      "100": [
+        0.8851,
+        1.0
+      ],
+      "20": [
+        1.0,
+        1.0
+      ],
+      "200": [
+        1.0,
+        1.0
+      ],
+      "5": [
+        0.7614,
+        1.0
+      ],
+      "50": [
+        0.9394,
+        1.0
+      ]
+    },
+    "acceptance": "PASS"
+  },
+  "slices": {},
+  "result_card": {
+    "device_or_machine": "caesar-GL502VT",
+    "os": "Linux 7.0.0-44-generic (x86_64)",
+    "model": "mobilenetv3-egp-fp32",
+    "model_version": "models/onnx_fp32/mobilenetv3_large_egp_fp32.onnx",
+    "runtime_version": "onnxruntime==1.24.1",
+    "testset": "currency_test",
+    "dataset_revision_lock_sha256": "441d13e8893d13c83fd2853735585cd3db84dd00fb225c18e6782bf8702f8358",
+    "manifest_sha256": "bf822dce742574567cafb49a1a6c2283a985fe5999a53bf08fa0b51c854b7649",
+    "condition": "local CPU (i7-6700HQ), locked currency_test (451)",
+    "sample_size": 451,
+    "metric_definition": "Top-1 accuracy and per-class recall",
+    "date": "2026-11-26",
+    "git_commit": "e83a2f9"
+  }
+}

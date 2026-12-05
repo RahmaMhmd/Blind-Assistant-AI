@@ -21,6 +21,7 @@ class MainActivity : AppCompatActivity() {
     private val scope = CoroutineScope(Dispatchers.Main + Job())
     private lateinit var outputView: TextView
     private lateinit var runBtn: Button
+    private lateinit var sustainedBtn: Button
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -33,9 +34,10 @@ class MainActivity : AppCompatActivity() {
             setTypeface(null, Typeface.BOLD)
             setTextColor(Color.BLACK)
         }
-        runBtn = Button(this).apply { text = "Run Phone Benchmark" }
+        runBtn = Button(this).apply { text = "Run Phone Benchmark (3x + Delegates)" }
+        sustainedBtn = Button(this).apply { text = "Run 5-Min Sustained Thermal Test" }
         outputView = TextView(this).apply {
-            text = "Ready with $found ONNX and $tflFound LiteRT models plus ML Kit"
+            text = "Ready with $found/${cfg.onnxModels.size} ONNX and $tflFound/${cfg.tfliteModels.size} LiteRT models (min battery ${cfg.minBatteryPct}%)"
             textSize = 14f
             setTextColor(Color.DKGRAY)
             setPadding(0, 24, 0, 24)
@@ -46,6 +48,7 @@ class MainActivity : AppCompatActivity() {
             setBackgroundColor(Color.WHITE)
             addView(header)
             addView(runBtn)
+            addView(sustainedBtn)
             addView(scroll)
         }
         ViewCompat.setOnApplyWindowInsetsListener(root) { v, insets ->
@@ -54,33 +57,37 @@ class MainActivity : AppCompatActivity() {
             insets
         }
         setContentView(root)
-        runBtn.setOnClickListener { startBenchmark() }
+        runBtn.setOnClickListener { startBenchmark(sustainedOnly = false) }
+        sustainedBtn.setOnClickListener { startBenchmark(sustainedOnly = true) }
         if (intent.getBooleanExtra("autorun", false)) {
-            startBenchmark()
+            startBenchmark(sustainedOnly = intent.getBooleanExtra("sustained", false))
         }
     }
 
-    private fun startBenchmark() {
+    private fun startBenchmark(sustainedOnly: Boolean) {
         runBtn.isEnabled = false
+        sustainedBtn.isEnabled = false
         scope.launch {
             val summary = withContext(Dispatchers.Default) {
-                BenchmarkSuite.execute(this@MainActivity) { msg ->
+                BenchmarkSuite.execute(this@MainActivity, sustainedOnly = sustainedOnly) { msg ->
                     withContext(Dispatchers.Main) { outputView.text = msg }
                 }
             }
             outputView.text = summary
             runBtn.isEnabled = true
+            sustainedBtn.isEnabled = true
         }
     }
 
     companion object {
         fun formatLine(r: ModelBenchmarkResult): String {
-            val s = r.stats ?: return "${r.name} ${r.status} ${r.detail}"
+            val s = r.stats ?: return "${r.name} [${r.delegate}] ${r.status} ${r.detail}"
             val acc = r.correctRate?.let { String.format(Locale.US, " acc %.1f%%", it * 100.0) } ?: ""
+            val rep = r.repeatStats?.let { String.format(Locale.US, " spread %.1fms", it.spreadMs) } ?: ""
             return String.format(
                 Locale.US,
-                "%s median %.1f ms p95 %.1f ms%s ram %.2f MB temp %.1f C",
-                r.name, s.medianMs, s.p95Ms, acc, r.memDeltaMb, r.tempAfterC
+                "%s [%s] median %.1f ms p95 %.1f ms%s%s ram %.2f MB temp %.1f C",
+                r.name, r.delegate, s.medianMs, s.p95Ms, rep, acc, r.memDeltaMb, r.tempAfterC
             )
         }
     }

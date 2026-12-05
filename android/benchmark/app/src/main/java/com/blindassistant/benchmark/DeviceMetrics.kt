@@ -18,6 +18,7 @@ data class DeviceSnapshot(
     val availMemMb: Long,
     val nativeHeapMb: Double,
     val batteryPct: Int,
+    val isCharging: Boolean,
     val tempC: Double,
     val thermalStatus: Int
 ) {
@@ -28,16 +29,28 @@ data class DeviceSnapshot(
         put("availMemMb", availMemMb)
         put("nativeHeapMb", nativeHeapMb)
         put("batteryPct", batteryPct)
+        put("isCharging", isCharging)
         put("tempC", tempC)
         put("thermalStatus", thermalStatus)
     }
 }
 
 object DeviceMetrics {
-    private fun batteryTempC(context: Context): Double {
-        val intent = context.registerReceiver(null, IntentFilter(Intent.ACTION_BATTERY_CHANGED))
+    private fun batteryIntent(context: Context): Intent? {
+        return context.registerReceiver(null, IntentFilter(Intent.ACTION_BATTERY_CHANGED))
+    }
+
+    private fun batteryTempC(intent: Intent?): Double {
         val tenths = intent?.getIntExtra(BatteryManager.EXTRA_TEMPERATURE, 0) ?: 0
         return tenths / 10.0
+    }
+
+    private fun batteryIsCharging(intent: Intent?): Boolean {
+        val status = intent?.getIntExtra(BatteryManager.EXTRA_STATUS, -1) ?: -1
+        val plugged = intent?.getIntExtra(BatteryManager.EXTRA_PLUGGED, 0) ?: 0
+        return status == BatteryManager.BATTERY_STATUS_CHARGING ||
+            status == BatteryManager.BATTERY_STATUS_FULL ||
+            plugged != 0
     }
 
     private fun currentThermal(context: Context): Int {
@@ -52,6 +65,7 @@ object DeviceMetrics {
         am.getMemoryInfo(memInfo)
         val bm = context.getSystemService(Context.BATTERY_SERVICE) as BatteryManager
         val pct = bm.getIntProperty(BatteryManager.BATTERY_PROPERTY_CAPACITY)
+        val bIntent = batteryIntent(context)
         val heapMb = Debug.getNativeHeapAllocatedSize() / (1024.0 * 1024.0)
         return DeviceSnapshot(
             model = "${Build.MANUFACTURER} ${Build.MODEL}",
@@ -60,7 +74,8 @@ object DeviceMetrics {
             availMemMb = memInfo.availMem / (1024L * 1024L),
             nativeHeapMb = (heapMb * 100.0).toLong() / 100.0,
             batteryPct = pct,
-            tempC = batteryTempC(context),
+            isCharging = batteryIsCharging(bIntent),
+            tempC = batteryTempC(bIntent),
             thermalStatus = currentThermal(context)
         )
     }
