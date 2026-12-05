@@ -33,6 +33,7 @@ Considered
 - scene_description: moondream2 baseline - Apache-2.0 1.9B small fast VLM baseline
 - scene_description: florence-2-large deferred - MIT weak Arabic output
 - scene_description: smolvlm2-500m deferred - Apache-2.0 too small for good Arabic descriptions
+- speech_recognition: mightystudent rejected - poor results on team command tests
 - speech_recognition: whisper-large-v3-arabic deferred - MIT Egyptian fine tune deferred behind whisper-large-v3-turbo for cloud fallback
 - speech_recognition: whisper-small-eg baseline - Apache-2.0 241.7M params scored 0.5676 WER on MGB-3 CPU too high for production
 - speech_recognition: mms-1b-all rejected - CC-BY-NC-4.0 blocks commercial use

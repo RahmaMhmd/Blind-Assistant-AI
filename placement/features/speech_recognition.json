@@ -45,9 +45,14 @@
     "sizeMb": 776.34,
     "sha256": "7482f978f9493b93b3d0bf68a148a1a62ca02547e8ee981358ff8ef2de8a9418",
     "rollbackTarget": "none (first version)",
-    "notes": "consent-gated cloud ASR openai/whisper-large-v3-turbo rev 41f01f3fe87f28c78e2fbf8b568835947dd65ed9 safetensors sha256 542566a422ae4f3fd23f1ba11add198fca01bbf82e66e6a2857b3f608b1eb9d1 MGB-3 CPU int8 WER 0.3170 CER 0.1409"
+    "notes": "consent-gated cloud ASR openai/whisper-large-v3-turbo rev 41f01f3fe87f28c78e2fbf8b568835947dd65ed9 safetensors sha256 542566a422ae4f3fd23f1ba11add198fca01bbf82e66e6a2857b3f608b1eb9d1 MGB-3 CPU int8 WER 0.3170 CER 0.1409; GPU float16 WER 0.3349 about 0.66 s per clip, repetition guard 20 tokens per second WER 0.3212 0 loops."
   },
   "considered": [
+    {
+      "name": "mightystudent",
+      "outcome": "rejected",
+      "reason": "poor results on team command tests"
+    },
     {
       "name": "whisper-large-v3-arabic",
       "outcome": "deferred",

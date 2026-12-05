@@ -34,7 +34,12 @@ def _correlation(request: Request, body_value: str | None = None) -> str:
     return value if REQUEST_ID_PATTERN.match(value) else UNTRUSTED_ID
 
 
-@router.post(CLASSIFY_ROUTE, response_model=ClassifyResponse, responses=ERROR_RESPONSES)
+@router.post(
+    CLASSIFY_ROUTE,
+    response_model=ClassifyResponse,
+    responses=ERROR_RESPONSES,
+    description="Out of MVP: intent classification runs on the phone per DEC-voice-01.",
+)
 async def classify(
     payload: ClassifyRequest,
     request: Request,
