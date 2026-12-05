@@ -10,10 +10,14 @@ from .build import (
     dump_schema,
     load_sources,
 )
+from .hashes import update_feature_hashes
 from .render import render_table
+from .seed import export_registry_seed
 
 BUILD = "build"
 CHECK = "check"
+HASHES = "hashes"
+SEED = "seed"
 
 
 def outputs(root: Path) -> dict[Path, str]:
@@ -28,6 +32,17 @@ def outputs(root: Path) -> dict[Path, str]:
 
 def main(argv: list[str] | None = None, root: Path = Path(".")) -> int:
     command = (argv if argv is not None else sys.argv[1:] or [CHECK])[0]
+
+    if command == HASHES:
+        updated = update_feature_hashes(root)
+        print(f"updated {len(updated)} feature files: {updated}")
+        return 0
+
+    if command == SEED:
+        out_path = export_registry_seed(root)
+        print(f"wrote {out_path}")
+        return 0
+
     expected = outputs(root)
 
     if command == BUILD:

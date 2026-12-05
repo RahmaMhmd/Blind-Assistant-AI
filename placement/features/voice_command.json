@@ -1,15 +1,40 @@
 {
   "status": "tentative",
   "confirmIn": "P3-11",
-  "verifiedOn": "2026-11-25",
+  "verifiedOn": "2026-12-05",
   "primary": {
+    "name": "voice-intents-classifier",
+    "kind": "model",
+    "version": "v1-r3-2026-12-05",
+    "runtime": "dart",
+    "placement": "local",
+    "languages": [
+      "ar-EG",
+      "ar"
+    ],
+    "usage": "production",
+    "license": {
+      "name": "team owned, project license not set",
+      "commercialUse": "unverified",
+      "sourceUrl": "voice-intents/build/model.json",
+      "verifiedOn": null
+    },
+    "sizeMb": 0.78,
+    "sha256": "130051a1dfccfa306e7fe279da1bc45f2f3642ed890a101adc80b847a1e713d7",
+    "rollbackTarget": "none (first version)",
+    "notes": "DEC-voice-01 MVP on-device pure Dart TF-IDF char n-gram logistic regression 19 intents confirm band 0.25 run 3 model"
+  },
+  "fallback": {
     "name": "camelbert-da-intent",
     "kind": "model",
     "version": null,
     "runtime": "transformers",
     "placement": "cloud",
-    "languages": ["ar-EG", "ar"],
-    "usage": "production",
+    "languages": [
+      "ar-EG",
+      "ar"
+    ],
+    "usage": "baseline_only",
     "license": {
       "name": "Apache-2.0",
       "commercialUse": "allowed",
@@ -18,30 +43,24 @@
     },
     "sizeMb": 418.5,
     "sha256": null,
-    "rollbackTarget": null,
-    "notes": "8 intent test set pending team written data P3-11 pipeline in src training"
-  },
-  "fallback": {
-    "name": "qwen3-1.7b-instruct",
-    "kind": "model",
-    "version": null,
-    "runtime": "transformers",
-    "placement": "cloud",
-    "languages": ["ar-EG", "ar", "en"],
-    "usage": "production",
-    "license": {
-      "name": "Apache-2.0",
-      "commercialUse": "allowed",
-      "sourceUrl": "https://huggingface.co/Qwen/Qwen3-1.7B",
-      "verifiedOn": "2026-11-23"
-    },
-    "sizeMb": 3875.3,
-    "sha256": null,
-    "rollbackTarget": null,
-    "notes": "Apache-2.0 verified 2.0B params small language model for intent and slots"
+    "rollbackTarget": "none (first version)",
+    "notes": "OUT OF MVP cloud NLU fallback not used in MVP voice path per DEC-voice-01"
   },
   "considered": [
-    {"name": "gliner-multi-v2.1", "outcome": "baseline", "reason": "Apache-2.0 zero shot slot baseline before fine tuning"},
-    {"name": "marbert-v2", "outcome": "deferred", "reason": "license tag not confirmed on Hugging Face card"}
+    {
+      "name": "qwen3-1.7b-instruct",
+      "outcome": "deferred",
+      "reason": "Apache-2.0 2.0B SLM deferred behind on-device voice-intents classifier"
+    },
+    {
+      "name": "gliner-multi-v2.1",
+      "outcome": "baseline",
+      "reason": "Apache-2.0 zero shot slot baseline before fine tuning"
+    },
+    {
+      "name": "marbert-v2",
+      "outcome": "deferred",
+      "reason": "license tag not confirmed on Hugging Face card"
+    }
   ]
 }

@@ -18,7 +18,7 @@
     },
     "sizeMb": 4.39,
     "sha256": "0720bf247bd76e6594ea28fa9c6f7c5242be774818997dbbeffc4da460c723bb",
-    "rollbackTarget": "efficientdet-lite0-int8@latest-int8-2026-11-25",
+    "rollbackTarget": "none (first version)",
     "notes": "100.5 ms median 101.2 ms p95 and -0.30 MB RAM delta on Xiaomi 2410FPCC5G run 2 zero-tensor latency only obstacle accuracy pending P6-09"
   },
   "fallback": {
@@ -41,6 +41,10 @@
     "notes": "CPU latency 1.45s mean and 1.63s p95 cool or 2.65s warm exceeds 1.5s SDD timeout without NNAPI or GPU delegate"
   },
   "considered": [
-    {"name": "ssd-mobilenetv2", "outcome": "deferred", "reason": "lower accuracy than efficientdet lite0"}
+    {
+      "name": "ssd-mobilenetv2",
+      "outcome": "deferred",
+      "reason": "lower accuracy than efficientdet lite0"
+    }
   ]
 }

@@ -1,20 +1,22 @@
 | Feature | Status | Primary | Fallback | Confirm in |
 |---|---|---|---|---|
-| currency_recognition | tentative | mobilenetv3-large-egp-int8 (local, Apache-2.0, 4.46 MB) | dfine-small-egp-currency-int8 (cloud, Apache-2.0, 36.43 MB) | P5-12 |
+| currency_recognition | tentative | mobilenetv3-large-egp-fp16 (local, Apache-2.0, 8.05 MB) | dfine-small-egp-currency-int8 (cloud, Apache-2.0, 36.43 MB) | P5-12 |
 | depth_estimation | tentative | depth-anything-v2-small (local, Apache-2.0, 94.6 MB) | depth-anything-v2-small-cloud (cloud, Apache-2.0, 94.6 MB) | P6-10 |
 | image_quality | tentative | opencv-laplacian-brightness (local, Apache-2.0, 0.0 MB) | mobilenetv3-quality-classifier (local, BSD-3-Clause, 9.8 MB) | P4-08 |
-| keyword_spotter | tentative | sherpa-onnx-kws (local, Apache-2.0, 5.0 MB) | silero-vad (local, MIT, 10.4 MB) | P3-10 |
+| keyword_spotter | tentative | sherpa-onnx-kws (local, not verified, 5.0 MB) | - | P3-10 |
 | object_detection | tentative | dfine-small-int8 (local, Apache-2.0, 36.43 MB) | rtdetrv2-r18-cloud (cloud, Apache-2.0, 46.6 MB) | P5-09 |
 | object_tracking | tentative | botsort-cmc-orb (local, MIT, 0.0 MB) | bytetrack (local, MIT, 0.0 MB) | P6-11 |
 | obstacle_detection | tentative | efficientdet-lite0-int8 (local, Apache-2.0, 4.39 MB) | dfine-small-obstacles-int8 (local, Apache-2.0, 36.43 MB) | P6-09 |
 | ocr | tentative | paddleocr-ppocrv5-arabic-mobile (local, Apache-2.0, 12.8 MB) | paddleocr-vl (cloud, Apache-2.0, 2045.0 MB) | P4-09 |
 | qr_barcode | tentative | zxing-cpp (local, Apache-2.0, 1.1 MB) | ml-kit-barcode-scanning (local, Google APIs Terms of Service, 2.4 MB) | P7-09 |
 | scene_description | tentative | qwen2.5-vl-7b-instruct (cloud, Apache-2.0, 15816.1 MB) | internvl3.5-8b (cloud, Apache-2.0, 16266.6 MB) | P5-10 |
-| speech_recognition | tentative | whisper-large-v3-turbo (cloud, MIT, 1542.9 MB) | whisper-large-v3-arabic (cloud, MIT, 5888.3 MB) | P3-09 |
-| voice_command | tentative | camelbert-da-intent (cloud, Apache-2.0, 418.5 MB) | qwen3-1.7b-instruct (cloud, Apache-2.0, 3875.3 MB) | P3-11 |
+| speech_recognition | tentative | omnilingual-asr-ctc-300m-int8 (local, Apache-2.0, 348.43 MB) | whisper-large-v3-turbo (cloud, MIT, 776.34 MB) | P3-09 |
+| voice_activity | tentative | silero-vad (local, MIT, 0.61 MB) | - | P3-10 |
+| voice_command | tentative | voice-intents-classifier (local, team owned, project license not set, 0.78 MB) | camelbert-da-intent (cloud, Apache-2.0, 418.5 MB) | P3-11 |
 
 Considered
 
+- currency_recognition: mobilenetv3-large-egp-int8 deferred - All INT8 PTQ (max 95.03 pct val, 11.76 pt class drop), PyTorch FX QAT (60.87 pct), and dynamic INT8 (47.20 pct) failed W3 rule; prior full-QDQ scored 82.93 pct on currency_test
 - currency_recognition: yolov8-currency rejected - AGPL-3.0 license blocks commercial shipping
 - depth_estimation: apple-depth-pro deferred - 1B params too heavy and custom Apple license unconfirmed
 - image_quality: pyiqa-musiq-maniqa research_only - cloud comparison only and not inside the app
@@ -31,8 +33,10 @@ Considered
 - scene_description: moondream2 baseline - Apache-2.0 1.9B small fast VLM baseline
 - scene_description: florence-2-large deferred - MIT weak Arabic output
 - scene_description: smolvlm2-500m deferred - Apache-2.0 too small for good Arabic descriptions
-- speech_recognition: whisper-small-eg baseline - Apache-2.0 241.7M params scored 0.7106 WER at 8.18s on 60 egyptian_asr clips too high for production
+- speech_recognition: whisper-large-v3-arabic deferred - MIT Egyptian fine tune deferred behind whisper-large-v3-turbo for cloud fallback
+- speech_recognition: whisper-small-eg baseline - Apache-2.0 241.7M params scored 0.5676 WER on MGB-3 CPU too high for production
 - speech_recognition: mms-1b-all rejected - CC-BY-NC-4.0 blocks commercial use
 - speech_recognition: canary-1b rejected - CC-BY-NC-4.0 blocks commercial use
+- voice_command: qwen3-1.7b-instruct deferred - Apache-2.0 2.0B SLM deferred behind on-device voice-intents classifier
 - voice_command: gliner-multi-v2.1 baseline - Apache-2.0 zero shot slot baseline before fine tuning
 - voice_command: marbert-v2 deferred - license tag not confirmed on Hugging Face card

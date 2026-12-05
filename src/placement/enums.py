@@ -40,6 +40,7 @@ class Runtime(str, Enum):
     LITERT = "litert"
     SHERPA_ONNX = "sherpa_onnx"
     FASTER_WHISPER = "faster_whisper"
+    DART = "dart"
 
 
 class Outcome(str, Enum):

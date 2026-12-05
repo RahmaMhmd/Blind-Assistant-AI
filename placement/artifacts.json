@@ -1,0 +1,50 @@
+{
+  "mobilenetv3-large-egp-int8": {
+    "path": "models/onnx_int8/mobilenetv3_large_egp_int8.onnx",
+    "uri": "models/onnx_int8/mobilenetv3_large_egp_int8.onnx"
+  },
+  "mobilenetv3-large-egp-fp16": {
+    "path": "models/onnx_fp16/mobilenetv3_large_egp_fp16.onnx",
+    "uri": "models/onnx_fp16/mobilenetv3_large_egp_fp16.onnx"
+  },
+  "mobilenetv3-large-egp-fp32": {
+    "path": "models/onnx_fp32/mobilenetv3_large_egp_fp32.onnx",
+    "uri": "models/onnx_fp32/mobilenetv3_large_egp_fp32.onnx"
+  },
+  "dfine-small-int8": {
+    "path": "models/onnx_int8/dfine_small_int8.onnx",
+    "uri": "models/onnx_int8/dfine_small_int8.onnx"
+  },
+  "dfine-small-egp-currency-int8": {
+    "path": "models/onnx_int8/dfine_small_int8.onnx",
+    "uri": "models/onnx_int8/dfine_small_int8.onnx"
+  },
+  "dfine-small-obstacles-int8": {
+    "path": "models/onnx_int8/dfine_small_int8.onnx",
+    "uri": "models/onnx_int8/dfine_small_int8.onnx"
+  },
+  "rtdetrv2-r18-cloud": {
+    "path": "models/onnx_int8/rtdetrv2_r18_int8.onnx",
+    "uri": "models/onnx_int8/rtdetrv2_r18_int8.onnx"
+  },
+  "efficientdet-lite0-int8": {
+    "path": "models/litert/efficientdet_lite0_int8.tflite",
+    "uri": "models/litert/efficientdet_lite0_int8.tflite"
+  },
+  "omnilingual-asr-ctc-300m-int8": {
+    "path": "/home/caesar/Downloads/sherpa_models/sherpa-onnx-omnilingual-asr-1600-languages-300M-ctc-int8-2025-11-12/model.int8.onnx",
+    "uri": "assets/asr/omnilingual-v1/model.int8.onnx"
+  },
+  "silero-vad": {
+    "path": "/home/caesar/Downloads/sherpa_models/silero_vad.onnx",
+    "uri": "assets/vad/silero_vad.onnx"
+  },
+  "voice-intents-classifier": {
+    "path": "/home/caesar/voice-intents/build/model.json",
+    "uri": "assets/voice_intents/model.json"
+  },
+  "whisper-large-v3-turbo": {
+    "path": "models/ct2/whisper-large-v3-turbo/model.bin",
+    "uri": "models/ct2/whisper-large-v3-turbo/model.bin"
+  }
+}

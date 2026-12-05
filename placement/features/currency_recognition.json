@@ -1,11 +1,11 @@
 {
   "status": "tentative",
   "confirmIn": "P5-12",
-  "verifiedOn": "2026-11-25",
+  "verifiedOn": "2026-11-26",
   "primary": {
-    "name": "mobilenetv3-large-egp-int8",
+    "name": "mobilenetv3-large-egp-fp16",
     "kind": "model",
-    "version": "0.2.0-p2-egp",
+    "version": "0.3.0-p2-egp-fp16",
     "runtime": "onnxruntime",
     "placement": "local",
     "languages": [],
@@ -14,12 +14,12 @@
       "name": "Apache-2.0",
       "commercialUse": "allowed",
       "sourceUrl": "https://huggingface.co/timm/mobilenetv3_large_100.ra_in1k",
-      "verifiedOn": "2026-11-23"
+      "verifiedOn": "2026-11-26"
     },
-    "sizeMb": 4.46,
-    "sha256": "6cbe08aa6f695a0464612c07eb21248f18fef7ac2b3386c926a305185aaf531d",
+    "sizeMb": 8.05,
+    "sha256": "eaf141b9199a665d42f2f58d517077610a7b8610fc593a7501ff10ddf46e6fca",
     "rollbackTarget": "mobilenetv3-large-egp-fp32@0.2.0-p2-egp",
-    "notes": "FP32 96.90 pct and INT8 82.93 pct on 451 currency_test agreement 0.90 percentile 31.8 ms median 35.2 ms p95 on Xiaomi 2410FPCC5G run 2 license unverified"
+    "notes": "W3 winner: FP16 ONNX (8.05 MB) 96.67 pct [94.61, 98.35] on 451 currency_test vs FP32 96.90 pct (0.9978 agreement); weakest class is 5 EGP (90.7-93.0 pct recall). On Xiaomi run3 (2->1 pct bat) and clean run4 (50->49 pct bat), FP16 beat FP32 ~1.8x-2x on both CPU (run4 78.7 vs 142.9 ms) and NNAPI (run3 33.5 vs 66.2 ms; run4 62.7 vs 114.9 ms); verify on low-end phones. usage stays baseline_only until currency-team replaces KarimSIM2024 data."
   },
   "fallback": {
     "name": "dfine-small-egp-currency-int8",
@@ -41,6 +41,15 @@
     "notes": "cloud backup detector for multi note localization pending EGP fine tuning in P5-12"
   },
   "considered": [
-    {"name": "yolov8-currency", "outcome": "rejected", "reason": "AGPL-3.0 license blocks commercial shipping"}
+    {
+      "name": "mobilenetv3-large-egp-int8",
+      "outcome": "deferred",
+      "reason": "All INT8 PTQ (max 95.03 pct val, 11.76 pt class drop), PyTorch FX QAT (60.87 pct), and dynamic INT8 (47.20 pct) failed W3 rule; prior full-QDQ scored 82.93 pct on currency_test"
+    },
+    {
+      "name": "yolov8-currency",
+      "outcome": "rejected",
+      "reason": "AGPL-3.0 license blocks commercial shipping"
+    }
   ]
 }

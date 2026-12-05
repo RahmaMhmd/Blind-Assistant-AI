@@ -18,7 +18,7 @@
     },
     "sizeMb": 0.0,
     "sha256": null,
-    "rollbackTarget": null,
+    "rollbackTarget": "none (first version)",
     "notes": "MIT verified via GitHub API uses ORB camera motion fix"
   },
   "fallback": {
@@ -37,10 +37,14 @@
     },
     "sizeMb": 0.0,
     "sha256": null,
-    "rollbackTarget": null,
+    "rollbackTarget": "none (first version)",
     "notes": "MIT verified via GitHub API simple fast tracker"
   },
   "considered": [
-    {"name": "cotracker3", "outcome": "research_only", "reason": "CC-BY-NC-4.0 blocks commercial use"}
+    {
+      "name": "cotracker3",
+      "outcome": "research_only",
+      "reason": "CC-BY-NC-4.0 blocks commercial use"
+    }
   ]
 }

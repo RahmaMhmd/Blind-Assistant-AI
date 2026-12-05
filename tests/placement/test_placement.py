@@ -27,6 +27,7 @@ EXPECTED_FEATURES = {
     "currency_recognition",
     "speech_recognition",
     "keyword_spotter",
+    "voice_activity",
     "voice_command",
     "scene_description",
 }

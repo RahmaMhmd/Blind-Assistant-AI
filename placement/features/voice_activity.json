@@ -1,0 +1,26 @@
+{
+  "status": "tentative",
+  "confirmIn": "P3-10",
+  "verifiedOn": "2026-12-05",
+  "primary": {
+    "name": "silero-vad",
+    "kind": "model",
+    "version": "5.1.2-onnx",
+    "runtime": "sherpa_onnx",
+    "placement": "local",
+    "languages": [],
+    "usage": "production",
+    "license": {
+      "name": "MIT",
+      "commercialUse": "allowed",
+      "sourceUrl": "https://huggingface.co/onnx-community/silero-vad",
+      "verifiedOn": "2026-11-26"
+    },
+    "sizeMb": 0.61,
+    "sha256": "9e2449e1087496d8d4caba907f23e0bd3f78d91fa552479bb9c23ac09cbb1fd6",
+    "rollbackTarget": "none (first version)",
+    "notes": "MVP push-to-talk trim and TTS barge-in per DEC-voice-01 phone VAD settings threshold 0.5 min speech 0.1 s min silence 0.1 s pad 300 ms"
+  },
+  "fallback": null,
+  "considered": []
+}

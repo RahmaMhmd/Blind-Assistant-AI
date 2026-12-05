@@ -1,48 +1,72 @@
 {
   "status": "tentative",
   "confirmIn": "P3-09",
-  "verifiedOn": "2026-11-25",
+  "verifiedOn": "2026-12-05",
   "primary": {
+    "name": "omnilingual-asr-ctc-300m-int8",
+    "kind": "model",
+    "version": "2025-11-12-v1",
+    "runtime": "sherpa_onnx",
+    "placement": "local",
+    "languages": [
+      "ar-EG",
+      "ar"
+    ],
+    "usage": "production",
+    "license": {
+      "name": "Apache-2.0",
+      "commercialUse": "allowed",
+      "sourceUrl": "https://github.com/facebookresearch/omnilingual-asr/blob/main/LICENSE",
+      "verifiedOn": "2026-12-05"
+    },
+    "sizeMb": 348.43,
+    "sha256": "e7c4e54ee4c4c47829cc6667d5d00ed8ea7bef1dcfeef0fce766f77752a2726c",
+    "rollbackTarget": "none (first version)",
+    "notes": "DEC-voice-01 MVP on-device ASR v1 greedy 2 threads tokens.txt sha256 a7a044c52cb29cbe8b0dc1953e92cefd4ca16b0ed968177b6beab21f9a7d0b31"
+  },
+  "fallback": {
     "name": "whisper-large-v3-turbo",
     "kind": "model",
-    "version": null,
+    "version": "41f01f3fe87f",
     "runtime": "faster_whisper",
     "placement": "cloud",
-    "languages": ["ar-EG", "ar", "en"],
+    "languages": [
+      "ar-EG",
+      "ar",
+      "en"
+    ],
     "usage": "production",
     "license": {
       "name": "MIT",
       "commercialUse": "allowed",
       "sourceUrl": "https://huggingface.co/openai/whisper-large-v3-turbo",
-      "verifiedOn": "2026-11-23"
+      "verifiedOn": "2026-11-26"
     },
-    "sizeMb": 1542.9,
-    "sha256": null,
-    "rollbackTarget": null,
-    "notes": "not yet evaluated full 60 clip CPU run exceeded 60 min budget weights downloaded evaluate in P3-09 on cloud GPU"
-  },
-  "fallback": {
-    "name": "whisper-large-v3-arabic",
-    "kind": "model",
-    "version": null,
-    "runtime": "transformers",
-    "placement": "cloud",
-    "languages": ["ar-EG", "ar"],
-    "usage": "production",
-    "license": {
-      "name": "MIT",
-      "commercialUse": "allowed",
-      "sourceUrl": "https://huggingface.co/MightyStudent/whisper-large-v3-arabic",
-      "verifiedOn": "2026-11-23"
-    },
-    "sizeMb": 5888.3,
-    "sha256": null,
-    "rollbackTarget": null,
-    "notes": "Egyptian Arabic fine tune MIT license verified on Hugging Face card"
+    "sizeMb": 776.34,
+    "sha256": "7482f978f9493b93b3d0bf68a148a1a62ca02547e8ee981358ff8ef2de8a9418",
+    "rollbackTarget": "none (first version)",
+    "notes": "consent-gated cloud ASR openai/whisper-large-v3-turbo rev 41f01f3fe87f28c78e2fbf8b568835947dd65ed9 safetensors sha256 542566a422ae4f3fd23f1ba11add198fca01bbf82e66e6a2857b3f608b1eb9d1 MGB-3 CPU int8 WER 0.3170 CER 0.1409"
   },
   "considered": [
-    {"name": "whisper-small-eg", "outcome": "baseline", "reason": "Apache-2.0 241.7M params scored 0.7106 WER at 8.18s on 60 egyptian_asr clips too high for production"},
-    {"name": "mms-1b-all", "outcome": "rejected", "reason": "CC-BY-NC-4.0 blocks commercial use"},
-    {"name": "canary-1b", "outcome": "rejected", "reason": "CC-BY-NC-4.0 blocks commercial use"}
+    {
+      "name": "whisper-large-v3-arabic",
+      "outcome": "deferred",
+      "reason": "MIT Egyptian fine tune deferred behind whisper-large-v3-turbo for cloud fallback"
+    },
+    {
+      "name": "whisper-small-eg",
+      "outcome": "baseline",
+      "reason": "Apache-2.0 241.7M params scored 0.5676 WER on MGB-3 CPU too high for production"
+    },
+    {
+      "name": "mms-1b-all",
+      "outcome": "rejected",
+      "reason": "CC-BY-NC-4.0 blocks commercial use"
+    },
+    {
+      "name": "canary-1b",
+      "outcome": "rejected",
+      "reason": "CC-BY-NC-4.0 blocks commercial use"
+    }
   ]
 }

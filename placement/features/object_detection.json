@@ -19,7 +19,7 @@
     "sizeMb": 36.43,
     "sha256": "34b328ec83411818f2bcc745c22e228e51c0d51e5d6c3c9de3f417059a98374e",
     "rollbackTarget": "dfine-small-fp32@0.1.0-p2",
-    "notes": "57.88 pct map50 on coco det 1.45s mean and 1.63s p95 cool or 2.65s warm on Xiaomi CPU risks 1.5s SDD timeout without NNAPI or GPU delegate"
+    "notes": "57.88 pct map50 on coco det; Xiaomi CPU 1.35-1.44s (run1-2) or 2.46s CPU / 2.35s NNAPI (run4 at 50->49 pct bat after warmup, p95 2.56-3.36s) exceeds 1.5s SDD timeout; re-check sustained thermal & multi-device in P5-09"
   },
   "fallback": {
     "name": "rtdetrv2-r18-cloud",
@@ -36,12 +36,20 @@
       "verifiedOn": "2026-11-23"
     },
     "sizeMb": 46.6,
-    "sha256": "f665941269fbd930ea87d245c22e228e51c0d51e5d6c3c9de3f417059a98374e",
+    "sha256": "f665941269fbd930ea87d245c6d5d335c15c87a1bc9922cd6c5552437f1151ef",
     "rollbackTarget": "rtdetrv2-r18-fp32@0.1.0-p2",
     "notes": "61.19 pct map50 higher accuracy option on cloud 2.07s median and 2.55s p95 cool on phone CPU"
   },
   "considered": [
-    {"name": "yolo11-yolo26", "outcome": "rejected", "reason": "AGPL-3.0 license blocks commercial shipping"},
-    {"name": "rf-detr", "outcome": "deferred", "reason": "check phone speed after rtdetrv2 and dfine"}
+    {
+      "name": "yolo11-yolo26",
+      "outcome": "rejected",
+      "reason": "AGPL-3.0 license blocks commercial shipping"
+    },
+    {
+      "name": "rf-detr",
+      "outcome": "deferred",
+      "reason": "check phone speed after rtdetrv2 and dfine"
+    }
   ]
 }

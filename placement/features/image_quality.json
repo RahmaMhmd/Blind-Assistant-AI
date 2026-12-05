@@ -18,7 +18,7 @@
     },
     "sizeMb": 0,
     "sha256": null,
-    "rollbackTarget": null,
+    "rollbackTarget": "none (first version)",
     "notes": "calibrated on public scene-text crops sharp 96.6/82.4 blur 91.2/88.6 dark 82.9/97.1 pct recalibrate on real phone camera frames in P4-08"
   },
   "fallback": {
@@ -37,10 +37,14 @@
     },
     "sizeMb": 9.8,
     "sha256": null,
-    "rollbackTarget": null,
+    "rollbackTarget": "none (first version)",
     "notes": "train only if OpenCV thresholds miss the target. torchvision MobileNetV3-Small pretrained weights are BSD-3-Clause at 9.8 MB FP32"
   },
   "considered": [
-    {"name": "pyiqa-musiq-maniqa", "outcome": "research_only", "reason": "cloud comparison only and not inside the app"}
+    {
+      "name": "pyiqa-musiq-maniqa",
+      "outcome": "research_only",
+      "reason": "cloud comparison only and not inside the app"
+    }
   ]
 }

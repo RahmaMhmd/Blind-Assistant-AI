@@ -10,7 +10,7 @@ from .enums import Commercial, Kind, Outcome, Placement, Runtime, Status, Usage
 
 SCHEMA_VERSION = "1.0.0"
 SHA256_PATTERN = r"^[0-9a-f]{64}$"
-ROLLBACK_PATTERN = r"^[a-z0-9][a-z0-9_.-]*@[A-Za-z0-9_.-]+$"
+ROLLBACK_PATTERN = r"^(none \(first version\)|[a-z0-9][a-z0-9_.-]*@[A-Za-z0-9_.-]+)$"
 
 
 class PlacementModel(StrictModel):

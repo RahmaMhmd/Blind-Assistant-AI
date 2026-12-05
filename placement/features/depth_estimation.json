@@ -18,7 +18,7 @@
     },
     "sizeMb": 94.6,
     "sha256": null,
-    "rollbackTarget": null,
+    "rollbackTarget": "none (first version)",
     "notes": "24.8M params Apache-2.0 verified on Hugging Face card not yet benchmarked on phone deferred to P6-10"
   },
   "fallback": {
@@ -37,10 +37,14 @@
     },
     "sizeMb": 94.6,
     "sha256": null,
-    "rollbackTarget": null,
+    "rollbackTarget": "none (first version)",
     "notes": "cloud fallback for phones that run slowly locally"
   },
   "considered": [
-    {"name": "apple-depth-pro", "outcome": "deferred", "reason": "1B params too heavy and custom Apple license unconfirmed"}
+    {
+      "name": "apple-depth-pro",
+      "outcome": "deferred",
+      "reason": "1B params too heavy and custom Apple license unconfirmed"
+    }
   ]
 }
