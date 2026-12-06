@@ -12,6 +12,8 @@ TARGETS=(
   models/checkpoints/mobilenetv3_large_egp.pth.dvc
   data/calibration.dvc
   data/calib_currency.dvc
+  data/eval/audio_test.dvc
+  data/eval/image_test.dvc
   data/eval/egyptian_asr.dvc
   data/eval/speech_mgb3_test.dvc
   data/eval/coco_det.dvc
