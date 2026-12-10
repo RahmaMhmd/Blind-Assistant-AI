@@ -1,0 +1,101 @@
+﻿id,expected_text,expected_intent,speaker_id,condition,device,wav_file
+R001,تاريخ الصلاحية بتاع العلبة دي إيه,read_expiry,,,,R001.wav
+R002,قولي الورقة دي فئتها كام,currency,,,,R002.wav
+R003,ادخل على شاشة الإعدادات,open_settings,,,,R003.wav
+R004,سرع الكلام شوية يا عم,speech_rate_up,,,,R004.wav
+R005,هات لي صفحة الإعدادات,open_settings,,,,R005.wav
+R006,ارجع للصفحة الرئيسية بسرعة,go_home,,,,R006.wav
+R007,طلعني على الرئيسية,go_home,,,,R007.wav
+R008,محمد كلمني امبارح,out_of_scope,,,,R008.wav
+R009,وصف لي المكان اللي حواليا دلوقتي,describe_scene,,,,R009.wav
+R010,روح لشاشة الإعدادات دلوقتي,open_settings,,,,R010.wav
+R011,الشارع زحمة النهاردة,out_of_scope,,,,R011.wav
+R012,ممكن تقولها كمان مرة,repeat,,,,R012.wav
+R013,عايز أغير حاجة في الإعدادات,open_settings,,,,R013.wav
+R014,اتفضل كمل كلامك,resume,,,,R014.wav
+R015,كمل بقى يا عم,resume,,,,R015.wav
+R016,لأ بلاش الحكاية دي,cancel,,,,R016.wav
+R017,وقّف التنبيه,obstacle_stop,,,,R017.wav
+R018,إيه اللي قدامي؟,what_in_front,,,,R018.wav
+R019,نزل سرعة القراءة,speech_rate_down,,,,R019.wav
+R020,وصّف لي المكان,describe_scene,,,,R020.wav
+R021,في عقبة قدامي دلوقتي ولا لأ,obstacle_check,,,,R021.wav
+R022,استنى دقيقة كده يا باشا,pause,,,,R022.wav
+R023,قول تاني بصوت أوضح,repeat,,,,R023.wav
+R024,روح على الشاشة الرئيسية,go_home,,,,R024.wav
+R025,أنا رايح الشغل دلوقتي,out_of_scope,,,,R025.wav
+R026,كمّل,resume,,,,R026.wav
+R027,خدني على الصفحة الرئيسية,go_home,,,,R027.wav
+R028,هنروح عند جدتي يوم الجمعة,out_of_scope,,,,R028.wav
+R029,وقف يا عم شوية,pause,,,,R029.wav
+R030,القهوة دي حلوة,out_of_scope,,,,R030.wav
+R031,ساعدني,help,,,,R031.wav
+R032,اقرأ لي تاريخ الصلاحية اللي على العلبة دي,read_expiry,,,,R032.wav
+R033,خلاص مش محتاج,cancel,,,,R033.wav
+R034,افتح الإعدادات,open_settings,,,,R034.wav
+R035,الطريق قدامي فاضي دلوقتي,obstacle_check,,,,R035.wav
+R036,عايز أعرف الأوامر,help,,,,R036.wav
+R037,إيه الحاجات اللي بتعملها,help,,,,R037.wav
+R038,احكيلي المكان ده شكله إيه,describe_scene,,,,R038.wav
+R039,بقالي يومين مش نايم كويس,out_of_scope,,,,R039.wav
+R040,اتكلم أسرع من كده,speech_rate_up,,,,R040.wav
+R041,خلي سرعة الكلام أقل شوية كده,speech_rate_down,,,,R041.wav
+R042,زوّد سرعة الكلام,speech_rate_up,,,,R042.wav
+R043,كرر الجملة اللي فاتت,repeat,,,,R043.wav
+R044,السواق ده ماشي بسرعة,out_of_scope,,,,R044.wav
+R045,هاتلي علبة العصير,out_of_scope,,,,R045.wav
+R046,اتكلم براحة يا عم,speech_rate_down,,,,R046.wav
+R047,إلغاء إلغاء,cancel,,,,R047.wav
+R048,ارجع للشاشة الرئيسية,go_home,,,,R048.wav
+R049,وديني لأقرب مستشفى من هنا,navigate_to_place,,,,R049.wav
+R050,اقرأ لي تاريخ الصلاحية,read_expiry,,,,R050.wav
+R051,رجعني على الشاشة الأولى,go_home,,,,R051.wav
+R052,وقف تنبيه العقبات دلوقتي,obstacle_stop,,,,R052.wav
+R053,عيد عليا الجملة,repeat,,,,R053.wav
+R054,كمل من غير ما توقف,resume,,,,R054.wav
+R055,في عقبة قدامي؟,obstacle_check,,,,R055.wav
+R056,اقرا لي الورقة اللي معايا,read_text,,,,R056.wav
+R057,هدي سرعة القراية,speech_rate_down,,,,R057.wav
+R058,العشا هيبقى جاهز بعد شوية,out_of_scope,,,,R058.wav
+R059,قولي أقدر أعمل إيه,help,,,,R059.wav
+R060,وقّف,pause,,,,R060.wav
+R061,لأ سيبك من الموضوع ده,cancel,,,,R061.wav
+R062,النهاردة الجو جميل أوي,out_of_scope,,,,R062.wav
+R063,ساعدني أعرف أستخدم التطبيق,help,,,,R063.wav
+R064,كمل القراية يلا,resume,,,,R064.wav
+R065,كمل يا باشا,resume,,,,R065.wav
+R066,زوّد سرعة القراءة شوية,speech_rate_up,,,,R066.wav
+R067,أنا محتاج مساعدة دلوقتي,help,,,,R067.wav
+R068,افتح لي التلاجة هاتلي مية,out_of_scope,,,,R068.wav
+R069,كرّر اللي قلته,repeat,,,,R069.wav
+R070,الغي كل ده,cancel,,,,R070.wav
+R071,إنت اتغديت,out_of_scope,,,,R071.wav
+R072,عايز أسمع الجملة تاني,repeat,,,,R072.wav
+R073,قلّل سرعة الكلام,speech_rate_down,,,,R073.wav
+R074,اقرأ لي الورقة دي,read_text,,,,R074.wav
+R075,إيه اللي قدامي بالظبط,what_in_front,,,,R075.wav
+R076,استنّى شوية,pause,,,,R076.wav
+R077,وقف الكلام ده شوية,pause,,,,R077.wav
+R078,عايز أشتري موبايل جديد,out_of_scope,,,,R078.wav
+R079,افتحلي صفحة الإعدادات,open_settings,,,,R079.wav
+R080,شغل التنبيه بالعقبات يلا,obstacle_start,,,,R080.wav
+R081,إلغاء,cancel,,,,R081.wav
+R082,قولي في إيه قدامي دلوقتي,what_in_front,,,,R082.wav
+R083,دي ورقة كام جنيه؟,currency,,,,R083.wav
+R084,ابدأ التنبيه بالعقبات,obstacle_start,,,,R084.wav
+R085,مسمعتش الجملة دي,repeat,,,,R085.wav
+R086,الكورة النهاردة هتبقى حلوة,out_of_scope,,,,R086.wav
+R087,وديني لأقرب صيدلية,navigate_to_place,,,,R087.wav
+R088,المطر نزل بالليل,out_of_scope,,,,R088.wav
+R089,اقفل التنبيه يلا,obstacle_stop,,,,R089.wav
+R090,خدني لأقرب صيدلية لو سمحت,navigate_to_place,,,,R090.wav
+R091,قلل سرعة الصوت شوية,speech_rate_down,,,,R091.wav
+R092,خلصت الشغل بدري النهاردة,out_of_scope,,,,R092.wav
+R093,استنى لحظة بس,pause,,,,R093.wav
+R094,ثانية بس,pause,,,,R094.wav
+R095,ابدأ تنبيه العقبات دلوقتي,obstacle_start,,,,R095.wav
+R096,اقرأ لي اللي مكتوب على الورقة,read_text,,,,R096.wav
+R097,بنتي عندها امتحان بكرة,out_of_scope,,,,R097.wav
+R098,عايز الصوت أسرع شوية,speech_rate_up,,,,R098.wav
+R099,دي ورقة كام جنيه بالظبط,currency,,,,R099.wav
+R100,خلي سرعة الصوت أعلى شوية,speech_rate_up,,,,R100.wav
