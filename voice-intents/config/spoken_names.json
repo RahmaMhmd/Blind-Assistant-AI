@@ -1,0 +1,20 @@
+{
+  "pause": "أوقف",
+  "resume": "أكمل",
+  "cancel": "إلغاء",
+  "repeat": "أعيد الكلام",
+  "help": "المساعدة",
+  "open_settings": "أفتح الإعدادات",
+  "go_home": "أرجع للرئيسية",
+  "speech_rate_up": "أسرّع الكلام",
+  "speech_rate_down": "أبطّأ الكلام",
+  "read_text": "أقرأ الورقة",
+  "what_in_front": "إيه اللي قدامك",
+  "describe_scene": "أوصف المكان",
+  "currency": "أعرف فئة الفلوس",
+  "obstacle_check": "أشوف لو فيه عقبة",
+  "obstacle_start": "أشغل تنبيه العقبات",
+  "obstacle_stop": "أوقف تنبيه العقبات",
+  "navigate_to_place": "أوديك لمكان",
+  "read_expiry": "أقرأ تاريخ الصلاحية"
+}

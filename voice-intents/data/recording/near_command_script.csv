@@ -1,0 +1,31 @@
+﻿id,text,intent,kind
+N001,وقفت العربية قدام البيت,out_of_scope,near_command
+N002,كملنا الشغل امبارح,out_of_scope,near_command
+N003,الغوا الماتش النهاردة,out_of_scope,near_command
+N004,عيد ميلاد اختي بكرة,out_of_scope,near_command
+N005,قولتله يكرر الكلام,out_of_scope,near_command
+N006,السرعة على الطريق كانت عالية,out_of_scope,near_command
+N007,الكلام ده سريع شوية عليا,out_of_scope,near_command
+N008,اقرا الجرنال ده بعدين,out_of_scope,near_command
+N009,قدامي طابور طويل,out_of_scope,near_command
+N010,الصيدلية اللي قدام البيت,out_of_scope,near_command
+N011,الفلوس خلصت,out_of_scope,near_command
+N012,الجنيه بقى ب كام النهاردة,out_of_scope,near_command
+N013,ارجع على البيت بدري,out_of_scope,near_command
+N014,افتح الموضوع ده مع ابوك,out_of_scope,near_command
+N015,وقف التلفزيون ده,out_of_scope,near_command
+N016,شغل الاغنية تاني,out_of_scope,near_command
+N017,ساعدني في الواجب,out_of_scope,near_command
+N018,التنبيه بتاع الموبايل بيرن,out_of_scope,near_command
+N019,الورقة دي بتاعة مين,out_of_scope,near_command
+N020,فين المفتاح,out_of_scope,near_command
+N021,ابدا الاكل,out_of_scope,near_command
+N022,خلاص كفاية اكل,out_of_scope,near_command
+N023,استنى عليا تحت,out_of_scope,near_command
+N024,كمل الفيلم,out_of_scope,near_command
+N025,تاريخ الامتحان امتى,out_of_scope,near_command
+N026,السرعة دي مش مضبوطة,out_of_scope,near_command
+N027,عايز اروح الحمام,out_of_scope,near_command
+N028,وصف الدكتور الدوا,out_of_scope,near_command
+N029,في حد قدام الباب,out_of_scope,near_command
+N030,بطيء اوي النت ده,out_of_scope,near_command

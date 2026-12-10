@@ -1,0 +1,30 @@
+{
+  "threads": 2,
+  "trim_min_speech": 0.1,
+  "trim_min_silence": 0.1,
+  "paths": {
+    "manifest": "data/recordings/S01_quiet/manifest.csv",
+    "trimmed_wavs_dir": "data/recordings/S01_trimmed",
+    "laptop_r2_csv": "reports/validation_S01_r2.csv",
+    "phone_t2_csv": "reports/phone_S01_t2.csv",
+    "phone_t4_csv": "reports/phone_S01_t4.csv",
+    "phone_t2_meta": "reports/phone_S01_meta_t2.json",
+    "phone_t4_meta": "reports/phone_S01_meta_t4.json",
+    "phone_trim_csv": "reports/phone_S01_trim.csv",
+    "phone_trim_meta": "reports/phone_S01_meta_trim.json",
+    "phone_trim_ms01_csv": "reports/phone_S01_trim_ms01.csv",
+    "phone_trim_ms01_meta": "reports/phone_S01_meta_trim_ms01.json",
+    "phone_same_csv": "reports/phone_S01_same_samples.csv",
+    "phone_same_meta": "reports/phone_S01_meta_same_samples.json",
+    "device_json": "reports/phone_S01_device.json",
+    "report_md": "reports/phone_S01.md",
+    "report_r2_md": "reports/phone_S01_r2.md",
+    "report_csv": "reports/phone_S01_eval.csv"
+  },
+  "limits": {
+    "short_clip_max_s": 2.0,
+    "short_clip_t4_warn_ms": 2000.0,
+    "top_diffs": 10,
+    "focus_clip_id": "R060"
+  }
+}

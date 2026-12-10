@@ -1,0 +1,69 @@
+{
+  "paths": {
+    "manifest": "data/recordings/S01_quiet/manifest.csv",
+    "noise_repo": "/home/caesar/Blind-Assistant-AI",
+    "noise_dir": "/home/caesar/Blind-Assistant-AI/data/noise_mixed",
+    "noise_manifest": "/home/caesar/Blind-Assistant-AI/data/noise_mixed/mix_manifest.csv",
+    "broadcast_dir": "/home/caesar/Blind-Assistant-AI/data/eval/egyptian_asr",
+    "silero_vad": "/home/caesar/Downloads/sherpa_models/silero_vad.onnx",
+    "asr_csv": "reports/asr_S01_r2.csv",
+    "report_md": "reports/validation_S01_r2.md",
+    "report_csv": "reports/validation_S01_r2.csv",
+    "r3_md": "reports/validation_S01_r3.md",
+    "r3_csv": "reports/validation_S01_r3.csv",
+    "r2_model_bak": "build/model_r2.json.bak",
+    "r2_golden_bak": "build/golden_r2.json.bak",
+    "baseline_csv": "reports/validation_S01.csv",
+    "proposed_thresholds": "build/proposed_thresholds_S01.json"
+  },
+  "models": {
+    "v1": {
+      "dir": "/home/caesar/Downloads/sherpa_models/sherpa-onnx-omnilingual-asr-1600-languages-300M-ctc-int8-2025-11-12",
+      "model": "model.int8.onnx",
+      "tokens": "tokens.txt"
+    },
+    "v2": {
+      "dir": "/home/caesar/Downloads/sherpa_models/sherpa-onnx-omnilingual-asr-1600-languages-300M-ctc-v2-int8-2026-02-05",
+      "model": "model.int8.onnx",
+      "tokens": "tokens.txt"
+    }
+  },
+  "active_models": ["v1"],
+  "primary_model": "v1",
+  "asr": {
+    "sample_rate": 16000,
+    "blank_id": 0,
+    "norm_eps": 1e-5,
+    "threads": 4
+  },
+  "vad": {
+    "window_samples": 512,
+    "threshold": 0.5,
+    "pad_ms": 300
+  },
+  "checks": {
+    "sample_rate": 16000,
+    "channels": 1,
+    "sample_width": 2,
+    "clip_peak": 32760,
+    "min_samples": 1
+  },
+  "kinds": {
+    "command": ["canonical", "variant"],
+    "non_command": ["filler", "near_command", "broadcast"],
+    "reopen_non_command": ["filler", "near_command"],
+    "tune_excluded": ["near_command", "broadcast"]
+  },
+  "reopen_limits": {
+    "max_wrong_executed_rate": 0.02,
+    "max_false_accept_rate": 0.10,
+    "min_quiet_correct_rate": 0.80
+  },
+  "tuning": {
+    "seed": 7,
+    "train_fraction": 0.5,
+    "score_grid": [0.35, 0.4, 0.45, 0.5, 0.55, 0.6, 0.65, 0.7, 0.75, 0.8],
+    "margin_grid": [0.1, 0.15, 0.2, 0.25, 0.3, 0.35, 0.4],
+    "max_wrong_rate": 0.02
+  }
+}
