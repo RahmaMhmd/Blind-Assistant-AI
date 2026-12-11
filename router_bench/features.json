@@ -1,0 +1,20 @@
+{
+  "pause": "pause what the app is saying",
+  "resume": "continue what the app was saying",
+  "cancel": "stop the current task",
+  "repeat": "say the last answer again",
+  "help": "explain what the app can do",
+  "open_settings": "open the settings screen",
+  "go_home": "go back to the home screen",
+  "speech_rate_up": "speak faster",
+  "speech_rate_down": "speak slower",
+  "read_text": "read printed text from the camera such as papers signs and labels",
+  "what_in_front": "say which objects are in front of the camera",
+  "describe_scene": "describe the whole scene in front of the camera",
+  "currency": "tell the value of an Egyptian bank note",
+  "obstacle_check": "check once for obstacles in front of the user",
+  "obstacle_start": "start continuous obstacle alerts",
+  "obstacle_stop": "stop continuous obstacle alerts",
+  "navigate_to_place": "guide the user to a kind of place such as the nearest pharmacy",
+  "read_expiry": "read the expiry date on a product"
+}

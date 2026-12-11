@@ -85,3 +85,15 @@ python tools/fetch_voice_models.py --verify-only
 
 - Official Phase 2 tasks span `P2-01` through `P2-16`; `P2-17` and `P2-18` are Phase 2 closeout extensions, while `OcrHandler` (`P4-10`), `imagequality` (`P4-08`), and QR tests (`P7-09`) are early pre-work.
 - See `placement/SDD_ALIGNMENT.md` for SDD deviations (`PaddleOCR` vs `ML Kit`, `ZXing` safety, `1.5s` timeout risk) and dataset caveats (seed data limits, single-device Xiaomi baseline, currency student collection license blocker).
+
+## Router and OCR bench
+
+router_bench tests vision language models for routing user questions to app features or direct answers
+
+ocr_bench compares OCR engines and vision language models on text reading datasets
+
+Run both test suites with
+
+```bash
+pytest -q tests/router_bench tests/ocr_bench
+```

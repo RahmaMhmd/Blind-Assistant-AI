@@ -1,0 +1,31 @@
+{
+  "zips": {
+    "full": "ocr_full.zip",
+    "crops": "ocr_crops.zip"
+  },
+  "manifest": "manifest.csv",
+  "keep_first_source": "evarest_detection_test",
+  "drop_copies_from": "image_test",
+  "image_max_side": 1280,
+  "max_tokens": 512,
+  "temperature": 0,
+  "request_seconds": 180,
+  "warmup_rows": 1,
+  "results_dir": "ocr_results",
+  "worst_rows": 8,
+  "prompts": {
+    "qw-9b": "Read every piece of text in this photo exactly as written in Arabic or English. Write one line for each text line. Write only the text and nothing else. If there is no text write nothing.",
+    "qw-4b": "Read every piece of text in this photo exactly as written in Arabic or English. Write one line for each text line. Write only the text and nothing else. If there is no text write nothing.",
+    "ocr-vl": "OCR:"
+  },
+  "paddle": {
+    "key": "pp-ocr",
+    "det": "PP-OCRv5_mobile_det",
+    "rec": "arabic_PP-OCRv5_mobile_rec",
+    "packages": [
+      "paddlepaddle<3.3",
+      "paddleocr"
+    ],
+    "mkldnn": false
+  }
+}

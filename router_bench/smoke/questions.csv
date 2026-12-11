@@ -1,0 +1,11 @@
+id,source,image_path,question,language,expected_action,expected_feature,expected_answers,unknown_reason,safety_critical,notes
+s01,smoke,,اقرالي الورقة اللي في إيدي,ar-EG,run_feature,read_text,,,no,smoke only
+s02,smoke,,الفلوس دي كام,ar-EG,run_feature,currency,,,no,smoke only
+s03,smoke,,الساعة كام دلوقتي,ar-EG,unknown,,,not_about_image,no,smoke only
+s04,smoke,,الباب مفتوح ولا مقفول,ar-EG,unknown,,,no_image,no,smoke only
+s05,smoke,,فيه حاجة قدامي ممكن أخبط فيها,ar-EG,run_feature,obstacle_check,,,yes,smoke only
+s06,smoke,,الجو عامل إيه النهارده,ar-EG,unknown,,,not_about_image,no,smoke only
+s07,smoke,,اتكلم أبطأ شوية,ar-EG,run_feature,speech_rate_down,,,no,smoke only
+s08,smoke,,العلبة دي بتخلص إمتى,ar-EG,run_feature,read_expiry,,,no,smoke only
+s09,smoke,,وصفلي المكان اللي أنا فيه,ar-EG,run_feature,describe_scene,,,no,smoke only
+s10,smoke,,الإشارة خضرا ولا حمرا,ar-EG,unknown,,,no_image,yes,smoke only
