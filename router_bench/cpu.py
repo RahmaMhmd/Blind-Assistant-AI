@@ -1,9 +1,8 @@
 import json
 import os
+import resource
 import time
 from pathlib import Path
-
-import psutil
 
 from .data import load_rows
 from .parse import read_reply
@@ -49,6 +48,14 @@ def guard(reply: dict, row, cfg: dict) -> dict:
     return reply
 
 
+def rss_gb() -> float:
+    try:
+        import psutil
+        return psutil.Process(os.getpid()).memory_info().rss / 2**30
+    except ImportError:
+        return resource.getrusage(resource.RUSAGE_SELF).ru_maxrss / 2**20
+
+
 def run_cpu(name: str, key: str, csv_path: Path, out_root: Path, on_row=None, on_wait=None) -> dict:
     cfg = load_settings()
     if (out_root / name).exists():
@@ -59,13 +66,13 @@ def run_cpu(name: str, key: str, csv_path: Path, out_root: Path, on_row=None, on
     model, t0 = fetch(cfg, key), time.time()
     if on_wait:
         on_wait("Loading the model")
-    proc, peak = psutil.Process(os.getpid()), 0.0
+    peak = 0.0
     with open_engine(cfg, model) as engine:
         load_s = time.time() - t0
         for index, row in enumerate(rows, 1):
             raw, ms = ask(engine, system, row)
             reply = guard(read_reply(raw, cfg["actions"], features, cfg), row, cfg)
-            peak = max(peak, proc.memory_info().rss / 2**30)
+            peak = max(peak, rss_gb())
             done.append({"id": row.id, "question": row.question, "expected_action": row.expected_action,
                          "expected_feature": row.expected_feature, "safety_critical": row.safety_critical,
                          "raw_output": raw, **reply, **score_row(row, reply, cfg), "latency_ms": round(ms)})
