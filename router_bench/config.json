@@ -1,0 +1,161 @@
+{
+  "models": {
+    "qwen3-vl-2b": "Qwen/Qwen3-VL-2B-Instruct",
+    "qwen3-vl-4b": "Qwen/Qwen3-VL-4B-Instruct",
+    "qwen3-vl-8b": "Qwen/Qwen3-VL-8B-Instruct",
+    "qwen2.5-vl-7b": "Qwen/Qwen2.5-VL-7B-Instruct"
+  },
+  "precisions": [
+    "half",
+    "nf4"
+  ],
+  "packages": [
+    "transformers>=4.57.0",
+    "accelerate",
+    "bitsandbytes"
+  ],
+  "generation": {
+    "max_new_tokens": 96,
+    "do_sample": false
+  },
+  "image_max_side": 1024,
+  "warmup_rows": 2,
+  "data": {
+    "zip_glob": "router_data*.zip",
+    "extract_dir": "router_data",
+    "csv_name": "questions.csv",
+    "search_roots": [
+      ".",
+      "/kaggle/input",
+      "/content"
+    ]
+  },
+  "results_dir": "router_results",
+  "features_file": "features.json",
+  "prompt_file": "prompt_v3.txt",
+  "answer_language": "Egyptian Arabic",
+  "actions": [
+    "run_feature",
+    "answer",
+    "unknown"
+  ],
+  "expect_feature": "run_feature",
+  "expect_answer": "answer",
+  "expect_unknown": "unknown",
+  "answers_separator": "|",
+  "yes_values": [
+    "yes",
+    "true",
+    "1"
+  ],
+  "latency_percentiles": [
+    50,
+    95
+  ],
+  "single_gpu": true,
+  "smoke_csv": "smoke/questions.csv",
+  "bf16_min_major": 8,
+  "vllm": {
+    "models": {
+      "awq": "MLliu6/Qwen3-VL-4B-Instruct-AWQ-W4A16",
+      "half": "Qwen/Qwen3-VL-4B-Instruct",
+      "int8": "Qwen/Qwen3-VL-4B-Instruct",
+      "gemma-e4b": "google/gemma-4-E4B-it",
+      "gemma-e2b": "google/gemma-4-E2B-it",
+      "qw-4b": "Qwen/Qwen3.5-4B",
+      "qw-9b": "Qwen/Qwen3.5-9B",
+      "ocr-vl": "PaddlePaddle/PaddleOCR-VL"
+    },
+    "quantization": {
+      "awq": "",
+      "half": "",
+      "int8": "int8_per_channel_weight_only",
+      "gemma-e4b": "",
+      "gemma-e2b": "",
+      "qw-4b": "",
+      "qw-9b": "fp8",
+      "ocr-vl": ""
+    },
+    "packages": [
+      "vllm"
+    ],
+    "port": 8001,
+    "dtype": "half",
+    "max_model_len": 4096,
+    "images_per_prompt": 1,
+    "max_tokens": 96,
+    "temperature": 0,
+    "startup_seconds": 1500,
+    "poll_seconds": 5,
+    "request_seconds": 120,
+    "log_file": "vllm.log",
+    "weights_pattern": "Model loading took ([0-9.]+) ?GiB",
+    "schema_name": "router_reply",
+    "memory": {
+      "awq": 0.6,
+      "half": 0.9,
+      "int8": 0.9,
+      "gemma-e4b": 0.9,
+      "gemma-e2b": 0.9,
+      "qw-4b": 0.9,
+      "qw-9b": 0.9,
+      "ocr-vl": 0.9
+    },
+    "dtypes": {
+      "gemma-e4b": "bfloat16",
+      "gemma-e2b": "bfloat16",
+      "qw-4b": "bfloat16",
+      "qw-9b": "bfloat16",
+      "ocr-vl": "float16"
+    },
+    "extra_args": {
+      "qw-4b": [
+        "--default-chat-template-kwargs",
+        "{\"enable_thinking\": false}"
+      ],
+      "qw-9b": [
+        "--default-chat-template-kwargs",
+        "{\"enable_thinking\": false}"
+      ],
+      "ocr-vl": [
+        "--trust-remote-code",
+        "--max-num-batched-tokens",
+        "16384",
+        "--no-enable-prefix-caching",
+        "--mm-processor-cache-gb",
+        "0"
+      ]
+    }
+  },
+  "reply_style": "flat",
+  "litert": {
+    "models": {
+      "e4b": "litert-community/gemma-4-E4B-it-litert-lm",
+      "e2b": "litert-community/gemma-4-E2B-it-litert-lm"
+    },
+    "pattern": "*.litertlm",
+    "model_dir": "litert_models",
+    "cache_dir": "litert_cache",
+    "packages": [
+      "litert-lm-api",
+      "huggingface_hub",
+      "psutil"
+    ],
+    "repo_suffix": "-litert-lm",
+    "file_suffix": ".litertlm"
+  },
+  "pipeline": "two_stage",
+  "two_stage": {
+    "route_prompt": "prompt_route.txt",
+    "answer_prompt": "prompt_answer.txt",
+    "photo_move": "photo_question",
+    "outside_move": "not_supported",
+    "answer_reasons": [
+      "bad_photo",
+      "not_sure"
+    ],
+    "reason_outside": "not_supported",
+    "reason_no_image": "no_image",
+    "reason_not_sure": "not_sure"
+  }
+}
