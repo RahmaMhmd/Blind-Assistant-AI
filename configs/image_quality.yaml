@@ -1,0 +1,9 @@
+image_quality:
+  manifest: data/manifests/image-quality.csv
+  image_dir: data/eval/image-quality
+  labels: [sharp, blur, dark]
+  long_side: 640
+  test_size: 0.3
+  random_seed: 42
+  thresholds_path: configs/image_quality_thresholds.json
+  output_dir: data/evaluation_results/image_quality

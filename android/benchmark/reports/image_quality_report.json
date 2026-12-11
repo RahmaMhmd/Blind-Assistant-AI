@@ -1,0 +1,32 @@
+{
+  "labels": [
+    "sharp",
+    "blur",
+    "dark"
+  ],
+  "confusion_rows_true_cols_pred": [
+    [
+      143,
+      4,
+      3
+    ],
+    [
+      1,
+      144,
+      5
+    ],
+    [
+      11,
+      4,
+      135
+    ]
+  ],
+  "recall": {
+    "sharp": 0.9533333333333334,
+    "blur": 0.96,
+    "dark": 0.9
+  },
+  "min_brightness": 50.986103472586834,
+  "min_sharpness": 299.59086751182184,
+  "long_side": 640
+}

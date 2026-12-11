@@ -1,0 +1,12 @@
+train accuracy: 0.933
+test accuracy: 0.948
+labels: ['sharp', 'blur', 'dark']
+confusion matrix (rows=true, cols=pred):
+[[44  1  0]
+ [ 0 42  3]
+ [ 2  1 42]]
+recall sharp: 0.978
+recall blur: 0.933
+recall dark: 0.933
+min_brightness: 50.99
+min_sharpness: 299.59

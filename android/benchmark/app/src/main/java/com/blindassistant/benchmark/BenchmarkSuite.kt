@@ -54,6 +54,8 @@ object BenchmarkSuite {
             onProgress("Running mlkit_text")
             results.add(MlKitTextRunner.run(ctx, "en", cfg.warmupRuns))
             results.add(MlKitTextRunner.run(ctx, "ar", cfg.warmupRuns))
+            onProgress("Running ${ImageQualityRunner.NAME} x${cfg.repetitions}")
+            results.add(ImageQualityRunner.run(ctx, cfg.warmupRuns, cfg.repetitions))
         }
 
         val after = DeviceMetrics.capture(ctx)
