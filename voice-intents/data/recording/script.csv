@@ -1,0 +1,101 @@
+﻿id,text,intent,kind
+R001,تاريخ الصلاحية بتاع العلبة دي إيه,read_expiry,variant
+R002,قولي الورقة دي فئتها كام,currency,variant
+R003,ادخل على شاشة الإعدادات,open_settings,variant
+R004,سرع الكلام شوية يا عم,speech_rate_up,variant
+R005,هات لي صفحة الإعدادات,open_settings,variant
+R006,ارجع للصفحة الرئيسية بسرعة,go_home,variant
+R007,طلعني على الرئيسية,go_home,variant
+R008,محمد كلمني امبارح,out_of_scope,filler
+R009,وصف لي المكان اللي حواليا دلوقتي,describe_scene,variant
+R010,روح لشاشة الإعدادات دلوقتي,open_settings,variant
+R011,الشارع زحمة النهاردة,out_of_scope,filler
+R012,ممكن تقولها كمان مرة,repeat,variant
+R013,عايز أغير حاجة في الإعدادات,open_settings,variant
+R014,اتفضل كمل كلامك,resume,variant
+R015,كمل بقى يا عم,resume,variant
+R016,لأ بلاش الحكاية دي,cancel,variant
+R017,وقّف التنبيه,obstacle_stop,canonical
+R018,إيه اللي قدامي؟,what_in_front,canonical
+R019,نزل سرعة القراءة,speech_rate_down,variant
+R020,وصّف لي المكان,describe_scene,canonical
+R021,في عقبة قدامي دلوقتي ولا لأ,obstacle_check,variant
+R022,استنى دقيقة كده يا باشا,pause,variant
+R023,قول تاني بصوت أوضح,repeat,variant
+R024,روح على الشاشة الرئيسية,go_home,variant
+R025,أنا رايح الشغل دلوقتي,out_of_scope,filler
+R026,كمّل,resume,canonical
+R027,خدني على الصفحة الرئيسية,go_home,variant
+R028,هنروح عند جدتي يوم الجمعة,out_of_scope,filler
+R029,وقف يا عم شوية,pause,variant
+R030,القهوة دي حلوة,out_of_scope,filler
+R031,ساعدني,help,canonical
+R032,اقرأ لي تاريخ الصلاحية اللي على العلبة دي,read_expiry,variant
+R033,خلاص مش محتاج,cancel,variant
+R034,افتح الإعدادات,open_settings,canonical
+R035,الطريق قدامي فاضي دلوقتي,obstacle_check,variant
+R036,عايز أعرف الأوامر,help,variant
+R037,إيه الحاجات اللي بتعملها,help,variant
+R038,احكيلي المكان ده شكله إيه,describe_scene,variant
+R039,بقالي يومين مش نايم كويس,out_of_scope,filler
+R040,اتكلم أسرع من كده,speech_rate_up,variant
+R041,خلي سرعة الكلام أقل شوية كده,speech_rate_down,variant
+R042,زوّد سرعة الكلام,speech_rate_up,canonical
+R043,كرر الجملة اللي فاتت,repeat,variant
+R044,السواق ده ماشي بسرعة,out_of_scope,filler
+R045,هاتلي علبة العصير,out_of_scope,filler
+R046,اتكلم براحة يا عم,speech_rate_down,variant
+R047,إلغاء إلغاء,cancel,variant
+R048,ارجع للشاشة الرئيسية,go_home,canonical
+R049,وديني لأقرب مستشفى من هنا,navigate_to_place,variant
+R050,اقرأ لي تاريخ الصلاحية,read_expiry,canonical
+R051,رجعني على الشاشة الأولى,go_home,variant
+R052,وقف تنبيه العقبات دلوقتي,obstacle_stop,variant
+R053,عيد عليا الجملة,repeat,variant
+R054,كمل من غير ما توقف,resume,variant
+R055,في عقبة قدامي؟,obstacle_check,canonical
+R056,اقرا لي الورقة اللي معايا,read_text,variant
+R057,هدي سرعة القراية,speech_rate_down,variant
+R058,العشا هيبقى جاهز بعد شوية,out_of_scope,filler
+R059,قولي أقدر أعمل إيه,help,variant
+R060,وقّف,pause,canonical
+R061,لأ سيبك من الموضوع ده,cancel,variant
+R062,النهاردة الجو جميل أوي,out_of_scope,filler
+R063,ساعدني أعرف أستخدم التطبيق,help,variant
+R064,كمل القراية يلا,resume,variant
+R065,كمل يا باشا,resume,variant
+R066,زوّد سرعة القراءة شوية,speech_rate_up,variant
+R067,أنا محتاج مساعدة دلوقتي,help,variant
+R068,افتح لي التلاجة هاتلي مية,out_of_scope,filler
+R069,كرّر اللي قلته,repeat,canonical
+R070,الغي كل ده,cancel,variant
+R071,إنت اتغديت,out_of_scope,filler
+R072,عايز أسمع الجملة تاني,repeat,canonical
+R073,قلّل سرعة الكلام,speech_rate_down,canonical
+R074,اقرأ لي الورقة دي,read_text,canonical
+R075,إيه اللي قدامي بالظبط,what_in_front,variant
+R076,استنّى شوية,pause,canonical
+R077,وقف الكلام ده شوية,pause,variant
+R078,عايز أشتري موبايل جديد,out_of_scope,filler
+R079,افتحلي صفحة الإعدادات,open_settings,variant
+R080,شغل التنبيه بالعقبات يلا,obstacle_start,variant
+R081,إلغاء,cancel,canonical
+R082,قولي في إيه قدامي دلوقتي,what_in_front,variant
+R083,دي ورقة كام جنيه؟,currency,canonical
+R084,ابدأ التنبيه بالعقبات,obstacle_start,canonical
+R085,مسمعتش الجملة دي,repeat,variant
+R086,الكورة النهاردة هتبقى حلوة,out_of_scope,filler
+R087,وديني لأقرب صيدلية,navigate_to_place,canonical
+R088,المطر نزل بالليل,out_of_scope,filler
+R089,اقفل التنبيه يلا,obstacle_stop,variant
+R090,خدني لأقرب صيدلية لو سمحت,navigate_to_place,variant
+R091,قلل سرعة الصوت شوية,speech_rate_down,variant
+R092,خلصت الشغل بدري النهاردة,out_of_scope,filler
+R093,استنى لحظة بس,pause,variant
+R094,ثانية بس,pause,variant
+R095,ابدأ تنبيه العقبات دلوقتي,obstacle_start,variant
+R096,اقرأ لي اللي مكتوب على الورقة,read_text,variant
+R097,بنتي عندها امتحان بكرة,out_of_scope,filler
+R098,عايز الصوت أسرع شوية,speech_rate_up,variant
+R099,دي ورقة كام جنيه بالظبط,currency,variant
+R100,خلي سرعة الصوت أعلى شوية,speech_rate_up,variant

@@ -1,0 +1,86 @@
+{
+  "paths": {
+    "commands": "data/commands.v1.json",
+    "slots": "data/slots.json",
+    "phrasings_dir": "data/phrasings",
+    "normalizer": "config/normalizer.json",
+    "replies": "config/reply_words.json",
+    "script": "data/recording/script.csv",
+    "script_md": "data/recording/recording_script.md",
+    "manifest_template": "data/recording/manifest_template.csv",
+    "review_sheet": "build/phrasings_review.csv",
+    "model": "build/model.json",
+    "golden": "build/golden.json",
+    "normalizer_cases": "tests/normalizer_cases.json",
+    "smoke_csv": "data/smoke/asr_spike.csv",
+    "smoke_labels": "data/smoke/labels.csv",
+    "reports_dir": "reports",
+    "script_header": "data/recording/instructions.md",
+    "near_command_script": "data/recording/near_command_script.csv",
+    "recordings_dir": "data/recordings",
+    "validation": "config/validation.json",
+    "spoken_names": "config/spoken_names.json",
+    "extra_negatives": "data/phrasings/out_of_scope_negatives.json",
+    "review_decisions": "data/review_decisions.csv",
+    "phone_validation": "config/phone_validation.json"
+  },
+  "confirm_band": {
+    "min_score": 0.25,
+    "reply_template": "تقصد {command}؟ قول أيوه أو لأ"
+  },
+  "recording": {
+    "sample_rate": 16000,
+    "channels": 1,
+    "dtype": "int16",
+    "warmup_s": 0.45,
+    "min_duration_s": 0.4,
+    "silence_rms": 100.0,
+    "clip_peak": 32760,
+    "shuffle_seed": 7,
+    "session_dir_pattern": "{speaker}_{condition}",
+    "wav_name_pattern": "{speaker}_{condition}_{id}.wav",
+    "manifest_name": "manifest.csv",
+    "extra_manifest_columns": ["kind"],
+    "default_device": "laptop_mic"
+  },
+  "split": {
+    "test_fraction": 0.2,
+    "seed": 7
+  },
+  "features": {
+    "ngram_min": 2,
+    "ngram_max": 4,
+    "pad": " ",
+    "sublinear_tf": true
+  },
+  "model": {
+    "C": 10.0,
+    "max_iter": 3000,
+    "class_weight": "balanced",
+    "seed": 7
+  },
+  "export": {
+    "weight_decimals": 5,
+    "golden_test_items": 12,
+    "score_decimals": 6
+  },
+  "limits": {
+    "phrasings_min": 40,
+    "phrasings_max": 60
+  },
+  "script": {
+    "id_prefix": "R",
+    "id_width": 3,
+    "wav_pattern": "{id}.wav"
+  },
+  "manifest_columns": [
+    "id",
+    "expected_text",
+    "expected_intent",
+    "speaker_id",
+    "condition",
+    "device",
+    "wav_file"
+  ],
+  "report_top_confusions": 8
+}

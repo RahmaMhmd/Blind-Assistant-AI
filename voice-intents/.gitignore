@@ -1,0 +1,28 @@
+# Virtual Environment
+venv/
+.venv/
+
+# Python & Dart Cache
+__pycache__/
+*.pyc
+.pytest_cache/
+.dart_tool/
+
+# System Files
+.DS_Store
+
+# Markdown, PDF, and archive files
+*.md
+!README.md
+!**/README.md
+!data/recording/instructions.md
+*.pdf
+*.zip
+
+# Raw audio and personal data
+data/noise_mixed/
+data/recordings/
+voice-intents/data/recordings/
+*.wav
+*.m4a
+build/*.bak
