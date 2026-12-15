@@ -1,3 +1,5 @@
+﻿from typing import Literal
+
 from pydantic import Field
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
@@ -23,10 +25,22 @@ class ServiceSettings(BaseSettings):
     healthcheck_host: str = "127.0.0.1"
     port: int = Field(default=8000, ge=MIN_PORT, le=MAX_PORT)
     log_level: str = "info"
+
     request_timeout_seconds: float = Field(default=10.0, gt=0)
+    ocr_timeout_seconds: float = Field(default=180.0, gt=0)
+    ocr_vlm_base_url: str = "http://127.0.0.1:8001"
+    ocr_vlm_model: str = "PaddlePaddle/PaddleOCR-VL"
+
+    ocr_engine: Literal["fixture", "layout"] = "fixture"
+    ocr_layout_url: str = "http://127.0.0.1:8100"
+    ocr_model_name: str = "ocr-paddleocr-vl"
+    ocr_model_version: str = "paddleocr-vl-1.8-0.9b"
+    image_quality_thresholds_path: str | None = None
+
     min_confidence: float = Field(
         default=0.6, ge=MIN_CONFIDENCE, le=MAX_CONFIDENCE
     )
     max_image_bytes: int = Field(default=DEFAULT_MAX_IMAGE_BYTES, gt=0)
+
     fake_model_suffix: str = "-fake"
     fake_model_version: str = "0.0.0-fake"

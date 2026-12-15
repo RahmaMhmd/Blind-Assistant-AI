@@ -9,7 +9,7 @@ def test_timeout_has_its_own_code(make_client, valid_body, assert_error_shape):
     async def slow():
         await asyncio.sleep(1)
 
-    client = make_client(slow, request_timeout_seconds=0.05)
+    client = make_client(slow, ocr_timeout_seconds=0.05)
     response = client.post(OCR_PATH, json=valid_body)
     body = assert_error_shape(
         response, HTTPStatus.GATEWAY_TIMEOUT, ErrorCode.REQUEST_TIMEOUT.value

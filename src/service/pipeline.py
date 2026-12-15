@@ -1,4 +1,4 @@
-from fastapi import Request
+﻿from fastapi import Request
 
 from src.contracts import (
     InferenceFeature,
@@ -9,6 +9,8 @@ from src.contracts import (
 from .registry import HandlerRegistry
 from .runtime.context import elapsed_ms, ensure_context
 from .runtime.guards import ensure_confident, with_deadline
+from .runtime.images import decode_data_uri
+from .runtime.quality_gate import QualityGate
 from .schemas import InferenceRequest
 from .settings import ServiceSettings
 
@@ -19,6 +21,7 @@ async def run_inference(
     payload: InferenceRequest,
     registry: HandlerRegistry,
     settings: ServiceSettings,
+    quality_gate: QualityGate | None = None,
 ) -> SuccessResponse:
     """check input and run model handler"""
     validate_feature_payload(
@@ -28,11 +31,20 @@ async def run_inference(
         max_image_bytes=settings.max_image_bytes,
     )
 
+    if quality_gate is not None and payload.imageBase64 is not None:
+        quality_gate.check(feature, decode_data_uri(payload.imageBase64))
+
     handler = registry.resolve(feature)
+
+    timeout = (
+        settings.ocr_timeout_seconds
+        if feature == InferenceFeature.OCR
+        else settings.request_timeout_seconds
+    )
 
     result = await with_deadline(
         handler.predict(payload),
-        settings.request_timeout_seconds,
+        timeout,
         handler.model_name,
     )
 

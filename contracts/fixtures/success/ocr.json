@@ -1,6 +1,13 @@
+
 {
   "detectedLanguage": "ar",
   "extractedText": "نص تجريبي",
   "arabicSimplifiedText": "نص تجريبي",
-  "confidence": 0.99
+  "confidence": 0.99,
+  "blocks": [
+    {
+      "blockType": "heading",
+      "text": "نص تجريبي"
+    }
+  ]
 }

@@ -1,8 +1,10 @@
-from src.contracts import InferenceFeature
+﻿from src.contracts import InferenceFeature
 
 from ..settings import ServiceSettings
 from .base import ModelHandler
 from .fixture_handler import FixtureHandler
+from .layout_client import LayoutOcrEngine
+from .ocr import OcrHandler
 
 
 def default_handlers(
@@ -10,11 +12,17 @@ def default_handlers(
 ) -> list[ModelHandler]:
     cfg = settings or ServiceSettings()
 
-    return [
-        FixtureHandler(
-            feature,
-            model_suffix=cfg.fake_model_suffix,
-            model_version=cfg.fake_model_version,
-        )
-        for feature in InferenceFeature
-    ]
+    return [_handler(feature, cfg) for feature in InferenceFeature]
+
+
+def _handler(feature: InferenceFeature, cfg: ServiceSettings) -> ModelHandler:
+    if feature is InferenceFeature.OCR and cfg.ocr_engine == "layout":
+        engine = LayoutOcrEngine(cfg.ocr_layout_url, cfg.ocr_timeout_seconds)
+
+        return OcrHandler(engine, cfg.ocr_model_name, cfg.ocr_model_version)
+
+    return FixtureHandler(
+        feature,
+        model_suffix=cfg.fake_model_suffix,
+        model_version=cfg.fake_model_version,
+    )

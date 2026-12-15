@@ -1,8 +1,9 @@
-import asyncio
+﻿import asyncio
 from dataclasses import dataclass
 from typing import Protocol
 
 from src.contracts import ErrorCode, InferenceFeature, OcrResult
+from src.contracts.results import OcrBlock
 
 from ..errors.exceptions import ModelServiceError
 from ..runtime.images import decode_data_uri
@@ -12,10 +13,14 @@ from .ocr_text import detect_language
 LINE_SEPARATOR = "\n"
 
 
+PARAGRAPH = "paragraph"
+
+
 @dataclass(frozen=True)
 class OcrLine:
     text: str
     confidence: float
+    kind: str = PARAGRAPH
 
 
 class OcrEngine(Protocol):
@@ -49,4 +54,5 @@ class OcrHandler:
             detectedLanguage=detect_language(text),
             extractedText=text,
             arabicSimplifiedText=text,
+            blocks=[OcrBlock(blockType=line.kind, text=line.text.strip()) for line in lines],
         )

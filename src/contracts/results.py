@@ -1,10 +1,10 @@
-from typing import Annotated
+from typing import Annotated, Literal
 
 from pydantic import BaseModel, Field
 
 from .enums import FacialExpression, HapticPattern, MobileAction, VoiceIntent
 from .features import InferenceFeature
-from .models import MAX_CONFIDENCE, MIN_CONFIDENCE, MIN_DISTANCE
+from .models import MAX_CONFIDENCE, MIN_CONFIDENCE, MIN_DISTANCE, StrictModel
 
 Confidence = Annotated[float, Field(ge=MIN_CONFIDENCE, le=MAX_CONFIDENCE)]
 Distance = Annotated[float, Field(ge=MIN_DISTANCE)]
@@ -18,10 +18,21 @@ class FeatureResult(BaseModel):
     confidence: Confidence
 
 
+OcrBlockType = Literal["heading", "paragraph"]
+
+
+class OcrBlock(StrictModel):
+    """one piece of text in reading order"""
+
+    blockType: OcrBlockType
+    text: str
+
+
 class OcrResult(FeatureResult):
     detectedLanguage: str
     extractedText: str
     arabicSimplifiedText: str
+    blocks: list[OcrBlock] = Field(default_factory=list)
 
 
 class VoiceCommandResult(FeatureResult):

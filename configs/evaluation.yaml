@@ -2,14 +2,16 @@
 normalization:
   default:
     char_map:
-      "أ": "ا"   
-      "إ": "ا"  
-      "آ": "ا"   
-      "ى": "ي"   
-      "ة": "ه"   
-      "ؤ": "ء"   
-      "ئ": "ء"   
-      "٫": "."   
+      "أ": "ا"
+      "إ": "ا"
+      "آ": "ا"
+      "ى": "ي"
+      "ة": "ه"
+      "ؤ": "ء"
+      "ئ": "ء"
+      "٫": "."
+      "ی": "ي"
+      "ک": "ك"
     remove_pattern: "[\u064B-\u065F\u0670\u0640]"
     digits_from: "٠١٢٣٤٥٦٧٨٩۰۱۲۳۴۵۶۷۸۹"
     digits_to: "01234567890123456789"
@@ -38,7 +40,7 @@ models:
       sampling_rate: 16000
       chunk_length_s: 30
 
- 
+
   whisper-small-eg-nochunk:
     mvp: false
     task: speech_recognition
@@ -93,11 +95,11 @@ models:
 
 
 prepare_ocr_words:
-  ignore_text: "###"  
-  min_side_px: 12     
+  ignore_text: "###"
+  min_side_px: 12
 
 
 tracking:
-  database: mlflow.db   
-  experiment: Blind Assistant Experiments  
-  run_type: evaluation  
+  database: mlflow.db
+  experiment: Blind Assistant Experiments
+  run_type: evaluation

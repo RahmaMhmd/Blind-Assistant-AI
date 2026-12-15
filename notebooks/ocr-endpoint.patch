@@ -1,0 +1,923 @@
+diff --git a/configs/evaluation.yaml b/configs/evaluation.yaml
+index 91ebea5..5e12e0a 100644
+--- a/configs/evaluation.yaml
++++ b/configs/evaluation.yaml
+@@ -10,6 +10,8 @@ normalization:
+       "ؤ": "ء"
+       "ئ": "ء"
+       "٫": "."
++      "ی": "ي"
++      "ک": "ك"
+     remove_pattern: "[\u064B-\u065F\u0670\u0640]"
+     digits_from: "٠١٢٣٤٥٦٧٨٩۰۱۲۳۴۵۶۷۸۹"
+     digits_to: "01234567890123456789"
+diff --git a/contracts/contract-version.txt b/contracts/contract-version.txt
+index 9084fa2..26aaba0 100644
+--- a/contracts/contract-version.txt
++++ b/contracts/contract-version.txt
+@@ -1 +1 @@
+-1.1.0
++1.2.0
+diff --git a/contracts/error-codes.json b/contracts/error-codes.json
+index e40f555..ae401ae 100644
+--- a/contracts/error-codes.json
++++ b/contracts/error-codes.json
+@@ -1,5 +1,5 @@
+ {
+-  "contractVersion": "1.1.0",
++  "contractVersion": "1.2.0",
+   "codes": [
+     {
+       "code": "ERR_INTERNAL_SERVER_ERROR",
+diff --git a/contracts/fixtures/success/ocr.json b/contracts/fixtures/success/ocr.json
+index 41c2ca7..3cc2989 100644
+--- a/contracts/fixtures/success/ocr.json
++++ b/contracts/fixtures/success/ocr.json
+@@ -2,5 +2,11 @@
+   "detectedLanguage": "ar",
+   "extractedText": "نص تجريبي",
+   "arabicSimplifiedText": "نص تجريبي",
+-  "confidence": 0.99
++  "confidence": 0.99,
++  "blocks": [
++    {
++      "blockType": "heading",
++      "text": "نص تجريبي"
++    }
++  ]
+ }
+diff --git a/src/contracts/results.py b/src/contracts/results.py
+index cb06ed3..c49ba33 100644
+--- a/src/contracts/results.py
++++ b/src/contracts/results.py
+@@ -1,10 +1,10 @@
+-from typing import Annotated
++from typing import Annotated, Literal
+
+ from pydantic import BaseModel, Field
+
+ from .enums import FacialExpression, HapticPattern, MobileAction, VoiceIntent
+ from .features import InferenceFeature
+-from .models import MAX_CONFIDENCE, MIN_CONFIDENCE, MIN_DISTANCE
++from .models import MAX_CONFIDENCE, MIN_CONFIDENCE, MIN_DISTANCE, StrictModel
+
+ Confidence = Annotated[float, Field(ge=MIN_CONFIDENCE, le=MAX_CONFIDENCE)]
+ Distance = Annotated[float, Field(ge=MIN_DISTANCE)]
+@@ -18,10 +18,21 @@ class FeatureResult(BaseModel):
+     confidence: Confidence
+
+
++OcrBlockType = Literal["heading", "paragraph"]
++
++
++class OcrBlock(StrictModel):
++    """one piece of text in reading order"""
++
++    blockType: OcrBlockType
++    text: str
++
++
+ class OcrResult(FeatureResult):
+     detectedLanguage: str
+     extractedText: str
+     arabicSimplifiedText: str
++    blocks: list[OcrBlock] = Field(default_factory=list)
+
+
+ class VoiceCommandResult(FeatureResult):
+diff --git a/src/ocr_layout/__init__.py b/src/ocr_layout/__init__.py
+new file mode 100644
+index 0000000..e69de29
+diff --git a/src/ocr_layout/__main__.py b/src/ocr_layout/__main__.py
+new file mode 100644
+index 0000000..52df64f
+--- /dev/null
++++ b/src/ocr_layout/__main__.py
+@@ -0,0 +1,26 @@
++import os
++from urllib.parse import urlparse
++
++import uvicorn
++
++from .app import build_pipeline, create_app
++
++DEFAULT_VLM_BASE_URL = "http://127.0.0.1:8001"
++DEFAULT_VLM_MODEL = "PaddlePaddle/PaddleOCR-VL"
++DEFAULT_LAYOUT_URL = "http://127.0.0.1:8100"
++OPENAI_PATH = "/v1"
++
++
++def main() -> None:
++    vlm_base = os.environ.get("AI_OCR_VLM_BASE_URL", DEFAULT_VLM_BASE_URL).rstrip("/")
++    layout = urlparse(os.environ.get("AI_OCR_LAYOUT_URL", DEFAULT_LAYOUT_URL))
++
++    pipeline = build_pipeline(
++        vlm_base + OPENAI_PATH,
++        os.environ.get("AI_OCR_VLM_MODEL", DEFAULT_VLM_MODEL),
++    )
++    uvicorn.run(create_app(pipeline), host="127.0.0.1", port=layout.port)
++
++
++if __name__ == "__main__":
++    main()
+diff --git a/src/ocr_layout/app.py b/src/ocr_layout/app.py
+new file mode 100644
+index 0000000..761df8c
+--- /dev/null
++++ b/src/ocr_layout/app.py
+@@ -0,0 +1,63 @@
++"""small service that runs PaddleOCR-VL layout inside its own venv
++
++the main service calls POST /layout with the raw image bytes and gets
++ordered heading and paragraph blocks back
++"""
++
++import asyncio
++import tempfile
++from pathlib import Path
++
++from fastapi import FastAPI, HTTPException, Request
++
++from .extract import SCORE_KEY, PARSING_KEY, mean_layout_score, page_blocks
++
++VL_BACKEND = "vllm-server"
++
++
++def build_pipeline(vllm_url: str, model_name: str):
++    from paddleocr import PaddleOCRVL
++
++    return PaddleOCRVL(
++        vl_rec_backend=VL_BACKEND,
++        vl_rec_server_url=vllm_url,
++        vl_rec_api_model_name=model_name,
++    )
++
++
++def run_pipeline(pipeline, image: bytes) -> dict:
++    with tempfile.TemporaryDirectory() as folder:
++        path = Path(folder) / "page.jpg"
++        path.write_bytes(image)
++        results = list(pipeline.predict(str(path)))
++
++    if not results:
++        return {"blocks": [], "confidence": 0.0}
++
++    res = results[0].json["res"]
++
++    return {
++        "blocks": [
++            {"blockType": block.blockType, "text": block.text}
++            for block in page_blocks(res[PARSING_KEY])
++        ],
++        "confidence": mean_layout_score(res.get(SCORE_KEY, {})),
++    }
++
++
++def create_app(pipeline) -> FastAPI:
++    app = FastAPI(title="ocr-layout")
++
++    @app.get("/health")
++    async def health() -> dict:
++        return {"status": "ok"}
++
++    @app.post("/layout")
++    async def layout(request: Request) -> dict:
++        image = await request.body()
++        if not image:
++            raise HTTPException(status_code=400, detail="empty image")
++
++        return await asyncio.to_thread(run_pipeline, pipeline, image)
++
++    return app
+diff --git a/src/ocr_layout/classify.py b/src/ocr_layout/classify.py
+new file mode 100644
+index 0000000..ea12941
+--- /dev/null
++++ b/src/ocr_layout/classify.py
+@@ -0,0 +1,47 @@
++"""pick heading or paragraph for each layout block"""
++
++from dataclasses import dataclass
++from statistics import median
++
++HEADING = "heading"
++PARAGRAPH = "paragraph"
++TITLE_LABELS = frozenset({"doc_title", "paragraph_title"})
++TEXT_LABEL = "text"
++HEADING_HEIGHT_RATIO = 2.0
++HEADING_MAX_LINES = 2
++
++
++@dataclass(frozen=True)
++class RawBlock:
++    label: str
++    text: str
++    height: float
++
++    @property
++    def lines(self) -> int:
++        return self.text.count("\n") + 1
++
++
++def classify(blocks: list[RawBlock]) -> list[str]:
++    """title labels always win; plain text is a heading only when its
++    line height is clearly bigger than the page's typical line height"""
++    if not blocks:
++        return []
++
++    typical = median(block.height / block.lines for block in blocks)
++
++    return [_kind(block, typical) for block in blocks]
++
++
++def _kind(block: RawBlock, typical: float) -> str:
++    if block.label in TITLE_LABELS:
++        return HEADING
++
++    if block.label != TEXT_LABEL or block.lines > HEADING_MAX_LINES:
++        return PARAGRAPH
++
++    line_height = block.height / block.lines
++    if line_height >= HEADING_HEIGHT_RATIO * typical:
++        return HEADING
++
++    return PARAGRAPH
+diff --git a/src/ocr_layout/extract.py b/src/ocr_layout/extract.py
+new file mode 100644
+index 0000000..d8dd19c
+--- /dev/null
++++ b/src/ocr_layout/extract.py
+@@ -0,0 +1,42 @@
++"""turn one PaddleOCR-VL result into ordered heading and paragraph blocks"""
++
++from dataclasses import dataclass
++
++from .classify import RawBlock, classify
++
++PARSING_KEY = "parsing_res_list"
++SCORE_KEY = "layout_det_res"
++
++
++@dataclass(frozen=True)
++class PageBlock:
++    blockType: str
++    text: str
++
++
++def page_blocks(parsing: list[dict]) -> list[PageBlock]:
++    raw = [
++        RawBlock(
++            label=item.get("block_label", "text"),
++            text=(item.get("block_content") or "").strip(),
++            height=_height(item.get("block_bbox")),
++        )
++        for item in parsing
++    ]
++    raw = [block for block in raw if block.text]
++    kinds = classify(raw)
++
++    return [PageBlock(kind, block.text) for kind, block in zip(kinds, raw)]
++
++
++def mean_layout_score(layout: dict) -> float:
++    scores = [box["score"] for box in layout.get("boxes", [])]
++
++    return sum(scores) / len(scores) if scores else 0.0
++
++
++def _height(bbox) -> float:
++    if not bbox or len(bbox) != 4:
++        return 0.0
++
++    return float(bbox[3] - bbox[1])
+diff --git a/src/service/dependencies.py b/src/service/dependencies.py
+index 04908e2..b66a586 100644
+--- a/src/service/dependencies.py
++++ b/src/service/dependencies.py
+@@ -1,6 +1,7 @@
+ from fastapi import Request
+
+ from .registry import HandlerRegistry
++from .runtime.quality_gate import QualityGate
+ from .settings import ServiceSettings
+ from .speech.runtime import SpeechRuntime
+
+@@ -15,3 +16,7 @@ def get_registry(request: Request) -> HandlerRegistry:
+
+ def get_speech(request: Request) -> SpeechRuntime:
+     return request.app.state.speech
++
++
++def get_quality_gate(request: Request) -> QualityGate | None:
++    return request.app.state.quality_gate
+diff --git a/src/service/handlers/defaults.py b/src/service/handlers/defaults.py
+index 928917c..2db83cd 100644
+--- a/src/service/handlers/defaults.py
++++ b/src/service/handlers/defaults.py
+@@ -3,6 +3,8 @@ from src.contracts import InferenceFeature
+ from ..settings import ServiceSettings
+ from .base import ModelHandler
+ from .fixture_handler import FixtureHandler
++from .layout_client import LayoutOcrEngine
++from .ocr import OcrHandler
+
+
+ def default_handlers(
+@@ -10,11 +12,17 @@ def default_handlers(
+ ) -> list[ModelHandler]:
+     cfg = settings or ServiceSettings()
+
+-    return [
+-        FixtureHandler(
+-            feature,
+-            model_suffix=cfg.fake_model_suffix,
+-            model_version=cfg.fake_model_version,
+-        )
+-        for feature in InferenceFeature
+-    ]
++    return [_handler(feature, cfg) for feature in InferenceFeature]
++
++
++def _handler(feature: InferenceFeature, cfg: ServiceSettings) -> ModelHandler:
++    if feature is InferenceFeature.OCR and cfg.ocr_engine == "layout":
++        engine = LayoutOcrEngine(cfg.ocr_layout_url, cfg.ocr_timeout_seconds)
++
++        return OcrHandler(engine, cfg.ocr_model_name, cfg.ocr_model_version)
++
++    return FixtureHandler(
++        feature,
++        model_suffix=cfg.fake_model_suffix,
++        model_version=cfg.fake_model_version,
++    )
+diff --git a/src/service/handlers/layout_client.py b/src/service/handlers/layout_client.py
+new file mode 100644
+index 0000000..0d7a29d
+--- /dev/null
++++ b/src/service/handlers/layout_client.py
+@@ -0,0 +1,38 @@
++import json
++import urllib.request
++
++from src.contracts import ErrorCode
++
++from ..errors.exceptions import ModelServiceError
++from .ocr import OcrLine
++
++LAYOUT_PATH = "/layout"
++IMAGE_CONTENT_TYPE = "application/octet-stream"
++
++
++class LayoutOcrEngine:
++    """calls the ocr-layout service and returns its blocks as lines"""
++
++    def __init__(self, base_url: str, timeout_seconds: float):
++        self._url = base_url.rstrip("/") + LAYOUT_PATH
++        self._timeout = timeout_seconds
++
++    def read(self, image: bytes) -> list[OcrLine]:
++        request = urllib.request.Request(
++            self._url,
++            data=image,
++            headers={"Content-Type": IMAGE_CONTENT_TYPE},
++            method="POST",
++        )
++
++        try:
++            with urllib.request.urlopen(request, timeout=self._timeout) as answer:
++                body = json.loads(answer.read())
++            confidence = float(body["confidence"])
++
++            return [
++                OcrLine(block["text"], confidence, block["blockType"])
++                for block in body["blocks"]
++            ]
++        except (OSError, ValueError, KeyError, TypeError) as problem:
++            raise ModelServiceError(ErrorCode.SERVICE_UNAVAILABLE) from problem
+diff --git a/src/service/handlers/ocr.py b/src/service/handlers/ocr.py
+index 642aa21..7b56db9 100644
+--- a/src/service/handlers/ocr.py
++++ b/src/service/handlers/ocr.py
+@@ -3,6 +3,7 @@ from dataclasses import dataclass
+ from typing import Protocol
+
+ from src.contracts import ErrorCode, InferenceFeature, OcrResult
++from src.contracts.results import OcrBlock
+
+ from ..errors.exceptions import ModelServiceError
+ from ..runtime.images import decode_data_uri
+@@ -12,10 +13,14 @@ from .ocr_text import detect_language
+ LINE_SEPARATOR = "\n"
+
+
++PARAGRAPH = "paragraph"
++
++
+ @dataclass(frozen=True)
+ class OcrLine:
+     text: str
+     confidence: float
++    kind: str = PARAGRAPH
+
+
+ class OcrEngine(Protocol):
+@@ -49,4 +54,5 @@ class OcrHandler:
+             detectedLanguage=detect_language(text),
+             extractedText=text,
+             arabicSimplifiedText=text,
++            blocks=[OcrBlock(blockType=line.kind, text=line.text.strip()) for line in lines],
+         )
+diff --git a/src/service/main.py b/src/service/main.py
+index 99c5c1a..1790566 100644
+--- a/src/service/main.py
++++ b/src/service/main.py
+@@ -1,9 +1,14 @@
++from pathlib import Path
++
+ from fastapi import FastAPI
+
++from src.imagequality.thresholds import load_thresholds
++
+ from .errors.handlers import register_error_handlers
+ from .handlers.defaults import default_handlers
+ from .registry import HandlerRegistry
+ from .routes import health, infer
++from .runtime.quality_gate import QualityGate
+ from .routes import speech as speech_routes
+ from .runtime.context import RequestContextMiddleware
+ from .settings import ServiceSettings
+@@ -11,6 +16,14 @@ from .speech.runtime import SpeechRuntime
+ from .speech.settings import SpeechSettings
+
+
++def build_quality_gate(settings: ServiceSettings) -> QualityGate | None:
++    """the gate stays off unless a calibrated thresholds file is configured"""
++    if not settings.image_quality_thresholds_path:
++        return None
++
++    return QualityGate(load_thresholds(Path(settings.image_quality_thresholds_path)))
++
++
+ def create_app(
+     settings: ServiceSettings | None = None,
+     registry: HandlerRegistry | None = None,
+@@ -27,6 +40,7 @@ def create_app(
+     app.state.settings = settings
+     app.state.registry = registry or HandlerRegistry(default_handlers(settings))
+     app.state.speech = speech or SpeechRuntime(SpeechSettings())
++    app.state.quality_gate = build_quality_gate(settings)
+
+     app.add_middleware(RequestContextMiddleware)
+     register_error_handlers(app)
+diff --git a/src/service/pipeline.py b/src/service/pipeline.py
+index 98cc80c..b49db60 100644
+--- a/src/service/pipeline.py
++++ b/src/service/pipeline.py
+@@ -9,6 +9,8 @@ from src.contracts import (
+ from .registry import HandlerRegistry
+ from .runtime.context import elapsed_ms, ensure_context
+ from .runtime.guards import ensure_confident, with_deadline
++from .runtime.images import decode_data_uri
++from .runtime.quality_gate import QualityGate
+ from .schemas import InferenceRequest
+ from .settings import ServiceSettings
+
+@@ -19,6 +21,7 @@ async def run_inference(
+     payload: InferenceRequest,
+     registry: HandlerRegistry,
+     settings: ServiceSettings,
++    quality_gate: QualityGate | None = None,
+ ) -> SuccessResponse:
+     """check input and run model handler"""
+     validate_feature_payload(
+@@ -28,11 +31,20 @@ async def run_inference(
+         max_image_bytes=settings.max_image_bytes,
+     )
+
++    if quality_gate is not None and payload.imageBase64 is not None:
++        quality_gate.check(feature, decode_data_uri(payload.imageBase64))
++
+     handler = registry.resolve(feature)
+
++    timeout = (
++        settings.ocr_timeout_seconds
++        if feature == InferenceFeature.OCR
++        else settings.request_timeout_seconds
++    )
++
+     result = await with_deadline(
+         handler.predict(payload),
+-        settings.request_timeout_seconds,
++        timeout,
+         handler.model_name,
+     )
+
+diff --git a/src/service/routes/infer.py b/src/service/routes/infer.py
+index a1c2091..e58cfdf 100644
+--- a/src/service/routes/infer.py
++++ b/src/service/routes/infer.py
+@@ -2,10 +2,11 @@ from fastapi import APIRouter, Depends, Request
+
+ from src.contracts import InferenceFeature, SuccessResponse
+
+-from ..dependencies import get_registry, get_settings
++from ..dependencies import get_quality_gate, get_registry, get_settings
+ from ..errors.docs import ERROR_RESPONSES
+ from ..pipeline import run_inference
+ from ..registry import HandlerRegistry
++from ..runtime.quality_gate import QualityGate
+ from ..schemas import InferenceRequest
+ from ..settings import ServiceSettings
+ from .paths import API_V1_PREFIX, INFER_ROUTE
+@@ -24,5 +25,8 @@ async def infer(
+     request: Request,
+     registry: HandlerRegistry = Depends(get_registry),
+     settings: ServiceSettings = Depends(get_settings),
++    quality_gate: QualityGate | None = Depends(get_quality_gate),
+ ) -> SuccessResponse:
+-    return await run_inference(request, feature, payload, registry, settings)
++    return await run_inference(
++        request, feature, payload, registry, settings, quality_gate
++    )
+diff --git a/src/service/settings.py b/src/service/settings.py
+index c842f4a..9eaed87 100644
+--- a/src/service/settings.py
++++ b/src/service/settings.py
+@@ -1,3 +1,5 @@
++from typing import Literal
++
+ from pydantic import Field
+ from pydantic_settings import BaseSettings, SettingsConfigDict
+
+@@ -23,10 +25,22 @@ class ServiceSettings(BaseSettings):
+     healthcheck_host: str = "127.0.0.1"
+     port: int = Field(default=8000, ge=MIN_PORT, le=MAX_PORT)
+     log_level: str = "info"
++
+     request_timeout_seconds: float = Field(default=10.0, gt=0)
++    ocr_timeout_seconds: float = Field(default=180.0, gt=0)
++    ocr_vlm_base_url: str = "http://127.0.0.1:8001"
++    ocr_vlm_model: str = "PaddlePaddle/PaddleOCR-VL"
++
++    ocr_engine: Literal["fixture", "layout"] = "fixture"
++    ocr_layout_url: str = "http://127.0.0.1:8100"
++    ocr_model_name: str = "ocr-paddleocr-vl"
++    ocr_model_version: str = "paddleocr-vl-1.8-0.9b"
++    image_quality_thresholds_path: str | None = None
++
+     min_confidence: float = Field(
+         default=0.6, ge=MIN_CONFIDENCE, le=MAX_CONFIDENCE
+     )
+     max_image_bytes: int = Field(default=DEFAULT_MAX_IMAGE_BYTES, gt=0)
++
+     fake_model_suffix: str = "-fake"
+     fake_model_version: str = "0.0.0-fake"
+diff --git a/tests/contracts/test_voice_v1_1.py b/tests/contracts/test_voice_v1_1.py
+index 659232b..f386768 100644
+--- a/tests/contracts/test_voice_v1_1.py
++++ b/tests/contracts/test_voice_v1_1.py
+@@ -15,8 +15,8 @@ from src.contracts import (
+ from src.contracts.catalog import ENUMS_FILE, SUCCESS_FIXTURES_DIR, read_json
+
+
+-def test_contract_version_bumped_to_1_1_0():
+-    assert contract_version() == "1.1.0"
++def test_contract_version_is_1_2_0():
++    assert contract_version() == "1.2.0"
+
+
+ def test_voice_v1_1_enums_and_mapping_match_contract():
+diff --git a/tests/ocr_layout/__init__.py b/tests/ocr_layout/__init__.py
+new file mode 100644
+index 0000000..e69de29
+diff --git a/tests/ocr_layout/test_app.py b/tests/ocr_layout/test_app.py
+new file mode 100644
+index 0000000..a3da008
+--- /dev/null
++++ b/tests/ocr_layout/test_app.py
+@@ -0,0 +1,57 @@
++from fastapi.testclient import TestClient
++
++from src.ocr_layout.app import create_app, run_pipeline
++from tests.ocr_layout.test_page_blocks import DOC_PAGE
++
++
++class FakeResult:
++    def __init__(self, res):
++        self.json = {"res": res}
++
++
++class FakePipeline:
++    def __init__(self, res=None):
++        self.res = res
++        self.seen = None
++
++    def predict(self, path):
++        self.seen = path
++        if self.res is None:
++            return []
++        return [FakeResult(self.res)]
++
++
++def res_payload():
++    return {
++        "parsing_res_list": DOC_PAGE,
++        "layout_det_res": {"boxes": [{"score": 0.6}, {"score": 0.8}]},
++    }
++
++
++def test_layout_endpoint_returns_blocks_and_confidence():
++    pipeline = FakePipeline(res_payload())
++    client = TestClient(create_app(pipeline))
++
++    response = client.post("/layout", content=b"\xff\xd8jpeg")
++
++    assert response.status_code == 200
++    body = response.json()
++    assert body["blocks"][0] == {"blockType": "heading", "text": "أنواع الخط العربي"}
++    assert body["confidence"] == 0.7
++
++
++def test_empty_body_is_rejected():
++    client = TestClient(create_app(FakePipeline(res_payload())))
++
++    assert client.post("/layout", content=b"").status_code == 400
++
++
++def test_no_result_returns_no_blocks():
++    assert run_pipeline(FakePipeline(None), b"img") == {"blocks": [], "confidence": 0.0}
++
++
++def test_image_is_written_to_a_file_for_the_pipeline():
++    pipeline = FakePipeline(None)
++    run_pipeline(pipeline, b"img")
++
++    assert pipeline.seen.endswith("page.jpg")
+diff --git a/tests/ocr_layout/test_page_blocks.py b/tests/ocr_layout/test_page_blocks.py
+new file mode 100644
+index 0000000..9af45a9
+--- /dev/null
++++ b/tests/ocr_layout/test_page_blocks.py
+@@ -0,0 +1,68 @@
++"""expected blocks come from real PaddleOCR-VL runs on Colab (T4)"""
++
++from src.ocr_layout.classify import HEADING, PARAGRAPH, RawBlock, classify
++from src.ocr_layout.extract import mean_layout_score, page_blocks
++
++DOC_PAGE = [  # 600x337 page: one title and eight short words
++    {"block_label": "text", "block_content": "أنواع الخط العربي", "block_bbox": [76, 43, 528, 131]},
++    {"block_label": "text", "block_content": "ثلث", "block_bbox": [106, 163, 158, 191]},
++    {"block_label": "text", "block_content": "نسخ", "block_bbox": [215, 163, 275, 198]},
++    {"block_label": "text", "block_content": "رقعة", "block_bbox": [322, 161, 390, 193]},
++    {"block_label": "text", "block_content": "كوفى", "block_bbox": [427, 146, 519, 199]},
++    {"block_label": "text", "block_content": "1", "block_bbox": [163, 253, 212, 277]},
++    {"block_label": "text", "block_content": "ديوانى", "block_bbox": [262, 246, 344, 279]},
++    {"block_label": "text", "block_content": "فارسى", "block_bbox": [373, 234, 452, 277]},
++]
++
++POSTER_PAGE = [  # 1080x1080 poster: small header, big body, small footer
++    {"block_label": "text", "block_content": "فقرات احتفال اليوم العالمي للغة العربية في\nالمدرسة: برنامج كامل",
++     "block_bbox": [169, 103, 916, 226]},
++    {"block_label": "text", "block_content": "الحصة الأولى (حصة\nنشاط) : مسابقة «من يعرف\nالمعنى؟“ بين الصفوف : كلمة\nغريبة ومعناها.",
++     "block_bbox": [123, 277, 962, 800]},
++    {"block_label": "text", "block_content": "kalimat1.com · کلمات وعبارات", "block_bbox": [336, 961, 747, 1001]},
++]
++
++
++def test_doc_title_is_heading_and_words_are_paragraphs():
++    blocks = page_blocks(DOC_PAGE)
++
++    assert blocks[0].blockType == HEADING
++    assert blocks[0].text == "أنواع الخط العربي"
++    assert [b.blockType for b in blocks[1:]] == [PARAGRAPH] * 7
++
++
++def test_reading_order_is_kept():
++    texts = [b.text for b in page_blocks(DOC_PAGE)]
++
++    assert texts == [item["block_content"] for item in DOC_PAGE]
++
++
++def test_poster_header_is_not_detected_as_heading_known_limitation():
++    # poster titles look like body text to the layout model; the rule
++    # only catches clearly bigger one or two line text
++    blocks = page_blocks(POSTER_PAGE)
++
++    assert [b.blockType for b in blocks] == [PARAGRAPH, PARAGRAPH, PARAGRAPH]
++
++
++def test_title_label_is_always_heading():
++    blocks = [RawBlock("doc_title", "عنوان", 20), RawBlock("text", "نص", 20)]
++
++    assert classify(blocks) == [HEADING, PARAGRAPH]
++
++
++def test_long_block_is_never_heading_even_if_tall():
++    blocks = [RawBlock("text", "a\nb\nc\nd", 400), RawBlock("text", "x", 20), RawBlock("text", "y", 20)]
++
++    assert classify(blocks)[0] == PARAGRAPH
++
++
++def test_empty_blocks_are_dropped():
++    parsing = DOC_PAGE + [{"block_label": "text", "block_content": "   ", "block_bbox": [0, 0, 10, 10]}]
++
++    assert len(page_blocks(parsing)) == len(DOC_PAGE)
++
++
++def test_mean_layout_score_handles_missing_boxes():
++    assert mean_layout_score({}) == 0.0
++    assert mean_layout_score({"boxes": [{"score": 0.5}, {"score": 0.7}]}) == 0.6
+diff --git a/tests/service/test_ocr_layout_wiring.py b/tests/service/test_ocr_layout_wiring.py
+new file mode 100644
+index 0000000..c1629a8
+--- /dev/null
++++ b/tests/service/test_ocr_layout_wiring.py
+@@ -0,0 +1,98 @@
++import asyncio
++import json
++
++import pytest
++
++from src.contracts import ErrorCode, InferenceFeature
++from src.service.errors.exceptions import ModelServiceError
++from src.service.handlers import layout_client
++from src.service.handlers.defaults import default_handlers
++from src.service.handlers.layout_client import LayoutOcrEngine
++from src.service.handlers.ocr import OcrHandler, OcrLine
++from src.service.schemas import InferenceRequest
++from src.service.settings import ServiceSettings
++from tests.helpers import image_body
++
++
++class FakeResponse:
++    def __init__(self, payload: bytes):
++        self._payload = payload
++
++    def read(self):
++        return self._payload
++
++    def __enter__(self):
++        return self
++
++    def __exit__(self, *exc):
++        return False
++
++
++def fake_urlopen(payload: dict):
++    def open_(request, timeout):
++        fake_urlopen.request = request
++        fake_urlopen.timeout = timeout
++        return FakeResponse(json.dumps(payload).encode())
++
++    return open_
++
++
++def test_handler_puts_block_kinds_into_result():
++    engine_lines = [OcrLine("عنوان", 0.9, "heading"), OcrLine("فقرة", 0.7, "paragraph")]
++    handler = OcrHandler(type("E", (), {"read": lambda self, image: engine_lines})(), "m", "v")
++
++    result = asyncio.run(handler.predict(InferenceRequest(**image_body())))
++
++    assert [(b.blockType, b.text) for b in result.blocks] == [("heading", "عنوان"), ("paragraph", "فقرة")]
++    assert result.extractedText == "عنوان\nفقرة"
++
++
++def test_layout_engine_maps_service_blocks_to_lines(monkeypatch):
++    monkeypatch.setattr(layout_client.urllib.request, "urlopen", fake_urlopen({
++        "blocks": [{"blockType": "heading", "text": "عنوان"}, {"blockType": "paragraph", "text": "نص"}],
++        "confidence": 0.8,
++    }))
++    engine = LayoutOcrEngine("http://127.0.0.1:8100/", timeout_seconds=5)
++
++    lines = engine.read(b"img")
++
++    assert lines == [OcrLine("عنوان", 0.8, "heading"), OcrLine("نص", 0.8, "paragraph")]
++    assert fake_urlopen.request.full_url == "http://127.0.0.1:8100/layout"
++    assert fake_urlopen.request.get_method() == "POST"
++    assert fake_urlopen.timeout == 5
++
++
++def test_layout_engine_maps_connection_failure_to_service_unavailable(monkeypatch):
++    def down(request, timeout):
++        raise OSError("connection refused")
++
++    monkeypatch.setattr(layout_client.urllib.request, "urlopen", down)
++
++    with pytest.raises(ModelServiceError) as caught:
++        LayoutOcrEngine("http://127.0.0.1:8100", 5).read(b"img")
++
++    assert caught.value.error_code is ErrorCode.SERVICE_UNAVAILABLE
++
++
++def test_layout_engine_maps_bad_body_to_service_unavailable(monkeypatch):
++    monkeypatch.setattr(layout_client.urllib.request, "urlopen", fake_urlopen({"unexpected": 1}))
++
++    with pytest.raises(ModelServiceError) as caught:
++        LayoutOcrEngine("http://127.0.0.1:8100", 5).read(b"img")
++
++    assert caught.value.error_code is ErrorCode.SERVICE_UNAVAILABLE
++
++
++def test_default_engine_is_still_fixture():
++    handlers = {h.feature: h for h in default_handlers(ServiceSettings())}
++
++    assert handlers[InferenceFeature.OCR].model_name == "ocr-fake"
++
++
++def test_layout_engine_is_selected_by_setting():
++    settings = ServiceSettings(ocr_engine="layout")
++    handlers = {h.feature: h for h in default_handlers(settings)}
++
++    assert isinstance(handlers[InferenceFeature.OCR], OcrHandler)
++    assert handlers[InferenceFeature.OCR].model_name == "ocr-paddleocr-vl"
++    assert handlers[InferenceFeature.VOICE_COMMAND].model_name.endswith("-fake")
+diff --git a/tests/service/test_quality_wiring.py b/tests/service/test_quality_wiring.py
+new file mode 100644
+index 0000000..9c04c73
+--- /dev/null
++++ b/tests/service/test_quality_wiring.py
+@@ -0,0 +1,72 @@
++import base64
++
++from fastapi.testclient import TestClient
++
++from src.contracts import ErrorCode
++from src.imagequality.assess import measure
++from src.imagequality.thresholds import Thresholds
++from src.service.main import build_quality_gate, create_app
++from src.service.registry import HandlerRegistry
++from src.service.runtime.quality_gate import QualityGate
++from src.service.settings import ServiceSettings
++from tests.quality.support import blurred_image, encode, noisy_image
++from tests.service.support import OCR_PATH, StubHandler, stub_result
++
++LONG_SIDE = 200
++MIN_BRIGHTNESS = 40.0
++
++
++async def succeed():
++    return stub_result(0.9)
++
++
++def make_gate() -> QualityGate:
++    sharp = measure(encode(noisy_image()), LONG_SIDE).sharpness
++    blur = measure(encode(blurred_image()), LONG_SIDE).sharpness
++    thresholds = Thresholds(
++        long_side=LONG_SIDE,
++        min_sharpness=(sharp + blur) / 2,
++        min_brightness=MIN_BRIGHTNESS,
++    )
++
++    return QualityGate(thresholds)
++
++
++def client_with_gate() -> TestClient:
++    app = create_app(ServiceSettings(), HandlerRegistry([StubHandler(succeed)]))
++    app.state.quality_gate = make_gate()
++
++    return TestClient(app, raise_server_exceptions=False)
++
++
++def body_for(image: bytes) -> dict:
++    return {"imageBase64": "data:image/jpeg;base64," + base64.b64encode(image).decode()}
++
++
++def test_gate_is_off_by_default():
++    assert build_quality_gate(ServiceSettings()) is None
++
++
++def test_gate_is_built_from_configured_thresholds(tmp_path):
++    path = tmp_path / "thresholds.json"
++    path.write_text(
++        '{"long_side": 640, "min_sharpness": 1.0, "min_brightness": 1.0}',
++        encoding="utf-8",
++    )
++
++    gate = build_quality_gate(ServiceSettings(image_quality_thresholds_path=str(path)))
++
++    assert isinstance(gate, QualityGate)
++
++
++def test_blurry_image_is_rejected_before_the_model_runs():
++    response = client_with_gate().post(OCR_PATH, json=body_for(encode(blurred_image())))
++
++    assert response.status_code != 200
++    assert response.json()["errorCode"] == ErrorCode.IMAGE_BLURRY.value
++
++
++def test_sharp_image_passes_the_gate():
++    response = client_with_gate().post(OCR_PATH, json=body_for(encode(noisy_image())))
++
++    assert response.status_code == 200
+diff --git a/tests/service/test_service_failures.py b/tests/service/test_service_failures.py
+index bbe6036..4776e3e 100644
+--- a/tests/service/test_service_failures.py
++++ b/tests/service/test_service_failures.py
+@@ -9,7 +9,7 @@ def test_timeout_has_its_own_code(make_client, valid_body, assert_error_shape):
+     async def slow():
+         await asyncio.sleep(1)
+
+-    client = make_client(slow, request_timeout_seconds=0.05)
++    client = make_client(slow, ocr_timeout_seconds=0.05)
+     response = client.post(OCR_PATH, json=valid_body)
+     body = assert_error_shape(
+         response, HTTPStatus.GATEWAY_TIMEOUT, ErrorCode.REQUEST_TIMEOUT.value
