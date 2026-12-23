@@ -8,9 +8,9 @@ from src.contracts import ErrorCode
 from ..errors.exceptions import ModelServiceError
 
 
-DEFAULT_MODEL = "PaddlePaddle/PaddleOCR-VL"
+DEFAULT_MODEL = "Qwen/Qwen3.5-9B"
 DEFAULT_TIMEOUT = 180
-MODEL_NAME = "paddleocr-vl"
+MODEL_NAME = "ocr-qwen3.5-9b"
 
 
 class VlmOcrClient:

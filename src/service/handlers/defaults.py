@@ -22,7 +22,9 @@ def _handler(feature: InferenceFeature, cfg: ServiceSettings) -> ModelHandler:
     if feature is InferenceFeature.OCR and cfg.ocr_engine == "layout":
         engine = LayoutOcrEngine(cfg.ocr_layout_url, cfg.ocr_timeout_seconds)
 
-        return OcrHandler(engine, cfg.ocr_model_name, cfg.ocr_model_version)
+        return OcrHandler(
+            engine, cfg.ocr_fallback_model_name, cfg.ocr_fallback_model_version
+        )
 
     if feature is InferenceFeature.SCENE_DESCRIPTION:
         scene = SceneSettings()
