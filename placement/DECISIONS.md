@@ -9,8 +9,9 @@
 | obstacle_detection | tentative | efficientdet-lite0-int8 (local, Apache-2.0, 4.39 MB) | dfine-small-obstacles-int8 (local, Apache-2.0, 36.43 MB) | P6-09 |
 | ocr | tentative | paddleocr-ppocrv5-arabic-mobile (local, Apache-2.0, 12.8 MB) | paddleocr-vl (cloud, Apache-2.0, 2045.0 MB) | P4-09 |
 | qr_barcode | tentative | zxing-cpp (local, Apache-2.0, 1.1 MB) | ml-kit-barcode-scanning (local, Google APIs Terms of Service, 2.4 MB) | P7-09 |
-| scene_description | tentative | qwen2.5-vl-7b-instruct (cloud, Apache-2.0, 15816.1 MB) | internvl3.5-8b (cloud, Apache-2.0, 16266.6 MB) | P5-10 |
+| scene_description | tentative | qwen3.5-9b (cloud, Apache-2.0, ?) | internvl3.5-8b (cloud, Apache-2.0, 16266.6 MB) | P5-10 |
 | speech_recognition | tentative | omnilingual-asr-ctc-300m-int8 (local, Apache-2.0, 348.43 MB) | whisper-large-v3-turbo (cloud, MIT, 776.34 MB) | P3-09 |
+| visual_question | tentative | qwen3.5-9b (cloud, Apache-2.0, ?) | - | - |
 | voice_activity | tentative | silero-vad (local, MIT, 0.61 MB) | - | P3-10 |
 | voice_command | tentative | voice-intents-classifier (local, team owned, project license not set, 0.78 MB) | camelbert-da-intent (cloud, Apache-2.0, 418.5 MB) | P3-11 |
 
@@ -30,6 +31,7 @@ Considered
 - ocr: baseer research_only - 3B model on Qwen2.5-VL-3B. base repo is gated and public variant Misraj/Baseer__Nakba is CC-BY-NC-SA-4.0 non-commercial
 - ocr: surya research_only - 650M model. code is Apache-2.0 and weights use modified AI Pubs OpenRAIL-M v0.1 with a 5M USD annual revenue or funding cap
 - qr_barcode: opencv-qrcode-detector deferred - scored 45.45 pct QR and 11.43 pct barcode on locked set
+- scene_description: qwen2.5-vl-7b-instruct deferred - primary until 2026-12-23 then replaced by qwen3.5-9b which the router already serves
 - scene_description: moondream2 baseline - Apache-2.0 1.9B small fast VLM baseline
 - scene_description: florence-2-large deferred - MIT weak Arabic output
 - scene_description: smolvlm2-500m deferred - Apache-2.0 too small for good Arabic descriptions
@@ -37,6 +39,8 @@ Considered
 - speech_recognition: whisper-small-eg baseline - Apache-2.0 241.7M params scored 0.5676 WER on MGB-3 CPU too high for production
 - speech_recognition: mms-1b-all rejected - CC-BY-NC-4.0 blocks commercial use
 - speech_recognition: canary-1b rejected - CC-BY-NC-4.0 blocks commercial use
+- visual_question: qwen2.5-vl-7b-instruct deferred - not picked because the router already serves qwen3.5-9b
+- visual_question: gemma-4-e4b deferred - DEC-router-01 reports strong over refusal on photo questions
 - voice_command: qwen3-1.7b-instruct deferred - Apache-2.0 2.0B SLM deferred behind on-device voice-intents classifier
 - voice_command: gliner-multi-v2.1 baseline - Apache-2.0 zero shot slot baseline before fine tuning
 - voice_command: marbert-v2 deferred - license tag not confirmed on Hugging Face card

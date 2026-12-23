@@ -12,6 +12,7 @@ EXTRA_FEATURES = frozenset({
     "speech_recognition",
     "keyword_spotter",
     "voice_activity",
+    "visual_question",
 })
 KNOWN_FEATURES = frozenset(f.value for f in InferenceFeature) | EXTRA_FEATURES
 

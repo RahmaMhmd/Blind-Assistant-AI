@@ -274,16 +274,16 @@
   {
     "model_key": "scene_description-primary",
     "backend_seed_key": "scene_description",
-    "display_name": "qwen2.5-vl-7b-instruct",
+    "display_name": "qwen3.5-9b",
     "task_family": "scene_description",
     "role": "primary",
-    "version": "0.1.0",
+    "version": "fp8",
     "artifact_sha256": null,
     "artifact_uri": null,
-    "runtime": "transformers",
+    "runtime": "vllm",
     "deployment_target": "cloud",
     "license": "Apache-2.0",
-    "model_card_uri": "https://huggingface.co/Qwen/Qwen2.5-VL-7B-Instruct",
+    "model_card_uri": "https://huggingface.co/Qwen/Qwen3.5-9B",
     "rollback_target_version_id": null,
     "status": "planned"
   },
@@ -334,6 +334,22 @@
     "model_card_uri": "https://huggingface.co/openai/whisper-large-v3-turbo",
     "rollback_target_version_id": null,
     "status": "draft"
+  },
+  {
+    "model_key": "visual_question-primary",
+    "backend_seed_key": null,
+    "display_name": "qwen3.5-9b",
+    "task_family": "visual_question",
+    "role": "primary",
+    "version": "fp8",
+    "artifact_sha256": null,
+    "artifact_uri": null,
+    "runtime": "vllm",
+    "deployment_target": "cloud",
+    "license": "Apache-2.0",
+    "model_card_uri": "https://huggingface.co/Qwen/Qwen3.5-9B",
+    "rollback_target_version_id": null,
+    "status": "planned"
   },
   {
     "model_key": "voice_activity-primary",

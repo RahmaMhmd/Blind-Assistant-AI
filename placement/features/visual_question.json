@@ -1,0 +1,41 @@
+{
+  "status": "tentative",
+  "confirmIn": null,
+  "verifiedOn": "2026-12-23",
+  "primary": {
+    "name": "qwen3.5-9b",
+    "kind": "model",
+    "version": "fp8",
+    "runtime": "vllm",
+    "placement": "cloud",
+    "languages": [
+      "ar-EG",
+      "ar",
+      "en"
+    ],
+    "usage": "production",
+    "license": {
+      "name": "Apache-2.0",
+      "commercialUse": "allowed",
+      "sourceUrl": "https://huggingface.co/Qwen/Qwen3.5-9B",
+      "verifiedOn": "2026-12-23"
+    },
+    "sizeMb": null,
+    "sha256": null,
+    "rollbackTarget": "none (first version)",
+    "notes": "DEC-router-01 answers photo questions with it in two stages. the decision still waits for team approval"
+  },
+  "fallback": null,
+  "considered": [
+    {
+      "name": "qwen2.5-vl-7b-instruct",
+      "outcome": "deferred",
+      "reason": "not picked because the router already serves qwen3.5-9b"
+    },
+    {
+      "name": "gemma-4-e4b",
+      "outcome": "deferred",
+      "reason": "DEC-router-01 reports strong over refusal on photo questions"
+    }
+  ]
+}

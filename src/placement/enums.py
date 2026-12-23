@@ -36,6 +36,7 @@ class Runtime(str, Enum):
     ZXING = "zxing"
     PADDLE = "paddle"
     TRANSFORMERS = "transformers"
+    VLLM = "vllm"
     NATIVE = "native"
     LITERT = "litert"
     SHERPA_ONNX = "sherpa_onnx"

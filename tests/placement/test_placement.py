@@ -30,6 +30,7 @@ EXPECTED_FEATURES = {
     "voice_activity",
     "voice_command",
     "scene_description",
+    "visual_question",
 }
 
 
@@ -55,7 +56,7 @@ def test_built_file_matches_the_committed_schema():
     validate(built, schema)
 
 
-def test_sources_cover_all_twelve_features():
+def test_sources_cover_all_features():
     assert set(load_sources(ROOT).features) == EXPECTED_FEATURES
 
 
