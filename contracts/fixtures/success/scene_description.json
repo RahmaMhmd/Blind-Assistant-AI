@@ -4,5 +4,6 @@
     "table",
     "chair"
   ],
-  "confidence": 0.95
+  "confidence": 0.95,
+  "status": "ok"
 }

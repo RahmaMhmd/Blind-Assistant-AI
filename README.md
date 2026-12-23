@@ -26,12 +26,14 @@ Split files are also available (`requirements-service.txt`, `requirements-vision
 
 ## 2. Service and Tests
 
-Run the FastAPI service (fixture handlers in Phase 2; `requirements-vision.txt` and `paddleocr` join Docker in `P4-10`):
+Run the FastAPI service (sample handlers except OCR and scene description; `requirements-vision.txt` and `paddleocr` join Docker in `P4-10`):
 
 ```bash
 python -m src.service
 uvicorn src.service.main:app --reload
 ```
+
+Scene description is a real handler. It needs a vLLM server with `Qwen/Qwen3.5-9B` in fp8 and thinking off, the same setup as `router_bench`. Set `AI_SCENE_VLM_BASE_URL` to its address. When the server is down the service answers `ERR_SERVICE_UNAVAILABLE` and never a sample. The prompt is `configs/scene/prompt.txt` and the human scoring sheet is `configs/scene/rubric.yaml`. `status` is the real signal in the reply and `confidence` only mirrors it because the model gives no score.
 
 Run the test suite:
 
