@@ -7,7 +7,8 @@
 | object_detection | tentative | dfine-small-int8 (local, Apache-2.0, 36.43 MB) | rtdetrv2-r18-cloud (cloud, Apache-2.0, 46.6 MB) | P5-09 |
 | object_tracking | tentative | botsort-cmc-orb (local, MIT, 0.0 MB) | bytetrack (local, MIT, 0.0 MB) | P6-11 |
 | obstacle_detection | tentative | efficientdet-lite0-int8 (local, Apache-2.0, 4.39 MB) | dfine-small-obstacles-int8 (local, Apache-2.0, 36.43 MB) | P6-09 |
-| ocr | tentative | paddleocr-ppocrv5-arabic-mobile (local, Apache-2.0, 12.8 MB) | paddleocr-vl (cloud, Apache-2.0, 2045.0 MB) | P4-09 |
+| ocr | tentative | qwen3.5-9b (cloud, Apache-2.0, ?) | paddleocr-vl (cloud, Apache-2.0, 2045.0 MB) | P4-10 |
+| ocr_offline | tentative | paddleocr-ppocrv5-arabic-mobile (local, Apache-2.0, 12.8 MB) | - | P4-09 |
 | qr_barcode | tentative | zxing-cpp (local, Apache-2.0, 1.1 MB) | ml-kit-barcode-scanning (local, Google APIs Terms of Service, 2.4 MB) | P7-09 |
 | scene_description | tentative | qwen3.5-9b (cloud, Apache-2.0, ?) | internvl3.5-8b (cloud, Apache-2.0, 16266.6 MB) | P5-10 |
 | speech_recognition | tentative | omnilingual-asr-ctc-300m-int8 (local, Apache-2.0, 348.43 MB) | whisper-large-v3-turbo (cloud, MIT, 776.34 MB) | P3-09 |
@@ -25,11 +26,11 @@ Considered
 - object_detection: rf-detr deferred - check phone speed after rtdetrv2 and dfine
 - object_tracking: cotracker3 research_only - CC-BY-NC-4.0 blocks commercial use
 - obstacle_detection: ssd-mobilenetv2 deferred - lower accuracy than efficientdet lite0
-- ocr: ml-kit-text-recognition-v2 deferred - scored 83.3 pct on 60 English crops and 0.0 pct on 60 Arabic crops on Xiaomi requires SDD update from ML Kit to PaddleOCR
 - ocr: tesseract-5 baseline - baseline for CER and WER only
 - ocr: qari-ocr deferred - 2B model on Qwen2-VL with Apache-2.0 verified on NAMAA-Space/Qari-OCR-0.1-VL-2B-Instruct. second cloud candidate to compare on our data
 - ocr: baseer research_only - 3B model on Qwen2.5-VL-3B. base repo is gated and public variant Misraj/Baseer__Nakba is CC-BY-NC-SA-4.0 non-commercial
 - ocr: surya research_only - 650M model. code is Apache-2.0 and weights use modified AI Pubs OpenRAIL-M v0.1 with a 5M USD annual revenue or funding cap
+- ocr_offline: ml-kit-text-recognition-v2 deferred - scored 83.3 pct on 60 English crops and 0.0 pct on 60 Arabic crops on Xiaomi requires SDD update from ML Kit to PaddleOCR
 - qr_barcode: opencv-qrcode-detector deferred - scored 45.45 pct QR and 11.43 pct barcode on locked set
 - scene_description: qwen2.5-vl-7b-instruct deferred - primary until 2026-12-23 then replaced by qwen3.5-9b which the router already serves
 - scene_description: moondream2 baseline - Apache-2.0 1.9B small fast VLM baseline

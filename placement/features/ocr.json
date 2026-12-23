@@ -1,13 +1,13 @@
 {
   "status": "tentative",
-  "confirmIn": "P4-09",
-  "verifiedOn": "2026-11-24",
+  "confirmIn": "P4-10",
+  "verifiedOn": "2026-12-23",
   "primary": {
-    "name": "paddleocr-ppocrv5-arabic-mobile",
+    "name": "qwen3.5-9b",
     "kind": "model",
-    "version": null,
-    "runtime": "onnxruntime",
-    "placement": "local",
+    "version": "fp8",
+    "runtime": "vllm",
+    "placement": "cloud",
     "languages": [
       "ar",
       "en"
@@ -16,13 +16,13 @@
     "license": {
       "name": "Apache-2.0",
       "commercialUse": "allowed",
-      "sourceUrl": "https://huggingface.co/PaddlePaddle/arabic_PP-OCRv5_mobile_rec",
-      "verifiedOn": "2026-11-21"
+      "sourceUrl": "https://huggingface.co/Qwen/Qwen3.5-9B",
+      "verifiedOn": "2026-12-23"
     },
-    "sizeMb": 12.8,
+    "sizeMb": null,
     "sha256": null,
     "rollbackTarget": "none (first version)",
-    "notes": "0.0313 CER and 0.1138 WER at 82.6 ms CPU on 120 ocr_eval crops pending phone benchmark and SDD update in P4-09"
+    "notes": "DEC-ocr-01 whole photos on 133 rows: F1 0.88 and Arabic F1 0.83. measured with a plain text prompt. the json prompt of the service has not run on the real model because there is no GPU"
   },
   "fallback": {
     "name": "paddleocr-vl",
@@ -44,14 +44,9 @@
     "sizeMb": 2045.0,
     "sha256": null,
     "rollbackTarget": "none (first version)",
-    "notes": "0.9B parameters. official card verified Apache-2.0 with 1828.4 MB VLM weights plus 203.8 MB layout model"
+    "notes": "0.9B parameters. official card verified Apache-2.0 with 1828.4 MB VLM weights plus 203.8 MB layout model. runs only with AI_OCR_ENGINE=layout"
   },
   "considered": [
-    {
-      "name": "ml-kit-text-recognition-v2",
-      "outcome": "deferred",
-      "reason": "scored 83.3 pct on 60 English crops and 0.0 pct on 60 Arabic crops on Xiaomi requires SDD update from ML Kit to PaddleOCR"
-    },
     {
       "name": "tesseract-5",
       "outcome": "baseline",

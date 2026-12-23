@@ -27,6 +27,7 @@ class FakeVllm:
     def __init__(self):
         self.status = 200
         self.content = ""
+        self.model = None
         self.raw = None
         self.delay = 0.0
         self.request = None
@@ -58,7 +59,10 @@ class FakeVllm:
             return self.raw
 
         return json.dumps(
-            {"choices": [{"message": {"content": self.content}}]}
+            {
+                "model": self.model or self.request["model"],
+                "choices": [{"message": {"content": self.content}}],
+            }
         ).encode()
 
     def reply(self, status: str, text: str) -> None:

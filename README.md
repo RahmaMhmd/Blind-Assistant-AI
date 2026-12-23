@@ -35,6 +35,8 @@ uvicorn src.service.main:app --reload
 
 Scene description is a real handler. It needs a vLLM server with `Qwen/Qwen3.5-9B` in fp8 and thinking off, the same setup as `router_bench`. Set `AI_SCENE_VLM_BASE_URL` to its address. When the server is down the service answers `ERR_SERVICE_UNAVAILABLE` and never a sample. The prompt is `configs/scene/prompt.txt` and the human scoring sheet is `configs/scene/rubric.yaml`. `status` is the real signal in the reply and `confidence` only mirrors it because the model gives no score.
 
+Reading text (OCR) uses the same vLLM server and model. Set `AI_OCR_VLM_BASE_URL` to turn it on. When it is empty the service keeps the sample answer and logs one line about it. `AI_OCR_ENGINE=layout` runs PaddleOCR-VL instead. The prompt is `configs/ocr/prompt.txt`. After a change run `sha256sum prompt.txt > prompt.sha256` in that folder, or the service will not start. `confidence` is always 1 because the model gives no score. **The real model run is not verified because there is no GPU.** Only a fake server was used in the tests.
+
 Run the test suite:
 
 ```bash

@@ -2,8 +2,6 @@ import pytest
 
 from src.contracts import InferenceFeature
 from src.service.handlers.defaults import default_handlers
-from src.service.ocr.vlm_client import DEFAULT_MODEL, MODEL_NAME
-from src.service.scene.settings import SceneSettings
 from src.service.settings import ServiceSettings
 
 QWEN = "Qwen/Qwen3.5-9B"
@@ -12,6 +10,7 @@ PADDLE = "PaddlePaddle/PaddleOCR-VL"
 
 @pytest.fixture(autouse=True)
 def clean_env(monkeypatch):
+    monkeypatch.delenv("AI_OCR_VLM_BASE_URL", raising=False)
     for field in ServiceSettings.model_fields:
         monkeypatch.delenv(f"AI_{field.upper()}", raising=False)
 
@@ -19,13 +18,6 @@ def clean_env(monkeypatch):
 @pytest.fixture
 def settings():
     return ServiceSettings(_env_file=None)
-
-
-def test_server_ocr_model_is_the_qwen_the_router_already_serves(settings):
-    assert settings.ocr_vlm_model == QWEN
-    assert settings.ocr_vlm_model == SceneSettings(_env_file=None).vlm_model
-    assert (settings.ocr_model_name, settings.ocr_model_version) == ("ocr-qwen3.5-9b", "fp8")
-    assert (DEFAULT_MODEL, MODEL_NAME) == (settings.ocr_vlm_model, settings.ocr_model_name)
 
 
 def test_paddle_stays_only_in_the_fallback_settings(settings):

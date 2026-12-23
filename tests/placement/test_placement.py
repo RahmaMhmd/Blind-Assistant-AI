@@ -18,6 +18,7 @@ from src.placement.models import FeatureEntry
 ROOT = Path(__file__).resolve().parents[2]
 EXPECTED_FEATURES = {
     "ocr",
+    "ocr_offline",
     "image_quality",
     "qr_barcode",
     "object_detection",
