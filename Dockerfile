@@ -9,6 +9,11 @@ WORKDIR /app
 # vision dependencies and paddleocr join in phase 4 P4 10 for ocr handler
 ARG INSTALL_SPEECH_MODELS=0
 
+# the small reader that checks letters and numbers of a page
+RUN apt-get update \
+    && apt-get install -y --no-install-recommends tesseract-ocr tesseract-ocr-ara tesseract-ocr-eng \
+    && rm -rf /var/lib/apt/lists/*
+
 COPY requirements-service.txt requirements-speech.txt ./
 RUN pip install --no-cache-dir -r requirements-service.txt \
     && if [ "$INSTALL_SPEECH_MODELS" = "1" ]; then \

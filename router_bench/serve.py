@@ -9,7 +9,7 @@ from pathlib import Path
 def command(cfg: dict, key: str) -> list[str]:
     v = cfg["vllm"]
     args = [sys.executable, "-m", "vllm.entrypoints.openai.api_server", "--model", v["models"][key],
-            "--port", str(v["port"]), "--dtype", v["dtypes"].get(key, v["dtype"]), "--max-model-len", str(v["max_model_len"]),
+            "--port", str(v["port"]), "--dtype", v["dtypes"].get(key, v["dtype"]), "--max-model-len", str(v.get("max_model_lens", {}).get(key, v["max_model_len"])),
             "--gpu-memory-utilization", str(v["memory"][key]),
             "--limit-mm-per-prompt", f'{{"image": {v["images_per_prompt"]}}}']
     quant = v["quantization"][key]
