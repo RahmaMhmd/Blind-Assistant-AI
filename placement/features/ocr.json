@@ -22,7 +22,7 @@
     "sizeMb": null,
     "sha256": null,
     "rollbackTarget": "none (first version)",
-    "notes": "DEC-ocr-01 whole photos on 133 rows: F1 0.88 and Arabic F1 0.83. measured with a plain text prompt. the json prompt of the service has not run on the real model because there is no GPU"
+    "notes": "DEC-ocr-01 whole photos on 133 rows: F1 0.88 and Arabic F1 0.83. measured with a plain text prompt. the service run on Colab L4 with vLLM 0.35.0 read 23 pages with text one at a time and no errors: 0 numbers wrong or missing and 5.8 pct wrong letters on average and usual page time 4.4 s and longest 14.1 s. correct numbers were said as not sure on 4 pages. mirror.py came after this run and was only tried on saved answers. limits: two columns can be read in the wrong order. medicine names can be misread so the app must not be the only check for medicine. the pages were made for the test and photos of real paper are not tested yet. answers change a little between runs. human scores are in progress"
   },
   "fallback": {
     "name": "paddleocr-vl",
@@ -50,7 +50,7 @@
     {
       "name": "tesseract-5",
       "outcome": "baseline",
-      "reason": "baseline for CER and WER only"
+      "reason": "baseline for CER and WER. the service also runs it on the cpu as the small reader that checks letters and numbers. data files are in models/ocr/README.md"
     },
     {
       "name": "qari-ocr",

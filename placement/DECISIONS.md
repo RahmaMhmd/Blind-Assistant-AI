@@ -26,7 +26,7 @@ Considered
 - object_detection: rf-detr deferred - check phone speed after rtdetrv2 and dfine
 - object_tracking: cotracker3 research_only - CC-BY-NC-4.0 blocks commercial use
 - obstacle_detection: ssd-mobilenetv2 deferred - lower accuracy than efficientdet lite0
-- ocr: tesseract-5 baseline - baseline for CER and WER only
+- ocr: tesseract-5 baseline - baseline for CER and WER. the service also runs it on the cpu as the small reader that checks letters and numbers. data files are in models/ocr/README.md
 - ocr: qari-ocr deferred - 2B model on Qwen2-VL with Apache-2.0 verified on NAMAA-Space/Qari-OCR-0.1-VL-2B-Instruct. second cloud candidate to compare on our data
 - ocr: baseer research_only - 3B model on Qwen2.5-VL-3B. base repo is gated and public variant Misraj/Baseer__Nakba is CC-BY-NC-SA-4.0 non-commercial
 - ocr: surya research_only - 650M model. code is Apache-2.0 and weights use modified AI Pubs OpenRAIL-M v0.1 with a 5M USD annual revenue or funding cap

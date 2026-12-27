@@ -23,7 +23,7 @@
     "sizeMb": null,
     "sha256": null,
     "rollbackTarget": "none (first version)",
-    "notes": "DEC-router-01 picked it and reports 10.72 GB weights in fp8 on one 24 GB GPU. scene quality on our photos is not verified"
+    "notes": "DEC-router-01 picked it and reports 10.72 GB weights in fp8 on one 24 GB GPU. the service run on Colab L4 with vLLM 0.35.0 described 47 photos one at a time with no errors: usual time 2.6 s and 95 pct within 3.5 s and longest 3.8 s for a goal of 5 s. it caught 6 of 6 dark or blurry or cut photos for a goal of 5. the word for hot oven changed to oven after this run. limits: the knives in one kitchen photo are still not mentioned. the side of a very big object is not exact. answers change a little between runs. human scores are in progress"
   },
   "fallback": {
     "name": "internvl3.5-8b",
