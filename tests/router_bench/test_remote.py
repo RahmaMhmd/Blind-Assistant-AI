@@ -58,3 +58,8 @@ def test_qwen35_turns_thinking_off():
     args = command(CFG, "qw-4b")
     assert "--default-chat-template-kwargs" in args and "enable_thinking" in args[-1]
     assert command(CFG, "qw-9b")[command(CFG, "qw-9b").index("--quantization") + 1] == "fp8"
+
+
+def test_only_the_service_model_has_a_longer_context():
+    lengths = {key: command(CFG, key)[command(CFG, key).index("--max-model-len") + 1] for key in CFG["vllm"]["models"]}
+    assert lengths.pop("qw-9b") == "8192" and set(lengths.values()) == {"4096"}

@@ -1,3 +1,4 @@
+from enum import Enum
 from typing import Annotated, Literal
 
 from pydantic import BaseModel, Field
@@ -42,9 +43,18 @@ class VoiceCommandResult(FeatureResult):
     actionToTriggerOnMobile: MobileAction
 
 
+class SceneStatus(str, Enum):
+    OK = "ok"
+    BAD_PHOTO = "bad_photo"
+    NOT_SURE = "not_sure"
+
+
 class SceneDescriptionResult(FeatureResult):
+    """status is the real signal and older senders may leave it out"""
+
     description: str
     detectedObjects: list[str]
+    status: SceneStatus = SceneStatus.OK
 
 
 class CurrencyResult(FeatureResult):

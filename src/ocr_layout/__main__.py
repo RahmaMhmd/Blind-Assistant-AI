@@ -17,7 +17,7 @@ def main() -> None:
 
     pipeline = build_pipeline(
         vlm_base + OPENAI_PATH,
-        os.environ.get("AI_OCR_VLM_MODEL", DEFAULT_VLM_MODEL),
+        os.environ.get("AI_OCR_FALLBACK_VLM_MODEL", DEFAULT_VLM_MODEL),
     )
     uvicorn.run(create_app(pipeline), host="127.0.0.1", port=layout.port)
 

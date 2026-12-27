@@ -1,12 +1,12 @@
 {
   "status": "tentative",
   "confirmIn": "P5-10",
-  "verifiedOn": "2026-11-23",
+  "verifiedOn": "2026-12-23",
   "primary": {
-    "name": "qwen2.5-vl-7b-instruct",
+    "name": "qwen3.5-9b",
     "kind": "model",
-    "version": null,
-    "runtime": "transformers",
+    "version": "fp8",
+    "runtime": "vllm",
     "placement": "cloud",
     "languages": [
       "ar-EG",
@@ -17,13 +17,13 @@
     "license": {
       "name": "Apache-2.0",
       "commercialUse": "allowed",
-      "sourceUrl": "https://huggingface.co/Qwen/Qwen2.5-VL-7B-Instruct",
-      "verifiedOn": "2026-11-23"
+      "sourceUrl": "https://huggingface.co/Qwen/Qwen3.5-9B",
+      "verifiedOn": "2026-12-23"
     },
-    "sizeMb": 15816.1,
+    "sizeMb": null,
     "sha256": null,
     "rollbackTarget": "none (first version)",
-    "notes": "Apache-2.0 verified 8.29B params strong Arabic visual QA on GPU"
+    "notes": "DEC-router-01 picked it and reports 10.72 GB weights in fp8 on one 24 GB GPU. the service run on Colab L4 with vLLM 0.35.0 described 47 photos one at a time with no errors: usual time 2.6 s and 95 pct within 3.5 s and longest 3.8 s for a goal of 5 s. it caught 6 of 6 dark or blurry or cut photos for a goal of 5. the word for hot oven changed to oven after this run. limits: the knives in kitchen photo 28 are still not mentioned. the side of a very big object is not exact. answers change a little between runs. human scores from one rater of the team on the final sentences of 20 photos from 1 to 5: clear 4.8 and short 4.55 and natural 5.0 and honest 4.5. 1 hard fail in 20 photos: photo 28 misses knives that are clearly seen. the goal of 0 hard fails is not met and stays open. the rater did not mark it and it was found when the photo was checked again after the scoring. lowest are photo 33 with honest 1 and short 1 because the answer left out the crowd and photo 30 with honest 2 and clear 3 because it left out the three people on the bench and photo 34 with honest 3 and short 1. nothing was invented in photos 30 and 33. the second rater is not done yet so the goal of two raters is still open"
   },
   "fallback": {
     "name": "internvl3.5-8b",
@@ -49,6 +49,11 @@
     "notes": "Apache-2.0 verified 8.53B params strong multilingual cloud VLM"
   },
   "considered": [
+    {
+      "name": "qwen2.5-vl-7b-instruct",
+      "outcome": "deferred",
+      "reason": "primary until 2026-12-23 then replaced by qwen3.5-9b which the router already serves"
+    },
     {
       "name": "moondream2",
       "outcome": "baseline",

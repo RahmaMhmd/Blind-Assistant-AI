@@ -39,7 +39,7 @@ async def run_inference(
     timeout = (
         settings.ocr_timeout_seconds
         if feature == InferenceFeature.OCR
-        else settings.request_timeout_seconds
+        else getattr(handler, "timeout_seconds", settings.request_timeout_seconds)
     )
 
     result = await with_deadline(
@@ -48,7 +48,9 @@ async def run_inference(
         handler.model_name,
     )
 
-    ensure_confident(result, settings.min_confidence, handler.model_name)
+    # a scene reply explains its own doubt with a status
+    if feature is not InferenceFeature.SCENE_DESCRIPTION:
+        ensure_confident(result, settings.min_confidence, handler.model_name)
 
     return SuccessResponse(
         requestId=ensure_context(request),
