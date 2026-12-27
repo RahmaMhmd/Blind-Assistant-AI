@@ -37,7 +37,7 @@ Scene description is a real handler. It needs a vLLM server with `Qwen/Qwen3.5-9
 
 Reading text (OCR) uses the same vLLM server and model. Set `AI_OCR_VLM_BASE_URL` to turn it on. When it is empty the service keeps the sample answer and logs one line about it. `AI_OCR_ENGINE=layout` runs PaddleOCR-VL instead. The prompt is `configs/ocr/prompt.txt` and the hint from the small reader is `configs/ocr/hint.txt`. After a change run `sha256sum prompt.txt > prompt.sha256` or `sha256sum hint.txt > hint.sha256` in that folder, or the service will not start. `confidence` is always 1 because the model gives no score. The small reader is Tesseract on the CPU. It checks letters and numbers, and a number that it did not see is said as not sure. Install it with `sudo apt-get install -y tesseract-ocr` and set `AI_OCR_LETTERS_DATA` to the folder of its data files (`models/ocr/README.md`). The Docker image downloads the same files when it is built and sets the path itself.
 
-Both features were run on the real model on a Colab L4 GPU. The results and the known limits are in the notes of `placement/features/scene_description.json` and `placement/features/ocr.json`. The human scores are in progress. The tests use a fake server.
+Both features were run on the real model on a Colab L4 GPU. The results and the known limits are in the notes of `placement/features/scene_description.json` and `placement/features/ocr.json`. For scenes one human rater of two is done. The human scores for reading text are in progress. The tests use a fake server.
 
 Run the test suite:
 
