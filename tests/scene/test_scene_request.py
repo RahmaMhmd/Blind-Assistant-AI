@@ -12,11 +12,12 @@ from src.service.handlers.defaults import default_handlers
 from src.service.handlers.scene import SceneHandler
 from src.service.scene.photo import shrink_photo
 from src.service.scene.settings import SceneSettings
+from src.service.scene.words import SceneWords
 from tests.scene.conftest import jpeg
 
 
 def test_request_follows_settings(vllm, post_scene):
-    vllm.reply("ok", "ده مكتب.")
+    vllm.reply("ok", "office")
     post_scene(vlm_model="team/model", max_tokens=33, image_max_side=16)
     sent = vllm.request
     system, user = sent["messages"]
@@ -30,10 +31,14 @@ def test_request_follows_settings(vllm, post_scene):
         0,
     )
     assert sent["chat_template_kwargs"] == {"enable_thinking": False}
-    assert system["content"] == SceneSettings().prompt_path.read_text("utf-8")
+    places = ", ".join(SceneWords(SceneSettings().words_path).places)
+    prompt = SceneSettings().prompt_path.read_text("utf-8")
+    assert system["content"] == prompt.replace("{places}", places)
+    assert places in system["content"]
     assert max(photo.size) == 16
-    schema = sent["response_format"]["json_schema"]["schema"]
-    assert schema["properties"]["status"]["enum"] == ["ok", "bad_photo", "not_sure"]
+    grammar = sent["structured_outputs"]["grammar"]
+    assert "response_format" not in sent
+    assert '"kitchen"' in grammar and '"blurry"' in grammar
 
 
 def test_photo_is_turned_upright():

@@ -9,6 +9,8 @@ from ..runtime.images import decode_data_uri
 from ..scene.photo import shrink_photo
 from ..scene.reply import SceneReply
 from ..scene.settings import SceneSettings
+from ..scene.speech import SceneSpeech
+from ..scene.words import SceneWords
 from ..schemas import InferenceRequest
 
 
@@ -24,18 +26,19 @@ class SceneHandler:
     def __init__(self, model: SceneModel, settings: SceneSettings):
         self._model = model
         self._cfg = settings
+        self._speech = SceneSpeech(SceneWords(settings.words_path))
         self.model_name = settings.model_name
         self.model_version = settings.model_version
         self.timeout_seconds = settings.timeout_seconds
 
     async def predict(self, payload: InferenceRequest) -> SceneDescriptionResult:
         reply = await asyncio.to_thread(self._describe, payload.imageBase64)
-        sure = reply.status is SceneStatus.OK
+        sure = reply.public_status is SceneStatus.OK
 
         return SceneDescriptionResult(
-            status=reply.status,
-            description=reply.text,
-            detectedObjects=[],
+            status=reply.public_status,
+            description=self._speech.say(reply),
+            detectedObjects=self._speech.names(reply),
             confidence=MAX_CONFIDENCE if sure else MIN_CONFIDENCE,
         )
 

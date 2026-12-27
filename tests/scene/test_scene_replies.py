@@ -4,7 +4,8 @@ import pytest
 
 from src.contracts import ErrorCode, ErrorResponse
 
-TEXT = "ده مطبخ. فيه ترابيزة قدامك وكرسي على شمالك."
+TABLE, CHAIR = [" Table ", 500, 700], ["chair", 100, 500]
+KITCHEN = "ده مطبخ. قدامك ترابيزة، وعلى شمالك كرسي."
 
 
 def assert_error(response, code: ErrorCode, status: int):
@@ -19,11 +20,15 @@ def assert_error(response, code: ErrorCode, status: int):
 
 
 @pytest.mark.parametrize(
-    ("status", "confidence"),
-    [("ok", 1.0), ("bad_photo", 0.0), ("not_sure", 0.0)],
+    ("status", "public", "confidence", "said"),
+    [
+        ("ok", "ok", 1.0, KITCHEN),
+        ("blurry", "bad_photo", 0.0, "الصورة مهزوزة ومش واضحة. ثبت الموبايل وصورها تاني."),
+        ("not_sure", "not_sure", 0.0, "مش متأكد ده مكان إيه. قدامك ترابيزة، وعلى شمالك كرسي."),
+    ],
 )
-def test_each_status_reaches_the_caller(vllm, post_scene, status, confidence):
-    vllm.reply(status, f" {TEXT} ")
+def test_each_status_reaches_the_caller(vllm, post_scene, status, public, confidence, said):
+    vllm.reply(status, things=[TABLE, CHAIR])
     response = post_scene()
     body = response.json()
 
@@ -32,21 +37,22 @@ def test_each_status_reaches_the_caller(vllm, post_scene, status, confidence):
     assert body["modelName"] == "scene-qwen3.5-9b"
     assert body["data"] == {
         "confidence": confidence,
-        "description": TEXT,
-        "detectedObjects": [],
-        "status": status,
+        "description": said,
+        "detectedObjects": ["ترابيزة", "كرسي"],
+        "status": public,
     }
 
 
 @pytest.mark.parametrize(
     "content",
     [
-        '{"status": "ok", "text": "cut',
+        '{"status": "ok", "place": "cut',
         "plain words",
-        '{"status": "great", "text": "x"}',
-        '{"status": "ok", "text": "  "}',
         '{"status": "ok"}',
-        '{"status": "ok", "text": "x", "more": 1}',
+        '{"status": "great", "place": "kitchen", "hazards": [], "things": []}',
+        '{"status": "ok", "place": "moon", "hazards": [], "things": []}',
+        '{"status": "ok", "place": "kitchen", "hazards": [], "things": [], "more": 1}',
+        '{"status": "ok", "place": "kitchen", "hazards": [["car", 1]], "things": []}',
         None,
     ],
 )
@@ -64,7 +70,7 @@ def test_broken_envelope_is_an_error(vllm, post_scene, raw):
 
 
 def test_slow_server_times_out(vllm, post_scene):
-    vllm.reply("ok", TEXT)
+    vllm.reply("ok")
     vllm.delay = 0.6
     response = post_scene(timeout_seconds=0.2)
 
