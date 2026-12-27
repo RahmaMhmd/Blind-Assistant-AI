@@ -24,7 +24,6 @@ def clean_env(monkeypatch):
 
 
 def reply(*blocks: tuple[str, str]) -> str:
-    """the plain words that the model writes"""
     return "\n".join(("# " if kind == "heading" else "") + words for kind, words in blocks)
 
 

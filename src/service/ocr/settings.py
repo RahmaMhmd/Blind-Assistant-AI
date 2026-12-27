@@ -10,8 +10,6 @@ MAX_JPEG_QUALITY = 95
 
 
 class OcrModelSettings(BaseSettings):
-    """read the server ocr model settings from env"""
-
     model_config = SettingsConfigDict(
         env_prefix="AI_OCR_",
         env_file=".env",
@@ -24,7 +22,6 @@ class OcrModelSettings(BaseSettings):
     model_version: str = "fp8"
     max_tokens: int = Field(default=2500, gt=0)
     temperature: float = Field(default=0.0, ge=0)
-    # same photo size as the DEC-ocr-01 run
     image_max_side: int = Field(default=1280, gt=0)
     jpeg_quality: int = Field(default=90, gt=0, le=MAX_JPEG_QUALITY)
     prompt_path: Path = DEFAULT_PROMPT
@@ -32,7 +29,6 @@ class OcrModelSettings(BaseSettings):
     # empty command means no small reader and then every number is said as not sure
     letters_command: str = "tesseract"
     letters_languages: str = "ara+eng"
-    # empty means the data that came with the program
     letters_data: str = ""
     # more pixels than the big model because small letters need them
     letters_max_side: int = Field(default=2000, gt=0)

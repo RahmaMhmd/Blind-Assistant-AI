@@ -64,8 +64,6 @@ class ChatAnswer:
 
 
 class VllmChat:
-    """sends one photo with a prompt and turns every failure into our error"""
-
     def __init__(self, base_url: str, timeout_seconds: float, model_name: str):
         self._url = base_url.rstrip("/") + CHAT_PATH
         self._timeout = timeout_seconds

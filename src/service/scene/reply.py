@@ -51,8 +51,6 @@ DANGERS = TypeAdapter(SeenList)
 
 
 class SceneReply(StrictModel):
-    """the only json shape the model may send back"""
-
     status: Literal["ok", "not_sure", "dark", "blurry", "cut"]
     place: Name
     hazards: SeenList

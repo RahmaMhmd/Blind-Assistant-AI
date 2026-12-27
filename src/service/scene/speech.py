@@ -1,5 +1,3 @@
-"""turns what the model saw into the words that the person hears"""
-
 from src.contracts.results import SceneStatus
 
 from .reply import SceneReply, SeenThing
@@ -81,7 +79,6 @@ class SceneSpeech:
         return self._words.thing(name) if name else unknown
 
     def names(self, reply: SceneReply) -> list[str]:
-        """the same words for the list on the screen"""
         hazards, things = self._split(reply)
         words = [self._word(name) for name, _ in [*hazards, *things]]
 

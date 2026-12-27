@@ -23,7 +23,6 @@ def _turn_words(line: str) -> str:
 
 
 def _turn_order(line: str) -> str:
-    """the words from the last to the first and every number stays in its place"""
     words = line.split()
     places = [place for place, word in enumerate(words) if ARABIC_WORD.search(word)]
 

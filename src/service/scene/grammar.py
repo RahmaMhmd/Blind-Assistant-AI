@@ -1,9 +1,4 @@
-"""the exact shape of the answer for the scene request only
-
-it has no spaces because that is faster and with it the model missed fewer
-dangers in the trial photos. this shape must never be a server option because
-it made the same model read pages badly
-"""
+"""never a server option because then the model reads pages badly"""
 
 from .reply import MAX_DANGERS, MAX_HAZARDS, MAX_THINGS, STATUSES
 

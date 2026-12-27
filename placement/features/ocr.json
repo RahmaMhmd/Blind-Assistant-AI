@@ -50,7 +50,7 @@
     {
       "name": "tesseract-5",
       "outcome": "baseline",
-      "reason": "baseline for CER and WER. the service also runs it on the cpu as the small reader that checks letters and numbers. data files are in models/ocr/README.md"
+      "reason": "baseline for CER and WER. the service also runs it on the cpu as the small reader that checks letters and numbers. the Dockerfile downloads its data files"
     },
     {
       "name": "qari-ocr",

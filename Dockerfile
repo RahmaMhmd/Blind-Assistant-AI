@@ -1,4 +1,4 @@
-# the tested data of the small reader. the archives stay in this stage
+# the tested data of the small reader
 FROM python:3.12-slim AS letters
 
 WORKDIR /letters

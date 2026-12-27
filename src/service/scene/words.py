@@ -1,5 +1,3 @@
-"""egyptian words for the english names that the model uses"""
-
 import json
 from functools import cached_property
 from pathlib import Path
