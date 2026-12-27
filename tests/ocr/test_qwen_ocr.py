@@ -8,7 +8,8 @@ from tests.ocr.conftest import reply
 MODEL = "ocr-qwen3.5-9b"
 PAGE = [
     ("heading", "طريقة الاستخدام"),
-    ("paragraph", "قرص كل 12 ساعة\nبعد الأكل"),
+    ("paragraph", "قرص كل يوم"),
+    ("paragraph", "بعد الأكل"),
     ("heading", "Warning"),
     ("paragraph", "Keep away from children"),
 ]
@@ -32,28 +33,15 @@ def test_ok_keeps_the_reading_order_and_the_kinds(vllm, post_ocr):
     assert body["data"]["extractedText"] == "\n".join(text for _, text in PAGE)
 
 
-@pytest.mark.parametrize("content", [reply(), reply(("paragraph", "  "))])
+@pytest.mark.parametrize("content", ["", "  ", "NO TEXT", "#"])
 def test_photo_without_text_is_no_text(vllm, post_ocr, content):
     vllm.content = content
 
     assert_error(post_ocr(), ErrorCode.NO_TEXT_DETECTED, 422)
 
 
-@pytest.mark.parametrize(
-    "content",
-    [
-        '{"text": "cut',
-        "plain words",
-        None,
-        '{"text": "x"}',
-        '{"text": "x", "blocks": []}',
-        '{"text": "", "blocks": [{"blockType": "paragraph", "text": "x"}]}',
-        '{"text": "x", "blocks": [{"blockType": "table", "text": "x"}]}',
-        '{"text": "x", "blocks": [{"blockType": "paragraph", "text": "x"}], "more": 1}',
-    ],
-)
-def test_broken_json_is_an_error(vllm, post_ocr, content):
-    vllm.content = content
+def test_an_answer_without_words_is_an_error(vllm, post_ocr):
+    vllm.content = None
 
     assert_error(post_ocr(), ErrorCode.INTERNAL_SERVER_ERROR, 500)
 
@@ -88,20 +76,22 @@ def test_answer_from_another_model_is_refused(vllm, post_ocr):
     assert_error(post_ocr(), ErrorCode.INTERNAL_SERVER_ERROR, 500)
 
 
-def test_different_words_are_logged_without_the_text(vllm, post_ocr, caplog):
-    vllm.content = reply(*PAGE, text="secret words")
-
-    assert post_ocr().json()["success"] is True
-    assert "blocks are used" in caplog.text
-    assert "secret" not in caplog.text
-
-
-def test_request_asks_for_strict_json(vllm, post_ocr):
+def test_request_has_no_fixed_shape(vllm, post_ocr):
     vllm.content = reply(*PAGE)
     post_ocr(max_tokens=77)
-    schema = vllm.request["response_format"]["json_schema"]["schema"]
 
     assert (vllm.path, vllm.request["max_tokens"]) == ("/v1/chat/completions", 77)
     assert vllm.request["chat_template_kwargs"] == {"enable_thinking": False}
-    assert schema["required"] == ["text", "blocks"]
-    assert "blockType" in json.dumps(schema)
+    assert not {"response_format", "structured_outputs"} & set(vllm.request)
+
+
+def test_a_cut_page_says_so(vllm, post_ocr):
+    vllm.content, vllm.finish = reply(*PAGE), "length"
+
+    assert "ما قريتهاش كلها" in post_ocr().json()["data"]["blocks"][-1]["text"]
+
+
+def test_a_line_that_repeats_forever_is_said_twice(vllm, post_ocr):
+    vllm.content = "\n".join(["سطر"] * 50)
+
+    assert post_ocr().json()["data"]["extractedText"] == "سطر\nسطر"

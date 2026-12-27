@@ -1,62 +1,27 @@
-from typing import get_args
+"""turns the plain words of the model into blocks"""
 
-from pydantic import ValidationError, model_validator
+from src.contracts.results import OcrBlock
 
-from src.contracts import ErrorCode
-from src.contracts.models import StrictModel
-from src.contracts.results import OcrBlock, OcrBlockType
-
-from ..errors.exceptions import ModelServiceError
-
-SCHEMA_NAME = "ocr_reply"
+HEADING_MARK = "#"
+HEADING, PARAGRAPH = "heading", "paragraph"
+NOTHING = "NO TEXT"
+MAX_REPEATS = 2
 
 
-class OcrReply(StrictModel):
-    """the only json shape the model may send back"""
+def read_blocks(content: str) -> list[OcrBlock]:
+    """a line that starts with the mark is a heading and any other is a paragraph"""
+    lines = [line.strip() for line in content.splitlines() if line.strip()]
 
-    text: str
-    blocks: list[OcrBlock]
+    if lines == [NOTHING]:
+        return []
 
-    @model_validator(mode="after")
-    def _both_or_none(self):
-        if bool(self.text.strip()) != any(b.text.strip() for b in self.blocks):
-            raise ValueError("text and blocks do not agree")
+    blocks, repeats = [], 0
 
-        return self
+    for number, line in enumerate(lines):
+        repeats = repeats + 1 if number and line == lines[number - 1] else 0
+        words = line.lstrip(HEADING_MARK + " ")
+        if words and repeats < MAX_REPEATS:
+            kind = HEADING if line.startswith(HEADING_MARK) else PARAGRAPH
+            blocks.append(OcrBlock(blockType=kind, text=words))
 
-    def same_words(self) -> bool:
-        return self.text.split() == " ".join(b.text for b in self.blocks).split()
-
-
-def response_format() -> dict:
-    text = {"type": "string"}
-    block = {
-        "type": "object",
-        "properties": {
-            "blockType": {"enum": list(get_args(OcrBlockType))},
-            "text": text,
-        },
-        "required": ["blockType", "text"],
-        "additionalProperties": False,
-    }
-    schema = {
-        "type": "object",
-        "properties": {"text": text, "blocks": {"type": "array", "items": block}},
-        "required": ["text", "blocks"],
-        "additionalProperties": False,
-    }
-
-    return {
-        "type": "json_schema",
-        "json_schema": {"name": SCHEMA_NAME, "schema": schema},
-    }
-
-
-def read_reply(content: object, model_name: str) -> OcrReply:
-    try:
-        return OcrReply.model_validate_json(content)
-    except (ValidationError, TypeError):
-        raise ModelServiceError(
-            ErrorCode.INTERNAL_SERVER_ERROR,
-            model_name=model_name,
-        ) from None
+    return blocks

@@ -23,11 +23,30 @@ def clean_env(monkeypatch):
     defaults._say_ocr_is_sample.cache_clear()
 
 
-def reply(*blocks: tuple[str, str], text: str | None = None) -> str:
-    joined = "\n".join(words for _, words in blocks) if text is None else text
-    items = [{"blockType": kind, "text": words} for kind, words in blocks]
+def reply(*blocks: tuple[str, str]) -> str:
+    """the plain words that the model writes"""
+    return "\n".join(("# " if kind == "heading" else "") + words for kind, words in blocks)
 
-    return json.dumps({"text": joined, "blocks": items}, ensure_ascii=False)
+
+@pytest.fixture
+def small_reader(tmp_path):
+    """a program that answers like tesseract with the given lines"""
+
+    def make(*lines: str, confidence: int = 90, broken: bool = False) -> str:
+        head = "level page_num block_num par_num line_num word_num left top width height conf text"
+        rows = ["\t".join(head.split())]
+        for number, line in enumerate(lines, 1):
+            for word in line.split():
+                rows.append("\t".join(["5", "1", "1", "1", str(number), *["1"] * 5, str(confidence), word]))
+        (tmp_path / "table").write_text("\n".join(rows) + "\n", encoding="utf-8")
+        program = tmp_path / "reader"
+        ending = "exit 3" if broken else f"cat '{tmp_path / 'table'}'"
+        program.write_text(f"#!/bin/sh\ncat > /dev/null\n{ending}\n")
+        program.chmod(0o755)
+
+        return str(program)
+
+    return make
 
 
 @pytest.fixture
@@ -36,6 +55,7 @@ def post_ocr(vllm, monkeypatch):  # noqa: F811
 
     def send(**env):
         monkeypatch.setenv("AI_OCR_VLM_BASE_URL", vllm.url)
+        monkeypatch.setenv("AI_OCR_LETTERS_COMMAND", "")
         for name, value in env.items():
             monkeypatch.setenv(f"AI_OCR_{name.upper()}", str(value))
         client = TestClient(create_app(ServiceSettings()), raise_server_exceptions=False)

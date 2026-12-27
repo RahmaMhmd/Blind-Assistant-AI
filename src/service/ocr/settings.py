@@ -3,7 +3,9 @@ from pathlib import Path
 from pydantic import Field
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
-DEFAULT_PROMPT = Path(__file__).resolve().parents[3] / "configs/ocr/prompt.txt"
+OCR_CONFIGS = Path(__file__).resolve().parents[3] / "configs/ocr"
+DEFAULT_PROMPT = OCR_CONFIGS / "prompt.txt"
+DEFAULT_HINT = OCR_CONFIGS / "hint.txt"
 MAX_JPEG_QUALITY = 95
 
 
@@ -20,12 +22,22 @@ class OcrModelSettings(BaseSettings):
     vlm_base_url: str = ""
     vlm_model: str = "Qwen/Qwen3.5-9B"
     model_version: str = "fp8"
-    max_tokens: int = Field(default=4096, gt=0)
+    max_tokens: int = Field(default=2500, gt=0)
     temperature: float = Field(default=0.0, ge=0)
     # same photo size as the DEC-ocr-01 run
     image_max_side: int = Field(default=1280, gt=0)
     jpeg_quality: int = Field(default=90, gt=0, le=MAX_JPEG_QUALITY)
     prompt_path: Path = DEFAULT_PROMPT
+    hint_path: Path = DEFAULT_HINT
+    # empty command means no small reader and then every number is said as not sure
+    letters_command: str = "tesseract"
+    letters_languages: str = "ara+eng"
+    # empty means the data that came with the program
+    letters_data: str = ""
+    # more pixels than the big model because small letters need them
+    letters_max_side: int = Field(default=2000, gt=0)
+    letters_timeout_seconds: float = Field(default=10.0, gt=0)
+    letters_min_confidence: float = Field(default=60.0, ge=0, le=100)
 
     def missing(self) -> list[str]:
         needed = {

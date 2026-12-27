@@ -31,19 +31,27 @@ class FakeVllm:
         self.raw = None
         self.delay = 0.0
         self.request = None
+        self.second_request = None
+        self.dangers = "[]"
+        self.finish = "stop"
         self.path = None
         fake = self
 
         class Handler(BaseHTTPRequestHandler):
             def do_POST(self):
                 size = int(self.headers["Content-Length"])
-                fake.request = json.loads(self.rfile.read(size))
+                asked = json.loads(self.rfile.read(size))
+                second = "one by one" in asked["messages"][0]["content"]
+                if second:
+                    fake.second_request = asked
+                else:
+                    fake.request = asked
                 fake.path = self.path
                 time.sleep(fake.delay)
                 self.send_response(fake.status)
                 self.end_headers()
                 try:
-                    self.wfile.write(fake.body())
+                    self.wfile.write(fake.body(asked, second))
                 except OSError:
                     pass
 
@@ -54,19 +62,25 @@ class FakeVllm:
         self.url = f"http://127.0.0.1:{self._server.server_port}"
         threading.Thread(target=self._server.serve_forever, daemon=True).start()
 
-    def body(self) -> bytes:
+    def body(self, asked: dict, second: bool) -> bytes:
         if self.raw is not None:
             return self.raw
 
         return json.dumps(
             {
-                "model": self.model or self.request["model"],
-                "choices": [{"message": {"content": self.content}}],
+                "model": self.model or asked["model"],
+                "choices": [
+                    {
+                        "message": {"content": self.dangers if second else self.content},
+                        "finish_reason": self.finish,
+                    }
+                ],
             }
         ).encode()
 
-    def reply(self, status: str, text: str) -> None:
-        self.content = json.dumps({"status": status, "text": text})
+    def reply(self, status: str, place: str = "kitchen", **more) -> None:
+        empty = {"hazards": [], "things": []}
+        self.content = json.dumps({"status": status, "place": place, **empty, **more})
 
     def close(self) -> None:
         self._server.shutdown()

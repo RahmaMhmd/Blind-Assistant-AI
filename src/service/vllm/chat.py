@@ -14,6 +14,8 @@ from ..errors.exceptions import ModelServiceError
 CHAT_PATH = "/v1/chat/completions"
 JSON_HEADERS = {"Content-Type": "application/json"}
 NO_THINKING = {"enable_thinking": False}
+# the server says length when the answer reached max tokens
+CUT = "length"
 
 
 @dataclass(frozen=True)
@@ -21,20 +23,27 @@ class ChatRequest:
     model: str
     prompt: str
     image: bytes
-    response_format: dict
     max_tokens: int
     temperature: float
+    response_format: dict | None = None
+    grammar: str | None = None
 
     def payload(self) -> dict:
         encoded = base64.b64encode(self.image).decode("ascii")
         photo = {"url": f"data:image/jpeg;base64,{encoded}"}
 
+        shape = {}
+        if self.response_format:
+            shape["response_format"] = self.response_format
+        if self.grammar:
+            shape["structured_outputs"] = {"grammar": self.grammar}
+
         return {
+            **shape,
             "model": self.model,
             "temperature": self.temperature,
             "max_tokens": self.max_tokens,
             "chat_template_kwargs": NO_THINKING,
-            "response_format": self.response_format,
             "messages": [
                 {"role": "system", "content": self.prompt},
                 {
@@ -51,6 +60,7 @@ class ChatAnswer:
 
     model: str | None
     content: object
+    complete: bool = True
 
 
 class VllmChat:
@@ -72,9 +82,13 @@ class VllmChat:
         try:
             with urllib.request.urlopen(request, timeout=self._timeout) as response:
                 body = json.loads(response.read())
-            content = body["choices"][0]["message"]["content"]
+            choice = body["choices"][0]
 
-            return ChatAnswer(model=body.get("model"), content=content)
+            return ChatAnswer(
+                model=body.get("model"),
+                content=choice["message"]["content"],
+                complete=choice.get("finish_reason") != CUT,
+            )
         except TimeoutError:
             self.fail(ErrorCode.REQUEST_TIMEOUT)
         except urllib.error.URLError as problem:
